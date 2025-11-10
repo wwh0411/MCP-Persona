@@ -1,0 +1,14 @@
+{
+    "mcpServers": {
+      "variflight": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@variflight-ai/variflight-mcp"
+        ],
+        "env": {
+          "VARIFLIGHT_API_KEY": "sk-ARRotpPzcMYVXm5y8MERC5cnfmVl675nj8vIfAwoaXc"
+        }
+      }
+    }
+  }

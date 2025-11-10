@@ -1,0 +1,15 @@
+{
+    "mcpServers": {
+      "MiniMax": {
+      "command": "uvx",
+      "args": [
+        "minimax-mcp"
+      ],
+      "env": {
+        "MINIMAX_API_KEY": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJHcm91cE5hbWUiOiJsaWVrb24iLCJVc2VyTmFtZSI6ImxpZWtvbiIsIkFjY291bnQiOiIiLCJTdWJqZWN0SUQiOiIxOTgzMzk1MDc0MDU4MjMxODg5IiwiUGhvbmUiOiIiLCJHcm91cElEIjoiMTk4MzM5NTA3NDA1NDAzMzQ4OSIsIlBhZ2VOYW1lIjoiIiwiTWFpbCI6ImxpZWtvbm1jcEBnbWFpbC5jb20iLCJDcmVhdGVUaW1lIjoiMjAyNS0xMC0yOSAxMjo1NzoxMCIsIlRva2VuVHlwZSI6MSwiaXNzIjoibWluaW1heCJ9.WU0LqiCTgZF-To4lFj_0jCEkp6uDcv2pSt8b1uAAU1Tdrj7ffmD5teoil5h_gnwLJ6bMjKzI_LRrHJ61mPzQHo5-GmFIGZIRoD8YuSY54b7yI9Jtw2DUpq64I6uSE2Lr6pGbRdoJmLZh0x26OjXfpz_jlqp0oGaN6Hg7opLCuWs3IPbdHwziEyXfXZuMgvbV3lcA00GdIqOvFg4OO9BCWKGWr3Efa8You4OYiN0v44Y17dKjTEKQcOPatSXpvCIAvIuflP-AAf3IYBuKFBWkO6mKBI9S-HJAWOxiiXwnN33l1XR3F1b6pifpXuCtt8nZWkbq6wAgYvxPcQ0ysZuR4Q",
+        "MINIMAX_MCP_BASE_PATH": "/data/gyzou/MCP-Persona/mcp_configs/all-envs/minimax",
+        "MINIMAX_API_HOST": "https://api.minimax.io"
+      }
+    }
+    }
+  }

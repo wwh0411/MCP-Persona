@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "weixin_spider": {
+      "command": "python",
+      "args": [
+        "/data/gyzou/MCP-Persona/mcp_configs/all-envs/MCPWeChatOfficialAccounts/src/mcp_weixin_spider/server.py"
+      ],
+      "env": {
+        "ARTICLES_DIR": "articles",
+        "DOWNLOAD_IMAGES": "true",
+        "HEADLESS": "true",
+        "WAIT_TIME": "10"
+      }
+    }
+  }
+}

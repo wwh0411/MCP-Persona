@@ -21,7 +21,6 @@ Thumbs.db
 .env
 *.pem
 *.key
-*.json
 token_*.txt
 
 
@@ -33,6 +32,8 @@ cache/
 mcp_configs/aws/
 mcp_configs/all-envs/
 mcp_configs/tools
+!mcp_configs/all-jsons/
+!smithery_key.json
 
 # （如果 bin 下是自动生成的也可以忽略）
 bin/

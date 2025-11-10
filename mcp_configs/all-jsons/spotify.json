@@ -1,0 +1,11 @@
+
+  {
+    "mcpServers": {
+      "spotify": {
+        "command": "node",
+        "args": [
+        "/data/gyzou/MCP-Persona/mcp_configs/all-envs/spotify-mcp-server/build/index.js"
+        ]
+    }
+    }
+  }

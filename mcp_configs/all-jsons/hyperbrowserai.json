@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "hyperbrowserai": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@hyperbrowserai/mcp",
+        "--key",
+        "651f3bdb-e2bd-4e98-847b-0631f0bb9159",
+        "--profile",
+        "healthy-damselfly-p0wQCt"
+      ],
+      "env": {
+        "HYPERBROWSER_API_KEY": "hb_9d1ecc45481593dde47b52fb695c"
+      }
+    }
+    }
+}

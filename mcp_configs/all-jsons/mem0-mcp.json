@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "mem0-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@big-omega/mem0-mcp",
+        "--config",
+        "\"{\\\"mem0ApiKey\\\":\\\"m0-0FZY2WBQpxXT1exPbwcKxgs3wvICca5dPH7sIkUQ\\\"}\""
+      ]
+    }
+    }
+}

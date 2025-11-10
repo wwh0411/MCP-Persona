@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "notion": {
+      "command": "npx",
+      "args": ["-y", "@suekou/mcp-notion-server"],
+      "env": {
+        "NOTION_API_TOKEN": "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"
+      }
+    }
+  }
+}

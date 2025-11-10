@@ -1,0 +1,18 @@
+{
+    "mcpServers": {
+        "discord-raw": {
+            "command": "uv",
+            "args": [
+                "--directory",
+                "/data/gyzou/MCP-Persona/mcp_configs/all-envs/discord/mcp-discord-raw",
+                "run",
+                "discord-raw-mcp"
+            ],
+            "env": {
+                "DISCORD_TOKEN": "MTQzMzMyMDU4MTExMzA1NzM3MQ.G0NI7c.rOQJhmKctxWpe5yZ2frTNF7rG3Ch4IKjAIWv-A",
+                "HTTP_PROXY": "http://127.0.0.1:7890",
+                "HTTPS_PROXY": "http://127.0.0.1:7890"
+            }
+        }
+    }
+}

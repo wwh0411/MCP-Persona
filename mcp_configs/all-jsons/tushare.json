@@ -1,0 +1,13 @@
+{
+    "mcpServers": {
+        "tushare_mcp": {
+            "command": "python",
+            "args": [
+                "/data/gyzou/MCP-Persona/mcp_configs/all-envs/tushare/tushare_MCP/server.py"
+            ],
+            "env": {
+                "TUSHARE_TOKEN": "786cdfff513d2525b9877f6748eb33b30b4a0f34265829c8fa5a977a"
+            }
+        }
+    }
+}

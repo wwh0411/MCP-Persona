@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "monitor": {
+      "command": "/data/gyzou/MCP-Persona/mcp_configs/all-envs/monitor/bin/mcp-monitor",
+      "args": []
+    }
+  }
+}

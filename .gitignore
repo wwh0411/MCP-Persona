@@ -1,0 +1,38 @@
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+env/
+venv/
+ENV/
+
+# 系统和编辑器文件
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 日志与临时文件
+*.log
+*.tmp
+*.bak
+
+# 不上传的配置文件
+.env
+*.pem
+*.key
+*.json
+token_*.txt
+
+
+# 输出与缓存目录
+output/
+cache/
+
+# 不上传的 MCP 本地配置
+mcp_configs/aws/
+mcp_configs/all-envs/
+mcp_configs/tools
+
+# （如果 bin 下是自动生成的也可以忽略）
+bin/

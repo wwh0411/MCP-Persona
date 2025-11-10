@@ -1,0 +1,208 @@
+import asyncio
+import json
+import logging
+from pathlib import Path
+from typing import Dict, Any, Optional
+
+from mcp_modules.server_manager import MultiServerManager
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("mcp_tool_caller")
+
+
+def load_server_configs(config_path: Path):
+    """从 MCP config 文件加载并转换 server 配置"""
+    with open(config_path, "r", encoding="utf-8") as f:
+        cfg = json.load(f)
+    servers = []
+    
+    for name, conf in cfg.get("mcpServers", {}).items():
+        # 检查是否为 URL-based 连接（有 url 但没有 command）
+        has_url = conf.get("url") is not None
+        has_command = conf.get("command") is not None
+        transport = conf.get("transport")
+        
+        if has_url and not has_command:
+            # URL-based 连接（如 Zapier）
+            # 如果没有明确指定 transport，默认使用 sse
+            servers.append({
+                "name": name,
+                "url": conf.get("url"),
+                "transport": transport or "sse",
+                "headers": conf.get("headers", {}),
+            })
+        elif transport == "sse":
+            # 显式指定为 SSE 的配置
+            servers.append({
+                "name": name,
+                "url": conf.get("url"),
+                "transport": conf.get("transport", "sse"),
+            })
+        else:
+            # 处理 command：如果 command 包含空格且没有 args，则拆分
+            # 这样可以正确处理类似 "uvx server@latest" 这样的命令格式
+            command_str = conf.get("command")
+            args_list = conf.get("args", [])
+            
+            if command_str and isinstance(command_str, str):
+                # 如果 command 包含空格且没有 args，则按空格拆分命令和参数
+                # 例如: "uvx server@latest" -> ["uvx", "server@latest"]
+                # 如果已有 args，则保持原样，因为空格可能是命令的一部分
+                if " " in command_str and not args_list:
+                    command_parts = command_str.split()
+                    command = command_parts
+                else:
+                    # 原有逻辑：单个命令 + args
+                    command = [command_str] + (args_list if args_list else [])
+            else:
+                # command 不存在或不是字符串，使用 args（如果存在）
+                command = args_list if args_list else []
+            
+            servers.append({
+                "name": name,
+                "command": command,
+                "env": conf.get("env"),
+                "cwd": conf.get("cwd"),
+                "transport": conf.get("transport", "stdio"),
+                "port": conf.get("port", None),
+                "endpoint": conf.get("endpoint", "/mcp"),
+            })
+    return servers
+
+
+# async def get_tool_response(
+#     config_path: str | Path,
+#     call_params: Optional[Dict[str, Any]] = None,
+#     tool_name: Optional[str] = None,
+# ) -> Any:
+#     """连接 MCP server 并调用工具，返回结果"""
+#     config_path = Path(config_path)
+#     if not config_path.exists():
+#         raise FileNotFoundError(f"Config file not found: {config_path}")
+
+#     server_configs = load_server_configs(config_path)
+#     if not server_configs:
+#         raise ValueError("No servers found in config file.")
+
+#     manager = MultiServerManager(server_configs)
+#     try:
+#         logger.info("🔌 Connecting and discovering tools...")
+#         all_tools = await manager.connect_all_servers()
+#         if not all_tools:
+#             raise RuntimeError("No tools discovered.")
+
+#         # 如果未指定工具，则默认取第一个
+#         if tool_name is None:
+#             tool_name = next(iter(all_tools.keys()))
+#         if tool_name not in all_tools:
+#             print(all_tools)
+#             raise ValueError(f"Tool '{tool_name}' not found.")
+
+#         logger.info(f"🚀 Calling tool: {tool_name}")
+#         result = await manager.call_tool(tool_name, call_params or {}, use_cache=False)
+#         logger.info("✅ Tool call SUCCESS.")
+#         return result
+
+#     finally:
+#         await manager.close_all_connections()
+
+# async def ():
+    
+
+async def initialize_servers(config_path: str | Path) -> Dict[str, Any]:
+    """
+    连接所有 MCP servers 并发现工具，返回所有工具的字典。
+    """
+    config_path = Path(config_path)
+    if not config_path.exists():
+        raise FileNotFoundError(f"Config file not found: {config_path}")
+
+    server_configs = load_server_configs(config_path)
+    if not server_configs:
+        raise ValueError("No servers found in config file.")
+
+    manager = MultiServerManager(server_configs)
+    try:
+        logger.info("🔌 Connecting and discovering tools...")
+        all_tools = await manager.connect_all_servers()
+        if not all_tools:
+            raise RuntimeError("No tools discovered.")
+        logger.info(f"✅ Discovered {len(all_tools)} tools.")
+        print(all_tools)
+        return manager, all_tools
+    except Exception as e:
+        logger.error(f"Error in discover_all_tools: {e}")
+        raise
+    # finally:
+    #     await manager.close_all_connections()
+
+
+# async def get_tool_response(
+#     config_path: str | Path,
+#     call_params: Optional[Dict[str, Any]] = None,
+#     tool_name: Optional[str] = None,
+# ) -> Any:
+async def get_tool_response(
+    manager: MultiServerManager,
+    call_params: Optional[Dict[str, Any]] = None,
+    tool_name: Optional[str] = None,
+) -> Any:
+    """
+    调用 MCP server 中的指定工具，并返回执行结果。
+    """
+    # all_tools = await discover_all_tools(config_path)
+
+    # if tool_name is None:
+    #     tool_name = next(iter(all_tools.keys()))
+
+    # if tool_name not in all_tools:
+    #     logger.error(f"❌ Tool '{tool_name}' not found. Available tools: {list(all_tools.keys())}")
+    #     raise ValueError(f"Tool '{tool_name}' not found.")
+
+    # 重新加载 manager 用于实际调用（因为 discover_all_tools 里关闭了连接）
+    # server_configs = load_server_configs(config_path)
+    # manager = MultiServerManager(server_configs)
+
+    try:
+        # await manager.connect_all_servers()
+        logger.info(f"🚀 Calling tool: {tool_name}")
+        print(call_params)
+        result = await manager.call_tool(tool_name, call_params or {}, use_cache=False)
+        logger.info("✅ Tool call SUCCESS.")
+        return result
+    finally:
+        await manager.close_all_connections()
+
+
+# ===== 示例调用 =====
+if __name__ == "__main__":
+    async def run_example():
+        # result = await get_tool_response(
+        #     "/Users/bytedance/PycharmProjects/PythonProject/dolphin-mcp/data/mcp_config/smithery/United States Weather.json",
+        #     {"location": "40.7128,-74.0060"}
+        # # 
+        # result = await get_tool_response(
+        #     "zoom.json",
+        #     tool_name="zoom:zoom-view-user",
+        #     call_params={"instruction": "Get my user information"}
+        # )
+        # manager, all_tools = await initialize_servers("arXivPapers.json")
+        # manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/trial.json")
+        # manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/zapier/zapier.json")
+        manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/all-jsons/douban.json")
+
+        # 示例：列出 Obsidian vault 中的所有文件
+        result = await get_tool_response(
+            manager,
+            tool_name="douban-mcp:search-book",
+            call_params={"q": "python"}
+        )
+
+        if hasattr(result, "dict"):
+            result_data = result.dict()
+        else:
+            result_data = result
+
+        print(json.dumps(result_data, indent=2, ensure_ascii=False))
+
+    asyncio.run(run_example())

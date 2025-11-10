@@ -1,0 +1,60 @@
+
+weread: cookie连接失败
+google calendar: 成功，得连接vpn
+spotify：需要到spotify环境 npm run auth来验证先
+obsidian：需要插件 ****
+微信公众号：需要sudo权限安装chrome
+twilio:似乎只能发给有twilio的账户
+
+youtube：需要配置mongoDB
+{
+  "meta": null,
+  "content": [],
+  "structuredContent": null,
+  "isError": false,
+  "success": false,
+  "error": {
+    "error": "ToolExecutionError",
+    "message": "querySrv ENOTFOUND _mongodb._tcp.cluster0.abc.mongodb.net"
+  }
+}
+edubase: 403 forbidden
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "EduBase API error: 403 Forbidden",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": null,
+  "isError": true
+}
+
+hyperbrowserai: 
+{
+  "meta": null, 
+  "content": [
+    {
+      "type": "text",
+      "text": "Error: No API key provided or found in environment variables",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": null,
+  "isError": true
+}
+
+AirNow
+tripadvisor: pipedream
+
+1, weread: cookie连接不成功
+2, 微信公众号：需要sudo安装chrome浏览器
+3，youtube：连不上服务器
+4，hyperbrowseai：smithery，无法使用工具
+5，Edubase：smithery，连不上服务器
+
+**统计sse，stdio

@@ -21,14 +21,25 @@ def load_server_configs(config_path: Path):
         has_url = conf.get("url") is not None
         has_command = conf.get("command") is not None
         transport = conf.get("transport")
+        # 检查 type 字段（某些配置使用 type 而不是 transport）
+        config_type = conf.get("type")
+        
+        # 如果存在 type 字段，优先使用 type 来确定传输类型
+        # streamable-http 本质上也是 HTTP 连接，只是支持流式响应
+        if config_type == "streamable-http":
+            transport = "http"
+        elif config_type and not transport:
+            # 如果只有 type 没有 transport，使用 type 作为 transport
+            transport = config_type
         
         if has_url and not has_command:
-            # URL-based 连接（如 Zapier）
-            # 如果没有明确指定 transport，默认使用 sse
+            # URL-based 连接（如 Zapier, streamable-http 等）
+            # 如果前面已经设置了 transport（如 streamable-http -> http），使用它；否则默认使用 sse
+            final_transport = transport or "sse"
             servers.append({
                 "name": name,
                 "url": conf.get("url"),
-                "transport": transport or "sse",
+                "transport": final_transport,
                 "headers": conf.get("headers", {}),
             })
         elif transport == "sse":
@@ -189,15 +200,23 @@ if __name__ == "__main__":
         # manager, all_tools = await initialize_servers("arXivPapers.json")
         # manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/trial.json")
         # manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/zapier/zapier.json")
-        manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/all-jsons/douban.json")
+        # manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/all-jsons/douban.json")
+
+        # # 示例：列出 Obsidian vault 中的所有文件
+        # result = await get_tool_response(
+        #     manager,
+        #     tool_name="douban-mcp:search-book",
+        #     call_params={"q": "python"}
+        # )
+        manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/all-jsons/xiaohongshu.json")
 
         # 示例：列出 Obsidian vault 中的所有文件
         result = await get_tool_response(
             manager,
-            tool_name="douban-mcp:search-book",
-            call_params={"q": "python"}
+            tool_name="default-server:check_login_status",
+            call_params={}
         )
-
+        
         if hasattr(result, "dict"):
             result_data = result.dict()
         else:

@@ -10,6 +10,33 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("mcp_tool_caller")
 
 
+def print_tools_one_per_line(all_tools: Dict[str, Any]) -> None:
+    """将工具字典按“每个工具一行”输出，单行 JSON 便于查看或管道处理。"""
+    for tool_key, tool_meta in (all_tools or {}).items():
+        try:
+            print(json.dumps({tool_key: tool_meta}, ensure_ascii=False))
+        except Exception:
+            # 兜底：无法 JSON 序列化时，直接输出字符串形式
+            print(f"{tool_key}: {tool_meta}")
+
+
+def save_tools_to_file(config_path: str | Path, all_tools: Dict[str, Any], output_root: str | Path = "/data/gyzou/MCP-Persona/mcp_configs/all-server-tools", overwrite: bool = False) -> Path:
+    """
+    将发现到的所有工具保存到以“原配置文件名”命名的 JSON 中。
+    例如: config=/.../amap-mcp-server.json -> 保存到 /.../all-server-tools/amap-mcp-server.json
+    """
+    cfg_path = Path(config_path)
+    output_dir = Path(output_root)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_file = output_dir / cfg_path.name
+    if output_file.exists() and not overwrite:
+        logger.info(f"ℹ️ Tools file already exists, skip writing: {output_file}")
+        return output_file
+    with open(output_file, "w", encoding="utf-8") as f:
+        json.dump(all_tools or {}, f, ensure_ascii=False, indent=2, default=str)
+    return output_file
+
+
 def load_server_configs(config_path: Path):
     """从 MCP config 文件加载并转换 server 配置"""
     with open(config_path, "r", encoding="utf-8") as f:
@@ -139,7 +166,7 @@ async def initialize_servers(config_path: str | Path) -> Dict[str, Any]:
         if not all_tools:
             raise RuntimeError("No tools discovered.")
         logger.info(f"✅ Discovered {len(all_tools)} tools.")
-        print(all_tools)
+        # print(all_tools)
         return manager, all_tools
     except Exception as e:
         logger.error(f"Error in discover_all_tools: {e}")
@@ -188,33 +215,21 @@ async def get_tool_response(
 # ===== 示例调用 =====
 if __name__ == "__main__":
     async def run_example():
-        # result = await get_tool_response(
-        #     "/Users/bytedance/PycharmProjects/PythonProject/dolphin-mcp/data/mcp_config/smithery/United States Weather.json",
-        #     {"location": "40.7128,-74.0060"}
-        # # 
-        # result = await get_tool_response(
-        #     "zoom.json",
-        #     tool_name="zoom:zoom-view-user",
-        #     call_params={"instruction": "Get my user information"}
-        # )
-        # manager, all_tools = await initialize_servers("arXivPapers.json")
-        # manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/trial.json")
-        # manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/zapier/zapier.json")
-        # manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/all-jsons/douban.json")
-
-        # # 示例：列出 Obsidian vault 中的所有文件
+        
+        config_path = "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/amap-mcp-server.json"
+        manager, all_tools = await initialize_servers(config_path)
+        print_tools_one_per_line(all_tools)
+        save_path = save_tools_to_file(config_path, all_tools)
+        logger.info(f"📝 Tools saved to: {save_path}")
         # result = await get_tool_response(
         #     manager,
-        #     tool_name="douban-mcp:search-book",
-        #     call_params={"q": "python"}
+        #     tool_name="default-server:check_login_status",
+        #     call_params={}
         # )
-        manager, all_tools = await initialize_servers("/data/gyzou/MCP-Persona/mcp_configs/all-jsons/xiaohongshu.json")
-
-        # 示例：列出 Obsidian vault 中的所有文件
         result = await get_tool_response(
             manager,
-            tool_name="default-server:check_login_status",
-            call_params={}
+            tool_name="amap-mcp-server:maps_weather",
+            call_params={"city":"北京"}
         )
         
         if hasattr(result, "dict"):

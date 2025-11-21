@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any, Optional
 
@@ -34,6 +35,27 @@ def save_tools_to_file(config_path: str | Path, all_tools: Dict[str, Any], outpu
         return output_file
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(all_tools or {}, f, ensure_ascii=False, indent=2, default=str)
+    return output_file
+
+
+def save_result_to_timestamped_file(
+    config_path: str | Path,
+    result_data: Any,
+    output_root: str | Path = "/data/gyzou/MCP-Persona/mcp_configs/all-server-results"
+) -> Path:
+    """
+    将本次调用结果保存到:
+      /.../all-server-results/{config_name_without_ext}/{YYYYMMDD_HHMMSS}.json
+    """
+    cfg_path = Path(config_path)
+    # 约定使用配置文件名（不含扩展名）作为子目录名
+    server_folder = cfg_path.stem
+    output_dir = Path(output_root) / server_folder
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    output_file = output_dir / f"{ts}.json"
+    with open(output_file, "w", encoding="utf-8") as f:
+        json.dump(result_data, f, ensure_ascii=False, indent=2, default=str)
     return output_file
 
 
@@ -236,6 +258,10 @@ if __name__ == "__main__":
             result_data = result.dict()
         else:
             result_data = result
+
+        # 保存结果到带时间戳的文件
+        result_path = save_result_to_timestamped_file(config_path, result_data)
+        logger.info(f"🗂️ Result saved to: {result_path}")
 
         print(json.dumps(result_data, indent=2, ensure_ascii=False))
 

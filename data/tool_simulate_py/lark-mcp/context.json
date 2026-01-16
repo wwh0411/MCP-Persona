@@ -1,0 +1,166 @@
+{
+  "avatar.avatar_240": "https://s1-imfile.feishucdn.com/static-resource/v1/v3_d701033d895e4f45~?image_size=240x240&cut_type=&quality=&format=png&sticker_format=.webp",
+  "avatar.avatar_640": "https://s1-imfile.feishucdn.com/static-resource/v1/v3_d701033d895e4f45~?image_size=640x640&cut_type=&quality=&format=png&sticker_format=.webp",
+  "avatar.avatar_72": "https://s1-imfile.feishucdn.com/static-resource/v1/v3_d701033d895e4f45~?image_size=72x72&cut_type=&quality=&format=png&sticker_format=.webp",
+  "avatar.avatar_origin": "https://s1-imfile.feishucdn.com/static-resource/v1/v3_d701033d895e4f45~?image_size=noop&cut_type=&quality=&format=png&sticker_format=.webp",
+  "city": "Toronto",
+  "country": "Canada",
+  "department_ids": "0",
+  "description": "{\"avatar\":{\"avatar_240\":\"https://s1-imfile.feishucdn.com/static-resource/v1/v3_d701033d895e4f45~?image_size=240x240&cut_type=&quality=&format=png&sticker_format=.webp\",\"avatar_640\":\"https://s1-imfile.feishucdn.com/static-resource/v1/v3_d701033d895e4f45\"},\"description\":\"\"}",
+  "email": "{\"avatar\":{\"avatar_240\":\"https://s1-imfile.feishucdn.com/static-resource/v1/v3_d701033d895e4f45~?image_size=240x240&cut_type=&quality=&format=png&sticker_format=.webp\",\"avatar_640\":\"https://s1-imfile.feishucdn.com/static-resource/v1/v3_d701033d895e4f45\"},\"email\":\"\"}",
+  "employee_no": "",
+  "employee_type": 1,
+  "en_name": "{\"flesh_current\": \"{'avatar': {'avatar_240': 'https://s1-imfile.feishucdn.com/static-resource/v1/v3_d701033d895e4f45~?image_size=240x240&cut_type=&quality=&format=png&sticker_format=.webp', 'avatar_640': 'https://s1-imfile.feishucdn.com/static-resource/v1/v3_d701033d895e4f45'}, 'en_name': ''}\"}",
+  "gender": 0,
+  "is_tenant_manager": false,
+  "job_title": "",
+  "join_time": 0,
+  "mobile": "+8618082027967",
+  "mobile_visible": true,
+  "name": "张怡鹏",
+  "open_id": "ou_tpy98y2cr2534o8xgidr20d7zmhy4u3w",
+  "orders": [],
+  "status.is_activated": false,
+  "status.is_exited": false,
+  "status.is_frozen": false,
+  "status.is_resigned": false,
+  "status.is_unjoin": false,
+  "union_id": "on_jj80rjmvnb2uatd4fe2r979hkluobaof",
+  "user_id": "zh9wr6n1",
+  "work_station": "",
+  "calendars": {
+    "feishu.cn_iw2o55j1h8fbvfv67j5lw0@group.calendar.feishu.cn": {
+      "calendar_id": "feishu.cn_iw2o55j1h8fbvfv67j5lw0@group.calendar.feishu.cn",
+      "color": -9860485,
+      "description": "2024 Calendar",
+      "permissions": "private",
+      "role": "owner",
+      "summary": "Monthly Planner",
+      "summary_alias": "",
+      "type": "group",
+      "events": {
+        "882c9470-733b-4ca2-94cc-790629b07832_0": {
+          "app_link": "https://applink.feishu.cn/client/calendar/event/detail?calendarId=18029102039153802353&key=882c9470-733b-4ca2-94cc-790629b07832&originalTime=0&startTime=0",
+          "attendee_ability": "can_see_others",
+          "color": -244829,
+          "create_time": "1772855036",
+          "description": "Join us for an engaging team meeting where we will discuss upcoming projects, share updates, and brainstorm innovative ideas. Your input is valuable, and we encourage everyone to participate actively. Don't forget to check the agenda in advance and come prepared with any questions or topics you'd like to address. Looking forward to seeing you all there!",
+          "end_time.timezone": "UTC",
+          "end_time.timestamp": "1772862636",
+          "event_id": "882c9470-733b-4ca2-94cc-790629b07832_0",
+          "free_busy_status": "free",
+          "is_exception": false,
+          "recurrence": "{\"recurrence\": \"\"}",
+          "start_time.timezone": "UTC",
+          "start_time.timestamp": "1772860000",
+          "status": "cancelled",
+          "summary": "Event details available online.",
+          "vchat.meeting_url": "https://vc.feishu.cn/j/653474741",
+          "vchat.vc_type": "vc",
+          "visibility": "public",
+          "attendees": {
+            "user_2672171266586081571": {
+              "attendee_id": "user_2672171266586081571",
+              "display_name": "陈怡",
+              "is_organizer": false,
+              "rsvp_status": "accepted",
+              "type": "user",
+              "user_id": "h3i96p39"
+            },
+            "user_6206259652320446952": {
+              "attendee_id": "user_6206259652320446952",
+              "display_name": "周川浩",
+              "is_organizer": false,
+              "rsvp_status": "declined",
+              "type": "user",
+              "user_id": "tg0nthp8"
+            },
+            "user_8973438575777163990": {
+              "attendee_id": "user_8973438575777163990",
+              "display_name": "萧之伦",
+              "is_organizer": false,
+              "rsvp_status": "accepted",
+              "type": "user",
+              "user_id": "c4e513nb"
+            },
+            "user_1431053104091720778": {
+              "attendee_id": "user_1431053104091720778",
+              "display_name": "于朗子",
+              "is_organizer": false,
+              "rsvp_status": "declined",
+              "type": "user",
+              "user_id": "kjkfh0hc"
+            }
+          }
+        }
+      }
+    }
+  },
+  "chats": {
+    "oc_6oq9wciutzjt3ip4nrn0jnkc96knnjqu": {
+      "add_member_permission": "all_members",
+      "at_all_permission": "all_members",
+      "avatar": "https://s1-imfile.feishucdn.com/static-resource/v1/v3_554c73cbf84713ee~?image_size=100x100&cut_type=&quality=&format=png&sticker_format=.webp",
+      "bot_count": "1",
+      "bot_manager_id_list": null,
+      "chat_mode": "group",
+      "chat_status": "normal",
+      "chat_tag": "no_tag",
+      "chat_type": "private",
+      "description": "A space for tech enthusiasts to discuss the latest trends in artificial intelligence, share resources, and collaborate on projects.",
+      "edit_permission": "only_owner",
+      "external": false,
+      "group_message_type": "chat",
+      "hide_member_count_setting": "all_members",
+      "i18n_names.en_us": "{\"id\":\"12345\",\"name\":\"General Chat\",\"description\":\"\",\"type\":\"group\",\"created_at\":\"2023-10-10T14:32:00Z\",\"updated_at\":\"2023-10-10T14:32:00Z\",\"members_count\":25}",
+      "i18n_names.ja_jp": "こんにちは！何かお手伝いできることがありますか？",
+      "i18n_names.zh_cn": "{\"name\":\"聊天记录\",\"description\":\"\",\"messages\":[{\"sender\":\"用户\",\"content\":\"你好，有人吗？\"},{\"sender\":\"客服\",\"content\":\"您好！有什么我可以帮助您的吗？\"},{\"sender\":\"用户\",\"content\":\"我想咨询一下你们的产品。\"},{\"sender\":\"客服\",\"content\":\"当然可以，请问您对哪款产品感兴趣呢？\"},{\"sender\":\"用户\",\"content\":\"我想了解一下你们的最新手机。\"},{\"sender\":\"客服\",\"content\":\"我们最新的手机是XYZ型号，具有超高的像素和长续航。您想知道具体的功能吗？\"},{\"sender\":\"用户\",\"content\":\"是的，能给我详细介绍一下吗？\"},{\"sender\":\"客服\",\"content\":\"当然，XYZ手机配备了108MP的摄像头，支持5G网络，还有4500mAh的电池，续航非常不错。\"},{\"sender\":\"用户\",\"content\":\"听起来不错，价格是多少？\"},{\"sender\":\"客服\",\"content\":\"目前售价",
+      "join_message_visibility": "all_members",
+      "leave_message_visibility": "only_owner",
+      "membership_approval": "no_approval_required",
+      "moderation_permission": "only_owner",
+      "name": "TeamSync",
+      "chat_id": "oc_6oq9wciutzjt3ip4nrn0jnkc96knnjqu",
+      "pin_manage_setting": "all_members",
+      "restricted_mode_setting.download_has_permission_setting": "only_owner",
+      "restricted_mode_setting.message_has_permission_setting": "all_members",
+      "restricted_mode_setting.screenshot_has_permission_setting": "all_members",
+      "restricted_mode_setting.status": false,
+      "share_card_permission": "allowed",
+      "tenant_key": "1a61c6724cc3975d",
+      "urgent_setting": "only_owner",
+      "user_count": 7,
+      "user_manager_id_list": [],
+      "video_conference_setting": "only_owner",
+      "members": {
+        "9499ac79": {
+          "member_id": "9499ac79",
+          "member_id_type": "user_id",
+          "name": "邹工一",
+          "tenant_key": "1a61c6724cc3975d"
+        },
+        "b8ccd178": {
+          "member_id": "b8ccd178",
+          "member_id_type": "user_id",
+          "name": "杨希渊",
+          "tenant_key": "1a61c6724cc3975d"
+        }
+      },
+      "messages": {
+        "om_av0grz2huougbu0xzduslgpoy58365cc": {
+          "body.content": "Sure! Please provide the specific context or topic for the message content you need.",
+          "create_time": "1772859036",
+          "deleted": false,
+          "message_id": "om_av0grz2huougbu0xzduslgpoy58365cc",
+          "msg_type": "text",
+          "sender.id": "ou_tpy98y2cr2534o8xgidr20d7zmhy4u3w",
+          "sender.id_type": "open_id",
+          "sender.sender_type": "user",
+          "sender.tenant_key": "1a61c6724cc3975d",
+          "update_time": "1772859036",
+          "updated": false
+        }
+      }
+    }
+  }
+}

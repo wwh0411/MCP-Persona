@@ -1,0 +1,112 @@
+[
+  {
+    "tool_name": "obsidian:obsidian_simple_search",
+    "original_name": "obsidian_simple_search",
+    "server": "obsidian",
+    "tool_description": "Simple search for documents matching a specified text query across all files in the vault. \n            Use this tool when you want to do a simple text search",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Text to a simple search for in the vault."
+        },
+        "context_length": {
+          "type": "integer",
+          "description": "How much context to return around the matching string (default: 100)",
+          "default": 100
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "query": "Hello",
+          "context_length": 50
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "query": "Hello",
+          "context_length": 50
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251208104353.0
+  },
+  {
+    "tool_name": "obsidian:obsidian_simple_search",
+    "original_name": "obsidian_simple_search",
+    "server": "obsidian",
+    "tool_description": "Simple search for documents matching a specified text query across all files in the vault. \n            Use this tool when you want to do a simple text search",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Text to a simple search for in the vault."
+        },
+        "context_length": {
+          "type": "integer",
+          "description": "How much context to return around the matching string (default: 100)",
+          "default": 100
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "query": "Welcome",
+          "context_length": 100
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "query": "Welcome",
+          "context_length": 100
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251208104409.0
+  }
+]

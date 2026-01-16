@@ -1,0 +1,119 @@
+[
+  {
+    "tool_name": "universal-email:test_email_connection",
+    "original_name": "test_email_connection",
+    "server": "universal-email",
+    "tool_description": "测试邮箱服务器连接",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "testType": {
+          "type": "string",
+          "enum": [
+            "smtp",
+            "imap",
+            "both"
+          ],
+          "description": "测试类型：smtp（发送）、imap（接收）或both（全部）"
+        }
+      },
+      "required": []
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "testType": "pop3"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "testType": "pop3"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 939692.122198846
+  },
+  {
+    "tool_name": "universal-email:test_email_connection",
+    "original_name": "test_email_connection",
+    "server": "universal-email",
+    "tool_description": "测试邮箱服务器连接",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "testType": {
+          "type": "string",
+          "enum": [
+            "smtp",
+            "imap",
+            "both"
+          ],
+          "description": "测试类型：smtp（发送）、imap（接收）或both（全部）"
+        }
+      },
+      "required": []
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "testType": 123
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "testType": 123
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 939698.819118038
+  },
+  {
+    "tool_name": "universal-email:test_email_connection",
+    "original_name": "test_email_connection",
+    "server": "universal-email",
+    "tool_description": "测试邮箱服务器连接",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "testType": {
+          "type": "string",
+          "enum": [
+            "smtp",
+            "imap",
+            "both"
+          ],
+          "description": "测试类型：smtp（发送）、imap（接收）或both（全部）"
+        }
+      },
+      "required": []
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "testType": null
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "testType": null
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 939701.208653913
+  }
+]

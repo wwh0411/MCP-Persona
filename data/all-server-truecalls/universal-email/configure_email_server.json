@@ -1,0 +1,172 @@
+[
+  {
+    "tool_name": "universal-email:configure_email_server",
+    "original_name": "configure_email_server",
+    "server": "universal-email",
+    "tool_description": "手动配置邮箱服务器设置（高级用户使用）",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "smtpHost": {
+          "type": "string",
+          "description": "SMTP服务器地址"
+        },
+        "smtpPort": {
+          "type": "number",
+          "description": "SMTP端口"
+        },
+        "smtpSecure": {
+          "type": "boolean",
+          "description": "是否使用SSL"
+        },
+        "imapHost": {
+          "type": "string",
+          "description": "IMAP服务器地址"
+        },
+        "imapPort": {
+          "type": "number",
+          "description": "IMAP端口"
+        },
+        "imapSecure": {
+          "type": "boolean",
+          "description": "是否使用SSL"
+        },
+        "user": {
+          "type": "string",
+          "description": "邮箱账号"
+        },
+        "password": {
+          "type": "string",
+          "description": "邮箱密码或授权码"
+        }
+      },
+      "required": [
+        "user",
+        "password"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "user": "liekonmcp@gmail.com",
+          "password": "liekonmcp1215",
+          "smtpHost": "smtp.gmail.com",
+          "smtpPort": 587,
+          "smtpSecure": true,
+          "imapHost": "imap.gmail.com",
+          "imapPort": 993,
+          "imapSecure": true
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "user": "liekonmcp@gmail.com",
+          "password": "liekonmcp1215",
+          "smtpHost": "smtp.gmail.com",
+          "smtpPort": 587,
+          "smtpSecure": true,
+          "imapHost": "imap.gmail.com",
+          "imapPort": 993,
+          "imapSecure": true
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='邮箱配置已更新：\\nSMTP服务器: smtp.gmail.com\\nSMTP端口: 587\\nSMTP SSL: true\\nIMAP服务器: imap.gmail.com\\nIMAP端口: 993\\nIMAP SSL: true\\n用户: liekonmcp@gmail.com', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251124100712.0
+  },
+  {
+    "tool_name": "universal-email:configure_email_server",
+    "original_name": "configure_email_server",
+    "server": "universal-email",
+    "tool_description": "手动配置邮箱服务器设置（高级用户使用）",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "smtpHost": {
+          "type": "string",
+          "description": "SMTP服务器地址"
+        },
+        "smtpPort": {
+          "type": "number",
+          "description": "SMTP端口"
+        },
+        "smtpSecure": {
+          "type": "boolean",
+          "description": "是否使用SSL"
+        },
+        "imapHost": {
+          "type": "string",
+          "description": "IMAP服务器地址"
+        },
+        "imapPort": {
+          "type": "number",
+          "description": "IMAP端口"
+        },
+        "imapSecure": {
+          "type": "boolean",
+          "description": "是否使用SSL"
+        },
+        "user": {
+          "type": "string",
+          "description": "邮箱账号"
+        },
+        "password": {
+          "type": "string",
+          "description": "邮箱密码或授权码"
+        }
+      },
+      "required": [
+        "user",
+        "password"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "user": "liekonmcp@gmail.com",
+          "password": "liekonmcp1215"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "user": "liekonmcp@gmail.com",
+          "password": "liekonmcp1215"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='邮箱配置已更新：\\nSMTP服务器: 未设置\\nSMTP端口: 未设置\\nSMTP SSL: 未设置\\nIMAP服务器: 未设置\\nIMAP端口: 未设置\\nIMAP SSL: 未设置\\n用户: liekonmcp@gmail.com', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251124100713.0
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "deepwiki:read_wiki_structure": {
+    "name": "read_wiki_structure",
+    "original_name": "read_wiki_structure",
+    "server": "deepwiki",
+    "description": "Get a list of documentation topics for a GitHub repository",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "repoName": {
+          "type": "string",
+          "description": "GitHub repository: owner/repo (e.g. \"facebook/react\")"
+        }
+      },
+      "required": [
+        "repoName"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "deepwiki:read_wiki_contents": {
+    "name": "read_wiki_contents",
+    "original_name": "read_wiki_contents",
+    "server": "deepwiki",
+    "description": "View documentation about a GitHub repository",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "repoName": {
+          "type": "string",
+          "description": "GitHub repository: owner/repo (e.g. \"facebook/react\")"
+        }
+      },
+      "required": [
+        "repoName"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "deepwiki:ask_question": {
+    "name": "ask_question",
+    "original_name": "ask_question",
+    "server": "deepwiki",
+    "description": "Ask any question about a GitHub repository",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "repoName": {
+          "type": "string",
+          "description": "GitHub repository: owner/repo (e.g. \"facebook/react\")"
+        },
+        "question": {
+          "type": "string",
+          "description": "The question to ask about the repository"
+        }
+      },
+      "required": [
+        "repoName",
+        "question"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  }
+}

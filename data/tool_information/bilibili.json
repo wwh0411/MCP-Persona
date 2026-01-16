@@ -1,0 +1,59 @@
+{
+  "bilibili-video-info-mcp:get_subtitles": {
+    "name": "get_subtitles",
+    "original_name": "get_subtitles",
+    "server": "bilibili-video-info-mcp",
+    "description": "获取B站视频的字幕内容\n    \n    Args:\n        url: B站视频链接，例如 https://www.bilibili.com/video/BV1x341177NN\n        \n    Returns:\n        列表形式的字幕内容，按语言分组\n    ",
+    "input_schema": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "get_subtitlesArguments",
+      "type": "object"
+    }
+  },
+  "bilibili-video-info-mcp:get_danmaku": {
+    "name": "get_danmaku",
+    "original_name": "get_danmaku",
+    "server": "bilibili-video-info-mcp",
+    "description": "获取B站视频的弹幕内容\n    \n    Args:\n        url: B站视频链接，例如 https://www.bilibili.com/video/BV1x341177NN\n        \n    Returns:\n        列表形式的弹幕内容\n    ",
+    "input_schema": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "get_danmakuArguments",
+      "type": "object"
+    }
+  },
+  "bilibili-video-info-mcp:get_comments": {
+    "name": "get_comments",
+    "original_name": "get_comments",
+    "server": "bilibili-video-info-mcp",
+    "description": "获取B站视频的热门评论\n    \n    Args:\n        url: B站视频链接，例如 https://www.bilibili.com/video/BV1x341177NN\n        \n    Returns:\n        列表形式的热门评论\n    ",
+    "input_schema": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "get_commentsArguments",
+      "type": "object"
+    }
+  }
+}

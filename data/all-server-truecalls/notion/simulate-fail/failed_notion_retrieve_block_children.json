@@ -1,0 +1,165 @@
+[
+  {
+    "tool_name": "notion:notion_retrieve_block_children",
+    "original_name": "notion_retrieve_block_children",
+    "server": "notion",
+    "tool_description": "Retrieve the children of a block",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination cursor for next page of results"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of results per page (max 100)"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\"error\":\"Missing required argument: block_id\"}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876667.750552088
+  },
+  {
+    "tool_name": "notion:notion_retrieve_block_children",
+    "original_name": "notion_retrieve_block_children",
+    "server": "notion",
+    "tool_description": "Retrieve the children of a block",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination cursor for next page of results"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of results per page (max 100)"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "invalid_uuid",
+          "page_size": -5,
+          "format": "xml"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "invalid_uuid",
+          "page_size": -5,
+          "format": "xml"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 400,\\n  \"code\": \"validation_error\",\\n  \"message\": \"path failed validation: path.block_id should be a valid uuid, instead was `\\\\\"invalid_uuid\\\\\"`.\",\\n  \"request_id\": \"2b0a66fd-c0f5-4603-8535-008dc76650b1\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876671.400650411
+  },
+  {
+    "tool_name": "notion:notion_retrieve_block_children",
+    "original_name": "notion_retrieve_block_children",
+    "server": "notion",
+    "tool_description": "Retrieve the children of a block",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination cursor for next page of results"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of results per page (max 100)"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "page_size": 150,
+          "format": "html"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "page_size": 150,
+          "format": "html"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"list\",\\n  \"results\": [\\n    {\\n      \"object\": \"block\",\\n      \"id\": \"29c5bf41-9b20-80ce-97d3-fcbb38c33923\",\\n      \"parent\": {\\n        \"type\": \"page_id\",\\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\\n      },\\n      \"created_time\": \"2025-10-30T06:04:00.000Z\",\\n      \"last_edited_time\": \"2025-10-30T06:04:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"has_children\": false,\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"type\": \"paragraph\",\\n      \"paragraph\": {\\n        \"rich_text\": [],\\n        \"color\": \"default\"\\n      }\\n    },\\n    {\\n      \"object\": \"block\",\\n      \"id\": \"29c5bf41-9b20-8022-9a64-e1a3489bd8b5\",\\n      \"parent\": {\\n        \"type\": \"page_id\",\\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\\n      },\\n      \"created_time\": \"2025-10-30T06:04:00.000Z\",\\n      \"last_edited_time\": \"2025-10-30T06:04:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"has_children\": false,\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"type\": \"paragraph\",\\n      \"paragraph\": {\\n        \"rich_text\": [\\n          {\\n            \"type\": \"text\",\\n            \"text\": {\\n              \"content\": \"I love MCP\",\\n              \"link\": null\\n            },\\n            \"annotations\": {\\n              \"bold\": false,\\n              \"italic\": false,\\n              \"strikethrough\": false,\\n              \"underline\": false,\\n              \"code\": false,\\n              \"color\": \"default\"\\n            },\\n            \"plain_text\": \"I love MCP\",\\n            \"href\": null\\n          }\\n        ],\\n        \"color\": \"default\"\\n      }\\n    },\\n    {\\n      \"object\": \"block\",\\n      \"id\": \"2a05bf41-9b20-808b-af0d-efdd90324625\",\\n      \"parent\": {\\n        \"type\": \"page_id\",\\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\\n      },\\n      \"created_time\": \"2025-11-03T02:49:00.000Z\",\\n      \"last_edited_time\": \"2025-11-03T02:49:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"has_children\": false,\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"type\": \"paragraph\",\\n      \"paragraph\": {\\n        \"rich_text\": [],\\n        \"color\": \"default\"\\n      }\\n    },\\n    {\\n      \"object\": \"block\",\\n      \"id\": \"2c25bf41-9b20-8070-ae1e-f5031955db0e\",\\n      \"parent\": {\\n        \"type\": \"page_id\",\\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\\n      },\\n      \"created_time\": \"2025-12-07T12:07:00.000Z\",\\n      \"last_edited_time\": \"2025-12-07T12:09:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"has_children\": false,\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"type\": \"child_page\",\\n      \"child_page\": {\\n        \"title\": \"\"\\n      }\\n    },\\n    {\\n      \"object\": \"block\",\\n      \"id\": \"2c45bf41-9b20-81d7-93d3-e32ac8be19e2\",\\n      \"parent\": {\\n        \"type\": \"page_id\",\\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\\n      },\\n      \"created_time\": \"2025-12-09T06:44:00.000Z\",\\n      \"last_edited_time\": \"2025-12-09T06:44:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\\n      },\\n      \"has_children\": false,\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"type\": \"paragraph\",\\n      \"paragraph\": {\\n        \"rich_text\": [\\n          {\\n            \"type\": \"text\",\\n            \"text\": {\\n              \"content\": \"项目进度更新：当前阶段已完成初步设计审核\",\\n              \"link\": null\\n            },\\n            \"annotations\": {\\n              \"bold\": false,\\n              \"italic\": false,\\n              \"strikethrough\": false,\\n              \"underline\": false,\\n              \"code\": false,\\n              \"color\": \"default\"\\n            },\\n            \"plain_text\": \"项目进度更新：当前阶段已完成初步设计审核\",\\n            \"href\": null\\n          }\\n        ],\\n        \"color\": \"default\"\\n      }\\n    },\\n    {\\n      \"object\": \"block\",\\n      \"id\": \"2c45bf41-9b20-81bc-ba3f-e72e5c8c5837\",\\n      \"parent\": {\\n        \"type\": \"page_id\",\\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\\n      },\\n      \"created_time\": \"2025-12-09T06:44:00.000Z\",\\n      \"last_edited_time\": \"2025-12-09T06:44:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\\n      },\\n      \"has_children\": false,\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"type\": \"heading_2\",\\n      \"heading_2\": {\\n        \"rich_text\": [\\n          {\\n            \"type\": \"text\",\\n            \"text\": {\\n              \"content\": \"下一步计划\",\\n              \"link\": null\\n            },\\n            \"annotations\": {\\n              \"bold\": false,\\n              \"italic\": false,\\n              \"strikethrough\": false,\\n              \"underline\": false,\\n              \"code\": false,\\n              \"color\": \"default\"\\n            },\\n            \"plain_text\": \"下一步计划\",\\n            \"href\": null\\n          }\\n        ],\\n        \"is_toggleable\": false,\\n        \"color\": \"default\"\\n      }\\n    }\\n  ],\\n  \"next_cursor\": null,\\n  \"has_more\": false,\\n  \"type\": \"block\",\\n  \"block\": {},\\n  \"request_id\": \"2b08ca8e-924e-48d7-9714-93c50b2204fd\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876675.161069035
+  }
+]

@@ -1,0 +1,700 @@
+[
+  {
+    "tool_name": "lark-mcp:im_v1_chatMembers_get",
+    "original_name": "im_v1_chatMembers_get",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group member-Obtain group member list-Get the list of members of the group the user/bot is in",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "member_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID categories Options:open_id(Identifies a user to an app. The same user has different Open IDs in different apps. [How to get Open ID]),union_id(Identifies a user to a tenant that acts as a developer. A user has the same Union ID in apps developed by the same developer, and has different Union IDs in apps developed by different developers. A developer can use Union ID to link the same user's identities in multiple apps. [How to get Union ID]),user_id(Identifies a user to a tenant. The same user has different User IDs in different tenants. In one single tenant, a user has the same User ID in all apps （including store apps）. User ID is usually used to communicate user data between different apps. [How to get User ID])"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data entries returned in one request.- Since the returned group member list will filter out robot members, the number of group members returned may be less than the specified page_size.- If there are group members who join the group at the same time, they will be returned at once, which may cause the number of group members returned to be greater than the specified page_size"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "chat_id": {
+              "type": "string",
+              "description": "Group ID. How to obtain it:- [Create a group], and get the chat_id of the group from the returned result.- Call the [Get the list of groups where the user or robot is] interface to query the chat_id of the group where the user or robot is.- Call the [Search the list of groups visible to the user or robot] to search for the chat_id of the group where the user or robot is and the group that is open to the user or robot"
+            }
+          },
+          "required": [
+            "chat_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        }
+      },
+      "success": false,
+      "error": "All key/profile combinations failed for tool call.",
+      "result": null
+    },
+    "timestamp": 2533.020258138
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chatMembers_get",
+    "original_name": "im_v1_chatMembers_get",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group member-Obtain group member list-Get the list of members of the group the user/bot is in",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "member_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID categories Options:open_id(Identifies a user to an app. The same user has different Open IDs in different apps. [How to get Open ID]),union_id(Identifies a user to a tenant that acts as a developer. A user has the same Union ID in apps developed by the same developer, and has different Union IDs in apps developed by different developers. A developer can use Union ID to link the same user's identities in multiple apps. [How to get Union ID]),user_id(Identifies a user to a tenant. The same user has different User IDs in different tenants. In one single tenant, a user has the same User ID in all apps （including store apps）. User ID is usually used to communicate user data between different apps. [How to get User ID])"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data entries returned in one request.- Since the returned group member list will filter out robot members, the number of group members returned may be less than the specified page_size.- If there are group members who join the group at the same time, they will be returned at once, which may cause the number of group members returned to be greater than the specified page_size"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "chat_id": {
+              "type": "string",
+              "description": "Group ID. How to obtain it:- [Create a group], and get the chat_id of the group from the returned result.- Call the [Get the list of groups where the user or robot is] interface to query the chat_id of the group where the user or robot is.- Call the [Search the list of groups visible to the user or robot] to search for the chat_id of the group where the user or robot is and the group that is open to the user or robot"
+            }
+          },
+          "required": [
+            "chat_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {}
+    },
+    "tool_call": {
+      "parameters_used": {},
+      "success": false,
+      "error": "All key/profile combinations failed for tool call.",
+      "result": null
+    },
+    "timestamp": 2749.337416541
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chatMembers_get",
+    "original_name": "im_v1_chatMembers_get",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group member-Obtain group member list-Get the list of members of the group the user/bot is in",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "member_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID categories Options:open_id(Identifies a user to an app. The same user has different Open IDs in different apps. [How to get Open ID]),union_id(Identifies a user to a tenant that acts as a developer. A user has the same Union ID in apps developed by the same developer, and has different Union IDs in apps developed by different developers. A developer can use Union ID to link the same user's identities in multiple apps. [How to get Union ID]),user_id(Identifies a user to a tenant. The same user has different User IDs in different tenants. In one single tenant, a user has the same User ID in all apps （including store apps）. User ID is usually used to communicate user data between different apps. [How to get User ID])"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data entries returned in one request.- Since the returned group member list will filter out robot members, the number of group members returned may be less than the specified page_size.- If there are group members who join the group at the same time, they will be returned at once, which may cause the number of group members returned to be greater than the specified page_size"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "chat_id": {
+              "type": "string",
+              "description": "Group ID. How to obtain it:- [Create a group], and get the chat_id of the group from the returned result.- Call the [Get the list of groups where the user or robot is] interface to query the chat_id of the group where the user or robot is.- Call the [Search the list of groups visible to the user or robot] to search for the chat_id of the group where the user or robot is and the group that is open to the user or robot"
+            }
+          },
+          "required": [
+            "chat_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "user_id"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "user_id"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[{\"member_id\":\"9499ac79\",\"member_id_type\":\"user_id\",\"name\":\"邹工一\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"b8ccd178\",\"member_id_type\":\"user_id\",\"name\":\"杨希渊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"e97351f1\",\"member_id_type\":\"user_id\",\"name\":\"牛培智\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"3gae62ad\",\"member_id_type\":\"user_id\",\"name\":\"王文昊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"aadd343d\",\"member_id_type\":\"user_id\",\"name\":\"王文昊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"739f968d\",\"member_id_type\":\"user_id\",\"name\":\"袁梦莹\",\"tenant_key\":\"1a61c6724cc3975d\"}],\"member_total\":6,\"page_token\":\"\",\"security_conf_limit\":0,\"trigger_security_conf_limit\":false}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 2765.246933337
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chatMembers_get",
+    "original_name": "im_v1_chatMembers_get",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group member-Obtain group member list-Get the list of members of the group the user/bot is in",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "member_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID categories Options:open_id(Identifies a user to an app. The same user has different Open IDs in different apps. [How to get Open ID]),union_id(Identifies a user to a tenant that acts as a developer. A user has the same Union ID in apps developed by the same developer, and has different Union IDs in apps developed by different developers. A developer can use Union ID to link the same user's identities in multiple apps. [How to get Union ID]),user_id(Identifies a user to a tenant. The same user has different User IDs in different tenants. In one single tenant, a user has the same User ID in all apps （including store apps）. User ID is usually used to communicate user data between different apps. [How to get User ID])"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data entries returned in one request.- Since the returned group member list will filter out robot members, the number of group members returned may be less than the specified page_size.- If there are group members who join the group at the same time, they will be returned at once, which may cause the number of group members returned to be greater than the specified page_size"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "chat_id": {
+              "type": "string",
+              "description": "Group ID. How to obtain it:- [Create a group], and get the chat_id of the group from the returned result.- Call the [Get the list of groups where the user or robot is] interface to query the chat_id of the group where the user or robot is.- Call the [Search the list of groups visible to the user or robot] to search for the chat_id of the group where the user or robot is and the group that is open to the user or robot"
+            }
+          },
+          "required": [
+            "chat_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "open_id",
+          "page_size": 20,
+          "page_token": "next_page_token_here"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "open_id",
+          "page_size": 20,
+          "page_token": "next_page_token_here"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "\"Cannot destructure property 'tenant_access_token' of '(intermediate value)' as it is undefined.\"",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 6089.246371631
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chatMembers_get",
+    "original_name": "im_v1_chatMembers_get",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group member-Obtain group member list-Get the list of members of the group the user/bot is in",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "member_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID categories Options:open_id(Identifies a user to an app. The same user has different Open IDs in different apps. [How to get Open ID]),union_id(Identifies a user to a tenant that acts as a developer. A user has the same Union ID in apps developed by the same developer, and has different Union IDs in apps developed by different developers. A developer can use Union ID to link the same user's identities in multiple apps. [How to get Union ID]),user_id(Identifies a user to a tenant. The same user has different User IDs in different tenants. In one single tenant, a user has the same User ID in all apps （including store apps）. User ID is usually used to communicate user data between different apps. [How to get User ID])"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data entries returned in one request.- Since the returned group member list will filter out robot members, the number of group members returned may be less than the specified page_size.- If there are group members who join the group at the same time, they will be returned at once, which may cause the number of group members returned to be greater than the specified page_size"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "chat_id": {
+              "type": "string",
+              "description": "Group ID. How to obtain it:- [Create a group], and get the chat_id of the group from the returned result.- Call the [Get the list of groups where the user or robot is] interface to query the chat_id of the group where the user or robot is.- Call the [Search the list of groups visible to the user or robot] to search for the chat_id of the group where the user or robot is and the group that is open to the user or robot"
+            }
+          },
+          "required": [
+            "chat_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "user_id",
+          "page_size": 50
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "user_id",
+          "page_size": 50
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "\"read ECONNRESET\"",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 6117.466241172
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chatMembers_get",
+    "original_name": "im_v1_chatMembers_get",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group member-Obtain group member list-Get the list of members of the group the user/bot is in",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "member_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID categories Options:open_id(Identifies a user to an app. The same user has different Open IDs in different apps. [How to get Open ID]),union_id(Identifies a user to a tenant that acts as a developer. A user has the same Union ID in apps developed by the same developer, and has different Union IDs in apps developed by different developers. A developer can use Union ID to link the same user's identities in multiple apps. [How to get Union ID]),user_id(Identifies a user to a tenant. The same user has different User IDs in different tenants. In one single tenant, a user has the same User ID in all apps （including store apps）. User ID is usually used to communicate user data between different apps. [How to get User ID])"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data entries returned in one request.- Since the returned group member list will filter out robot members, the number of group members returned may be less than the specified page_size.- If there are group members who join the group at the same time, they will be returned at once, which may cause the number of group members returned to be greater than the specified page_size"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "chat_id": {
+              "type": "string",
+              "description": "Group ID. How to obtain it:- [Create a group], and get the chat_id of the group from the returned result.- Call the [Get the list of groups where the user or robot is] interface to query the chat_id of the group where the user or robot is.- Call the [Search the list of groups visible to the user or robot] to search for the chat_id of the group where the user or robot is and the group that is open to the user or robot"
+            }
+          },
+          "required": [
+            "chat_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "user_id"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "user_id"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[{\"member_id\":\"9499ac79\",\"member_id_type\":\"user_id\",\"name\":\"邹工一\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"b8ccd178\",\"member_id_type\":\"user_id\",\"name\":\"杨希渊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"e97351f1\",\"member_id_type\":\"user_id\",\"name\":\"牛培智\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"3gae62ad\",\"member_id_type\":\"user_id\",\"name\":\"王文昊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"aadd343d\",\"member_id_type\":\"user_id\",\"name\":\"王文昊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"739f968d\",\"member_id_type\":\"user_id\",\"name\":\"袁梦莹\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"2368e5f5\",\"member_id_type\":\"user_id\",\"name\":\"王景行\",\"tenant_key\":\"1a61c6724cc3975d\"}],\"member_total\":7,\"page_token\":\"\",\"security_conf_limit\":0,\"trigger_security_conf_limit\":false}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 6153.742652385
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chatMembers_get",
+    "original_name": "im_v1_chatMembers_get",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group member-Obtain group member list-Get the list of members of the group the user/bot is in",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "member_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID categories Options:open_id(Identifies a user to an app. The same user has different Open IDs in different apps. [How to get Open ID]),union_id(Identifies a user to a tenant that acts as a developer. A user has the same Union ID in apps developed by the same developer, and has different Union IDs in apps developed by different developers. A developer can use Union ID to link the same user's identities in multiple apps. [How to get Union ID]),user_id(Identifies a user to a tenant. The same user has different User IDs in different tenants. In one single tenant, a user has the same User ID in all apps （including store apps）. User ID is usually used to communicate user data between different apps. [How to get User ID])"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data entries returned in one request.- Since the returned group member list will filter out robot members, the number of group members returned may be less than the specified page_size.- If there are group members who join the group at the same time, they will be returned at once, which may cause the number of group members returned to be greater than the specified page_size"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "chat_id": {
+              "type": "string",
+              "description": "Group ID. How to obtain it:- [Create a group], and get the chat_id of the group from the returned result.- Call the [Get the list of groups where the user or robot is] interface to query the chat_id of the group where the user or robot is.- Call the [Search the list of groups visible to the user or robot] to search for the chat_id of the group where the user or robot is and the group that is open to the user or robot"
+            }
+          },
+          "required": [
+            "chat_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "open_id"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "open_id"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[{\"member_id\":\"ou_e3ba4028e69dfc4172012013b1b5de2d\",\"member_id_type\":\"open_id\",\"name\":\"邹工一\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"ou_c2947fdf120bb3506636d125d86ef87d\",\"member_id_type\":\"open_id\",\"name\":\"杨希渊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"ou_35099a39664724180de2e0a7129b8fe8\",\"member_id_type\":\"open_id\",\"name\":\"牛培智\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"ou_3dfa11b69f24fa604737563c9f3998c7\",\"member_id_type\":\"open_id\",\"name\":\"王文昊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"ou_a95314725d58a8ce845d2af7eac7ee30\",\"member_id_type\":\"open_id\",\"name\":\"王文昊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"ou_8f2dff4b5fb9de3c67d5dc0a9246a706\",\"member_id_type\":\"open_id\",\"name\":\"袁梦莹\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"ou_ac7b03ba6558d88541fbbd4fea8c32b7\",\"member_id_type\":\"open_id\",\"name\":\"王景行\",\"tenant_key\":\"1a61c6724cc3975d\"}],\"member_total\":7,\"page_token\":\"\",\"security_conf_limit\":0,\"trigger_security_conf_limit\":false}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 6175.829074849
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chatMembers_get",
+    "original_name": "im_v1_chatMembers_get",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group member-Obtain group member list-Get the list of members of the group the user/bot is in",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "member_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID categories Options:open_id(Identifies a user to an app. The same user has different Open IDs in different apps. [How to get Open ID]),union_id(Identifies a user to a tenant that acts as a developer. A user has the same Union ID in apps developed by the same developer, and has different Union IDs in apps developed by different developers. A developer can use Union ID to link the same user's identities in multiple apps. [How to get Union ID]),user_id(Identifies a user to a tenant. The same user has different User IDs in different tenants. In one single tenant, a user has the same User ID in all apps （including store apps）. User ID is usually used to communicate user data between different apps. [How to get User ID])"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data entries returned in one request.- Since the returned group member list will filter out robot members, the number of group members returned may be less than the specified page_size.- If there are group members who join the group at the same time, they will be returned at once, which may cause the number of group members returned to be greater than the specified page_size"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "chat_id": {
+              "type": "string",
+              "description": "Group ID. How to obtain it:- [Create a group], and get the chat_id of the group from the returned result.- Call the [Get the list of groups where the user or robot is] interface to query the chat_id of the group where the user or robot is.- Call the [Search the list of groups visible to the user or robot] to search for the chat_id of the group where the user or robot is and the group that is open to the user or robot"
+            }
+          },
+          "required": [
+            "chat_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "union_id"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+        },
+        "params": {
+          "member_id_type": "union_id"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[{\"member_id\":\"on_ae876a3f3b641088d67e8ef6d3298640\",\"member_id_type\":\"union_id\",\"name\":\"邹工一\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"on_105b337dc72d219d493603549400010e\",\"member_id_type\":\"union_id\",\"name\":\"杨希渊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"on_0346e5f47fede1f5cea31926898b7cbc\",\"member_id_type\":\"union_id\",\"name\":\"牛培智\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"on_65412e3522fb7bd9e91c62a3648465d3\",\"member_id_type\":\"union_id\",\"name\":\"王文昊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"on_e04ce6170f0d48fa6d557f55a33bf47c\",\"member_id_type\":\"union_id\",\"name\":\"王文昊\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"on_b1eb6d8f066fc81a27d4ce8524c2ca49\",\"member_id_type\":\"union_id\",\"name\":\"袁梦莹\",\"tenant_key\":\"1a61c6724cc3975d\"},{\"member_id\":\"on_28313e44b78ece074dbdfb45b881c717\",\"member_id_type\":\"union_id\",\"name\":\"王景行\",\"tenant_key\":\"1a61c6724cc3975d\"}],\"member_total\":7,\"page_token\":\"\",\"security_conf_limit\":0,\"trigger_security_conf_limit\":false}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 6199.095864606
+  }
+]

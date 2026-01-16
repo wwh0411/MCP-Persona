@@ -1,0 +1,92 @@
+[
+  {
+    "tool_name": "xiaohongshu:get_login_qrcode",
+    "original_name": "get_login_qrcode",
+    "server": "xiaohongshu",
+    "tool_description": "获取登录二维码（返回 Base64 图片和超时时间）",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "你当前已处于登录状态"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123210322.0
+  },
+  {
+    "tool_name": "xiaohongshu:get_login_qrcode",
+    "original_name": "get_login_qrcode",
+    "server": "xiaohongshu",
+    "tool_description": "获取登录二维码（返回 Base64 图片和超时时间）",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "你当前已处于登录状态"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123210329.0
+  },
+  {
+    "tool_name": "xiaohongshu:get_login_qrcode",
+    "original_name": "get_login_qrcode",
+    "server": "xiaohongshu",
+    "tool_description": "获取登录二维码（返回 Base64 图片和超时时间）",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "你当前已处于登录状态"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123210337.0
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "tool_name": "google-calendar:edit_calendar_event",
+    "original_name": "edit_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Edit a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "eventId": "d94jjn8cbdq2oq1374pnk9suf4",
+          "event": {
+            "summary": "测试 MCP 日历集成（已编辑）",
+            "description": "这是一个通过 Google Calendar MCP 创建的测试事件 - 已修改",
+            "start": "2025-11-01",
+            "end": "2025-11-01",
+            "colorId": "6"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "eventId": "d94jjn8cbdq2oq1374pnk9suf4",
+          "event": {
+            "summary": "测试 MCP 日历集成（已编辑）",
+            "description": "这是一个通过 Google Calendar MCP 创建的测试事件 - 已修改",
+            "start": "2025-11-01",
+            "end": "2025-11-01",
+            "colorId": "6"
+          }
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528120079553150\\\\\"\",\"id\":\"d94jjn8cbdq2oq1374pnk9suf4\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=ZDk0ampuOGNiZHEyb3ExMzc0cG5rOXN1ZjQgbGlla29ubWNwQG0\",\"created\":\"2025-10-31T03:58:16.000Z\",\"updated\":\"2025-11-25T08:40:39.776Z\",\"summary\":\"测试 MCP 日历集成（已编辑）\",\"description\":\"这是一个通过 Google Calendar MCP 创建的测试事件 - 已修改\",\"colorId\":\"6\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-01\"},\"end\":{\"date\":\"2025-11-01\"},\"iCalUID\":\"d94jjn8cbdq2oq1374pnk9suf4@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125164040.0
+  },
+  {
+    "tool_name": "mcp-google-calendar:edit_calendar_event",
+    "original_name": "edit_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Edit a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "eventId": "ufjr90bfdc8pc0o03qqmvpj4bs",
+          "event": {
+            "summary": "团队周会 - MCP 演示（已更新）",
+            "description": "讨论 MCP 工具集成进度\n\n议程：\n1. Google Calendar 集成测试\n2. WeRead MCP 调试\n3. 其他 MCP 工具评估 - 内容已更新",
+            "start": "2025-11-05",
+            "end": "2025-11-05",
+            "colorId": "5"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "eventId": "ufjr90bfdc8pc0o03qqmvpj4bs",
+          "event": {
+            "summary": "团队周会 - MCP 演示（已更新）",
+            "description": "讨论 MCP 工具集成进度\n\n议程：\n1. Google Calendar 集成测试\n2. WeRead MCP 调试\n3. 其他 MCP 工具评估 - 内容已更新",
+            "start": "2025-11-05",
+            "end": "2025-11-05",
+            "colorId": "5"
+          }
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528120088015998\\\\\"\",\"id\":\"ufjr90bfdc8pc0o03qqmvpj4bs\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=dWZqcjkwYmZkYzhwYzBvMDNxcW12cGo0YnMgbGlla29ubWNwQG0\",\"created\":\"2025-10-31T07:04:47.000Z\",\"updated\":\"2025-11-25T08:40:44.007Z\",\"summary\":\"团队周会 - MCP 演示（已更新）\",\"description\":\"讨论 MCP 工具集成进度\\\\n\\\\n议程：\\\\n1. Google Calendar 集成测试\\\\n2. WeRead MCP 调试\\\\n3. 其他 MCP 工具评估 - 内容已更新\",\"colorId\":\"5\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-05\"},\"end\":{\"date\":\"2025-11-05\"},\"iCalUID\":\"ufjr90bfdc8pc0o03qqmvpj4bs@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125164044.0
+  }
+]

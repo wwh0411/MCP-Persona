@@ -1,0 +1,116 @@
+[
+  {
+    "tool_name": "google-calendar:delete_calendar_event",
+    "original_name": "delete_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Delete a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "eventId": "d94jjn8cbdq2oq1374pnk9suf4"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "eventId": "d94jjn8cbdq2oq1374pnk9suf4"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='Event deleted', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125164047.0
+  },
+  {
+    "tool_name": "mcp-google-calendar:delete_calendar_event",
+    "original_name": "delete_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Delete a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "primary",
+          "eventId": "ufjr90bfdc8pc0o03qqmvpj4bs"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "primary",
+          "eventId": "ufjr90bfdc8pc0o03qqmvpj4bs"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='Event deleted', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125164051.0
+  }
+]

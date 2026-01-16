@@ -1,0 +1,97 @@
+{
+  "monitor:get_cpu_info": {
+    "name": "get_cpu_info",
+    "original_name": "get_cpu_info",
+    "server": "monitor",
+    "description": "Get CPU information and usage",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "per_cpu": {
+          "default": false,
+          "description": "Whether to return data for each core",
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "monitor:get_disk_info": {
+    "name": "get_disk_info",
+    "original_name": "get_disk_info",
+    "server": "monitor",
+    "description": "Get disk usage information",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "all_partitions": {
+          "default": false,
+          "description": "Whether to return information for all partitions",
+          "type": "boolean"
+        },
+        "path": {
+          "default": "/",
+          "description": "Specify the disk path to query",
+          "type": "string"
+        }
+      }
+    }
+  },
+  "monitor:get_host_info": {
+    "name": "get_host_info",
+    "original_name": "get_host_info",
+    "server": "monitor",
+    "description": "Get host system information",
+    "input_schema": {
+      "type": "object"
+    }
+  },
+  "monitor:get_memory_info": {
+    "name": "get_memory_info",
+    "original_name": "get_memory_info",
+    "server": "monitor",
+    "description": "Get system memory usage information",
+    "input_schema": {
+      "type": "object"
+    }
+  },
+  "monitor:get_network_info": {
+    "name": "get_network_info",
+    "original_name": "get_network_info",
+    "server": "monitor",
+    "description": "Get network interface and traffic information",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "interface": {
+          "description": "Specify the network interface name to query (optional)",
+          "type": "string"
+        }
+      }
+    }
+  },
+  "monitor:get_process_info": {
+    "name": "get_process_info",
+    "original_name": "get_process_info",
+    "server": "monitor",
+    "description": "Get process information",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "default": 10,
+          "description": "Limit the number of processes returned",
+          "type": "number"
+        },
+        "pid": {
+          "description": "Process ID. If not specified, returns summary information for all processes",
+          "type": "number"
+        },
+        "sort_by": {
+          "default": "cpu",
+          "description": "Sort field (cpu, memory, pid, name)",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

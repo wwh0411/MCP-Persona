@@ -1,0 +1,62 @@
+[
+  {
+    "tool_name": "notion:notion_list_all_users",
+    "original_name": "notion_list_all_users",
+    "server": "notion",
+    "tool_description": "List all users in the Notion workspace. **Note:** This function requires upgrading to the Notion Enterprise plan and using an Organization API key to avoid permission errors.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination start cursor for listing users"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of users to retrieve (max 100)"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      }
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "page_size": 50,
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "page_size": 50,
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"list\",\n  \"results\": [\n    {\n      \"object\": \"user\",\n      \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\",\n      \"name\": \" liekon\",\n      \"avatar_url\": \"https://lh3.googleusercontent.com/a/ACg8ocILCkT_jmxpIdxDqER3YtoUrln1u-s-WSzHR4TQyJXjAv0V4g=s100\",\n      \"type\": \"person\",\n      \"person\": {\n        \"email\": \"liekonmcp@gmail.com\"\n      }\n    },\n    {\n      \"object\": \"user\",\n      \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\",\n      \"name\": \"MCP-test\",\n      \"avatar_url\": null,\n      \"type\": \"bot\",\n      \"bot\": {\n        \"owner\": {\n          \"type\": \"workspace\",\n          \"workspace\": true\n        },\n        \"workspace_name\": \"liekon的工作空间\",\n        \"workspace_id\": \"5125bf41-9b20-8114-8ec2-00034fafb617\",\n        \"workspace_limits\": {\n          \"max_file_upload_size_in_bytes\": 5242880\n        }\n      }\n    },\n    {\n      \"object\": \"user\",\n      \"id\": \"29c5bf41-9b20-8100-bf1b-0027c693614b\",\n      \"name\": \"Pipedream\",\n      \"avatar_url\": \"https://s3-us-west-2.amazonaws.com/public.notion-static.com/67274412-a787-4700-af77-da8c671c77d4/favicon-512x512.jpg\",\n      \"type\": \"bot\",\n      \"bot\": {}\n    }\n  ],\n  \"next_cursor\": null,\n  \"has_more\": false,\n  \"type\": \"user\",\n  \"user\": {},\n  \"request_id\": \"a1ac0860-6cf0-494c-b8d7-911fa42f118d\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251209144138.0
+  }
+]

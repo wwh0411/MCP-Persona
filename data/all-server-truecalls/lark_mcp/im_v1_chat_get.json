@@ -1,0 +1,182 @@
+[
+  {
+    "tool_name": "lark-mcp:im_v1_chat_get",
+    "original_name": "im_v1_chat_get",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group management-Obtain group information-Obtains basic information such as group name, description, profile photo, and owner ID",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "chat_id": {
+              "type": "string",
+              "description": "Group ID. How to obtain it:- [Create a group], and get the chat_id of the group from the returned result.- Call the [Get the list of groups where the user or bot is] interface to query the chat_id of the group where the user or bot is.- Call the [Search the list of groups visible to the user or bot] to search for the chat_id of the group where the user or bot is and the group that is open to the user or bot"
+            }
+          },
+          "required": [
+            "chat_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "path": {
+            "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+          },
+          "params": {
+            "user_id_type": "open_id"
+          },
+          "useUAT": false
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "path": {
+            "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+          },
+          "params": {
+            "user_id_type": "open_id"
+          },
+          "useUAT": false
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"add_member_permission\":\"all_members\",\"at_all_permission\":\"all_members\",\"avatar\":\"https://s1-imfile.feishucdn.com/static-resource/v1/default-avatar_13c2bea9-06d8-4540-a8c2-c8f014dd148a~?image_size=100x100&cut_type=&quality=&format=jpeg&sticker_format=.webp\",\"bot_count\":\"1\",\"bot_manager_id_list\":[],\"chat_mode\":\"group\",\"chat_status\":\"normal\",\"chat_tag\":\"no_tag\",\"chat_type\":\"private\",\"description\":\"\",\"edit_permission\":\"all_members\",\"external\":false,\"group_message_type\":\"chat\",\"hide_member_count_setting\":\"all_members\",\"i18n_names\":{\"en_us\":\"\",\"ja_jp\":\"\",\"zh_cn\":\"\"},\"join_message_visibility\":\"all_members\",\"leave_message_visibility\":\"only_owner\",\"membership_approval\":\"no_approval_required\",\"moderation_permission\":\"all_members\",\"name\":\"MCP-Chatbot\",\"owner_id\":\"ou_c2947fdf120bb3506636d125d86ef87d\",\"owner_id_type\":\"open_id\",\"pin_manage_setting\":\"all_members\",\"restricted_mode_setting\":{\"download_has_permission_setting\":\"all_members\",\"message_has_permission_setting\":\"all_members\",\"screenshot_has_permission_setting\":\"all_members\",\"status\":false},\"share_card_permission\":\"allowed\",\"tenant_key\":\"1a61c6724cc3975d\",\"urgent_setting\":\"all_members\",\"user_count\":\"7\",\"user_manager_id_list\":[],\"video_conference_setting\":\"all_members\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251217141210.0
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chat_get",
+    "original_name": "im_v1_chat_get",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group management-Obtain group information-Obtains basic information such as group name, description, profile photo, and owner ID",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "chat_id": {
+              "type": "string",
+              "description": "Group ID. How to obtain it:- [Create a group], and get the chat_id of the group from the returned result.- Call the [Get the list of groups where the user or bot is] interface to query the chat_id of the group where the user or bot is.- Call the [Search the list of groups visible to the user or bot] to search for the chat_id of the group where the user or bot is and the group that is open to the user or bot"
+            }
+          },
+          "required": [
+            "chat_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "path": {
+            "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+          },
+          "params": {
+            "user_id_type": "open_id"
+          },
+          "useUAT": false
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "path": {
+            "chat_id": "oc_89fcbe5a02de25128f3975c3e9e79450"
+          },
+          "params": {
+            "user_id_type": "open_id"
+          },
+          "useUAT": false
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"add_member_permission\":\"all_members\",\"at_all_permission\":\"all_members\",\"avatar\":\"https://s3-imfile.feishucdn.com/static-resource/v1/default-avatar_13c2bea9-06d8-4540-a8c2-c8f014dd148a~?image_size=100x100&cut_type=&quality=&format=jpeg&sticker_format=.webp\",\"bot_count\":\"1\",\"bot_manager_id_list\":[],\"chat_mode\":\"group\",\"chat_status\":\"normal\",\"chat_tag\":\"no_tag\",\"chat_type\":\"private\",\"description\":\"\",\"edit_permission\":\"all_members\",\"external\":false,\"group_message_type\":\"chat\",\"hide_member_count_setting\":\"all_members\",\"i18n_names\":{\"en_us\":\"\",\"ja_jp\":\"\",\"zh_cn\":\"\"},\"join_message_visibility\":\"all_members\",\"leave_message_visibility\":\"only_owner\",\"membership_approval\":\"no_approval_required\",\"moderation_permission\":\"all_members\",\"name\":\"MCP-Chatbot\",\"owner_id\":\"ou_c2947fdf120bb3506636d125d86ef87d\",\"owner_id_type\":\"open_id\",\"pin_manage_setting\":\"all_members\",\"restricted_mode_setting\":{\"download_has_permission_setting\":\"all_members\",\"message_has_permission_setting\":\"all_members\",\"screenshot_has_permission_setting\":\"all_members\",\"status\":false},\"share_card_permission\":\"allowed\",\"tenant_key\":\"1a61c6724cc3975d\",\"urgent_setting\":\"all_members\",\"user_count\":\"7\",\"user_manager_id_list\":[],\"video_conference_setting\":\"all_members\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251217152653.0
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "financial-research-mcp-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@hollaugo/financial-research-mcp-server",
+        "--key",
+        "651f3bdb-e2bd-4e98-847b-0631f0bb9159",
+        "--profile",
+        "healthy-damselfly-p0wQCt"
+      ]
+    }
+  }
+}

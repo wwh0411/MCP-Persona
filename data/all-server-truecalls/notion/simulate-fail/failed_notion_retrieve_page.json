@@ -1,0 +1,137 @@
+[
+  {
+    "tool_name": "notion:notion_retrieve_page",
+    "original_name": "notion_retrieve_page",
+    "server": "notion",
+    "tool_description": "Retrieve a page from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID of the page to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "page_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\"error\":\"Missing required argument: page_id\"}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876578.101372906
+  },
+  {
+    "tool_name": "notion:notion_retrieve_page",
+    "original_name": "notion_retrieve_page",
+    "server": "notion",
+    "tool_description": "Retrieve a page from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID of the page to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "page_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "page_id": "invalid-uuid-format",
+          "format": "xml"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "page_id": "invalid-uuid-format",
+          "format": "xml"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 400,\\n  \"code\": \"validation_error\",\\n  \"message\": \"path failed validation: path.page_id should be a valid uuid, instead was `\\\\\"invalid-uuid-format\\\\\"`.\",\\n  \"request_id\": \"13126feb-2f3f-404c-ad8b-6d32934c0892\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876581.686230473
+  },
+  {
+    "tool_name": "notion:notion_retrieve_page",
+    "original_name": "notion_retrieve_page",
+    "server": "notion",
+    "tool_description": "Retrieve a page from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID of the page to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "page_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "page_id": "2c25bf41-9b20-80a2-9d6d-e80d7f050432",
+          "format": "xml"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "page_id": "2c25bf41-9b20-80a2-9d6d-e80d7f050432",
+          "format": "xml"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"page\",\\n  \"id\": \"2c25bf41-9b20-80a2-9d6d-e80d7f050432\",\\n  \"created_time\": \"2025-12-07T12:29:00.000Z\",\\n  \"last_edited_time\": \"2025-12-09T06:41:00.000Z\",\\n  \"created_by\": {\\n    \"object\": \"user\",\\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n  },\\n  \"last_edited_by\": {\\n    \"object\": \"user\",\\n    \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\\n  },\\n  \"cover\": null,\\n  \"icon\": null,\\n  \"parent\": {\\n    \"type\": \"workspace\",\\n    \"workspace\": true\\n  },\\n  \"archived\": false,\\n  \"in_trash\": false,\\n  \"is_locked\": false,\\n  \"properties\": {\\n    \"title\": {\\n      \"id\": \"title\",\\n      \"type\": \"title\",\\n      \"title\": [\\n        {\\n          \"type\": \"text\",\\n          \"text\": {\\n            \"content\": \"Updated MCP Meeting\",\\n            \"link\": null\\n          },\\n          \"annotations\": {\\n            \"bold\": false,\\n            \"italic\": false,\\n            \"strikethrough\": false,\\n            \"underline\": false,\\n            \"code\": false,\\n            \"color\": \"default\"\\n          },\\n          \"plain_text\": \"Updated MCP Meeting\",\\n          \"href\": null\\n        }\\n      ]\\n    }\\n  },\\n  \"url\": \"https://www.notion.so/Updated-MCP-Meeting-2c25bf419b2080a29d6de80d7f050432\",\\n  \"public_url\": null,\\n  \"request_id\": \"0b7e1847-e147-417c-b080-24ceb74130f2\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876585.939724382
+  }
+]

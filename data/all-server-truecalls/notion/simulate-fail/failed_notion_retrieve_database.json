@@ -1,0 +1,137 @@
+[
+  {
+    "tool_name": "notion:notion_retrieve_database",
+    "original_name": "notion_retrieve_database",
+    "server": "notion",
+    "tool_description": "Retrieve a database in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "database_id": {
+          "type": "string",
+          "description": "The ID of the database to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "database_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 404,\\n  \"code\": \"object_not_found\",\\n  \"message\": \"Could not find database with ID: undefine-d---. Make sure the relevant pages and databases are shared with your integration.\",\\n  \"request_id\": \"8e1275e8-ff09-4f38-aade-ed728041a961\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876647.365495252
+  },
+  {
+    "tool_name": "notion:notion_retrieve_database",
+    "original_name": "notion_retrieve_database",
+    "server": "notion",
+    "tool_description": "Retrieve a database in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "database_id": {
+          "type": "string",
+          "description": "The ID of the database to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "database_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "database_id": "invalid-uuid-format",
+          "format": "xml"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "database_id": "invalid-uuid-format",
+          "format": "xml"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 404,\\n  \"code\": \"object_not_found\",\\n  \"message\": \"Could not find database with ID: invalid--uuid--for-mat-. Make sure the relevant pages and databases are shared with your integration.\",\\n  \"request_id\": \"ef011228-174a-4e98-b7e6-50407b80e510\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876650.913248235
+  },
+  {
+    "tool_name": "notion:notion_retrieve_database",
+    "original_name": "notion_retrieve_database",
+    "server": "notion",
+    "tool_description": "Retrieve a database in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "database_id": {
+          "type": "string",
+          "description": "The ID of the database to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "database_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "database_id": 12345678,
+          "format": "html"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "database_id": 12345678,
+          "format": "html"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 404,\\n  \"code\": \"object_not_found\",\\n  \"message\": \"Could not find database with ID: 12345678----. Make sure the relevant pages and databases are shared with your integration.\",\\n  \"request_id\": \"f20940a8-9a76-4679-95ae-a652d166fc59\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876656.497756621
+  }
+]

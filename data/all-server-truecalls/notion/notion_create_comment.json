@@ -1,0 +1,1181 @@
+[
+  {
+    "tool_name": "notion:notion_create_comment",
+    "original_name": "notion_create_comment",
+    "server": "notion",
+    "tool_description": "Create a comment in Notion. This requires the integration to have 'insert comment' capabilities. You can either specify a page parent or a discussion_id, but not both.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "parent": {
+          "type": "object",
+          "description": "Parent object that specifies the page to comment on. Must include a page_id if used.",
+          "properties": {
+            "page_id": {
+              "type": "string",
+              "description": "The ID of the page to comment on.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+            }
+          }
+        },
+        "discussion_id": {
+          "type": "string",
+          "description": "The ID of an existing discussion thread to add a comment to.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "rich_text": {
+          "type": "array",
+          "description": "Array of rich text objects representing the comment content.",
+          "items": {
+            "type": "object",
+            "description": "A rich text object.",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "The type of this rich text object. Possible values: text, mention, equation.",
+                "enum": [
+                  "text",
+                  "mention",
+                  "equation"
+                ]
+              },
+              "text": {
+                "type": "object",
+                "description": "Object containing text content and optional link info. Required if type is 'text'.",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "description": "The actual text content."
+                  },
+                  "link": {
+                    "type": "object",
+                    "description": "Optional link object with a 'url' field. Do NOT provide a NULL value, just ignore this field no link.",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "The URL the text links to."
+                      }
+                    }
+                  }
+                }
+              },
+              "mention": {
+                "type": "object",
+                "description": "Mention object if type is 'mention'. Represents an inline mention of a database, date, link preview, page, template mention, or user.",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "The type of the mention.",
+                    "enum": [
+                      "database",
+                      "date",
+                      "link_preview",
+                      "page",
+                      "template_mention",
+                      "user"
+                    ]
+                  },
+                  "database": {
+                    "type": "object",
+                    "description": "Database mention object. Contains a database reference with an 'id' field.",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "The ID of the mentioned database.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  },
+                  "date": {
+                    "type": "object",
+                    "description": "Date mention object, containing a date property value object.",
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "description": "An ISO 8601 formatted start date or date-time."
+                      },
+                      "end": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "An ISO 8601 formatted end date or date-time, or null if not a range."
+                      },
+                      "time_zone": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Time zone information for start and end. If null, times are in UTC."
+                      }
+                    },
+                    "required": [
+                      "start"
+                    ]
+                  },
+                  "link_preview": {
+                    "type": "object",
+                    "description": "Link Preview mention object, containing a URL for the link preview.",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "The URL for the link preview."
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ]
+                  },
+                  "page": {
+                    "type": "object",
+                    "description": "Page mention object, containing a page reference with an 'id' field.",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "The ID of the mentioned page.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  },
+                  "template_mention": {
+                    "type": "object",
+                    "description": "Template mention object, can be a template_mention_date or template_mention_user.",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "template_mention_date",
+                          "template_mention_user"
+                        ],
+                        "description": "The template mention type."
+                      },
+                      "template_mention_date": {
+                        "type": "string",
+                        "enum": [
+                          "today",
+                          "now"
+                        ],
+                        "description": "For template_mention_date type, the date keyword."
+                      },
+                      "template_mention_user": {
+                        "type": "string",
+                        "enum": [
+                          "me"
+                        ],
+                        "description": "For template_mention_user type, the user keyword."
+                      }
+                    }
+                  },
+                  "user": {
+                    "type": "object",
+                    "description": "User mention object, contains a user reference.",
+                    "properties": {
+                      "object": {
+                        "type": "string",
+                        "description": "Should be 'user'.",
+                        "enum": [
+                          "user"
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "description": "The ID of the user.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+                      }
+                    },
+                    "required": [
+                      "object",
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "oneOf": [
+                  {
+                    "required": [
+                      "database"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "date"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "link_preview"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "page"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "template_mention"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "user"
+                    ]
+                  }
+                ]
+              },
+              "equation": {
+                "type": "object",
+                "description": "Equation object if type is 'equation'. Represents an inline LaTeX equation.",
+                "properties": {
+                  "expression": {
+                    "type": "string",
+                    "description": "LaTeX string representing the inline equation."
+                  }
+                },
+                "required": [
+                  "expression"
+                ]
+              },
+              "annotations": {
+                "type": "object",
+                "description": "Styling information for the text. By default, give nothing for default text.",
+                "properties": {
+                  "bold": {
+                    "type": "boolean"
+                  },
+                  "italic": {
+                    "type": "boolean"
+                  },
+                  "strikethrough": {
+                    "type": "boolean"
+                  },
+                  "underline": {
+                    "type": "boolean"
+                  },
+                  "code": {
+                    "type": "boolean"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Color for the text.",
+                    "enum": [
+                      "default",
+                      "blue",
+                      "blue_background",
+                      "brown",
+                      "brown_background",
+                      "gray",
+                      "gray_background",
+                      "green",
+                      "green_background",
+                      "orange",
+                      "orange_background",
+                      "pink",
+                      "pink_background",
+                      "purple",
+                      "purple_background",
+                      "red",
+                      "red_background",
+                      "yellow",
+                      "yellow_background"
+                    ]
+                  }
+                }
+              },
+              "href": {
+                "type": "string",
+                "description": "The URL of any link or mention in this text, if any. Do NOT provide a NULL value, just ignore this field if there is no link or mention."
+              },
+              "plain_text": {
+                "type": "string",
+                "description": "The plain text without annotations."
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "rich_text"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "parent": {
+            "page_id": "2c25bf41-9b20-80a2-9d6d-e80d7f050432"
+          },
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "刚刚查看了这个会议页面，看起来很有意思！我想了解更多关于MCP项目的细节。"
+              }
+            }
+          ],
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "parent": {
+            "page_id": "2c25bf41-9b20-80a2-9d6d-e80d7f050432"
+          },
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "刚刚查看了这个会议页面，看起来很有意思！我想了解更多关于MCP项目的细节。"
+              }
+            }
+          ],
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"comment\",\n  \"id\": \"2c25bf41-9b20-8128-9b5f-001d447b478d\",\n  \"parent\": {\n    \"type\": \"page_id\",\n    \"page_id\": \"2c25bf41-9b20-80a2-9d6d-e80d7f050432\"\n  },\n  \"discussion_id\": \"2c25bf41-9b20-81a6-b85d-001c2aeedf38\",\n  \"created_time\": \"2025-12-07T12:41:00.000Z\",\n  \"last_edited_time\": \"2025-12-07T12:41:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\n  },\n  \"rich_text\": [\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \"刚刚查看了这个会议页面，看起来很有意思！我想了解更多关于MCP项目的细节。\",\n        \"link\": null\n      },\n      \"annotations\": {\n        \"bold\": false,\n        \"italic\": false,\n        \"strikethrough\": false,\n        \"underline\": false,\n        \"code\": false,\n        \"color\": \"default\"\n      },\n      \"plain_text\": \"刚刚查看了这个会议页面，看起来很有意思！我想了解更多关于MCP项目的细节。\",\n      \"href\": null\n    }\n  ],\n  \"display_name\": {\n    \"type\": \"integration\",\n    \"resolved_name\": \"MCP-test\"\n  },\n  \"request_id\": \"14d757a9-8b32-4687-a788-a64d4d907147\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251207204132.0
+  },
+  {
+    "tool_name": "notion:notion_create_comment",
+    "original_name": "notion_create_comment",
+    "server": "notion",
+    "tool_description": "Create a comment in Notion. This requires the integration to have 'insert comment' capabilities. You can either specify a page parent or a discussion_id, but not both.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "parent": {
+          "type": "object",
+          "description": "Parent object that specifies the page to comment on. Must include a page_id if used.",
+          "properties": {
+            "page_id": {
+              "type": "string",
+              "description": "The ID of the page to comment on.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+            }
+          }
+        },
+        "discussion_id": {
+          "type": "string",
+          "description": "The ID of an existing discussion thread to add a comment to.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "rich_text": {
+          "type": "array",
+          "description": "Array of rich text objects representing the comment content.",
+          "items": {
+            "type": "object",
+            "description": "A rich text object.",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "The type of this rich text object. Possible values: text, mention, equation.",
+                "enum": [
+                  "text",
+                  "mention",
+                  "equation"
+                ]
+              },
+              "text": {
+                "type": "object",
+                "description": "Object containing text content and optional link info. Required if type is 'text'.",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "description": "The actual text content."
+                  },
+                  "link": {
+                    "type": "object",
+                    "description": "Optional link object with a 'url' field. Do NOT provide a NULL value, just ignore this field no link.",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "The URL the text links to."
+                      }
+                    }
+                  }
+                }
+              },
+              "mention": {
+                "type": "object",
+                "description": "Mention object if type is 'mention'. Represents an inline mention of a database, date, link preview, page, template mention, or user.",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "The type of the mention.",
+                    "enum": [
+                      "database",
+                      "date",
+                      "link_preview",
+                      "page",
+                      "template_mention",
+                      "user"
+                    ]
+                  },
+                  "database": {
+                    "type": "object",
+                    "description": "Database mention object. Contains a database reference with an 'id' field.",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "The ID of the mentioned database.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  },
+                  "date": {
+                    "type": "object",
+                    "description": "Date mention object, containing a date property value object.",
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "description": "An ISO 8601 formatted start date or date-time."
+                      },
+                      "end": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "An ISO 8601 formatted end date or date-time, or null if not a range."
+                      },
+                      "time_zone": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Time zone information for start and end. If null, times are in UTC."
+                      }
+                    },
+                    "required": [
+                      "start"
+                    ]
+                  },
+                  "link_preview": {
+                    "type": "object",
+                    "description": "Link Preview mention object, containing a URL for the link preview.",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "The URL for the link preview."
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ]
+                  },
+                  "page": {
+                    "type": "object",
+                    "description": "Page mention object, containing a page reference with an 'id' field.",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "The ID of the mentioned page.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  },
+                  "template_mention": {
+                    "type": "object",
+                    "description": "Template mention object, can be a template_mention_date or template_mention_user.",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "template_mention_date",
+                          "template_mention_user"
+                        ],
+                        "description": "The template mention type."
+                      },
+                      "template_mention_date": {
+                        "type": "string",
+                        "enum": [
+                          "today",
+                          "now"
+                        ],
+                        "description": "For template_mention_date type, the date keyword."
+                      },
+                      "template_mention_user": {
+                        "type": "string",
+                        "enum": [
+                          "me"
+                        ],
+                        "description": "For template_mention_user type, the user keyword."
+                      }
+                    }
+                  },
+                  "user": {
+                    "type": "object",
+                    "description": "User mention object, contains a user reference.",
+                    "properties": {
+                      "object": {
+                        "type": "string",
+                        "description": "Should be 'user'.",
+                        "enum": [
+                          "user"
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "description": "The ID of the user.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+                      }
+                    },
+                    "required": [
+                      "object",
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "oneOf": [
+                  {
+                    "required": [
+                      "database"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "date"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "link_preview"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "page"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "template_mention"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "user"
+                    ]
+                  }
+                ]
+              },
+              "equation": {
+                "type": "object",
+                "description": "Equation object if type is 'equation'. Represents an inline LaTeX equation.",
+                "properties": {
+                  "expression": {
+                    "type": "string",
+                    "description": "LaTeX string representing the inline equation."
+                  }
+                },
+                "required": [
+                  "expression"
+                ]
+              },
+              "annotations": {
+                "type": "object",
+                "description": "Styling information for the text. By default, give nothing for default text.",
+                "properties": {
+                  "bold": {
+                    "type": "boolean"
+                  },
+                  "italic": {
+                    "type": "boolean"
+                  },
+                  "strikethrough": {
+                    "type": "boolean"
+                  },
+                  "underline": {
+                    "type": "boolean"
+                  },
+                  "code": {
+                    "type": "boolean"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Color for the text.",
+                    "enum": [
+                      "default",
+                      "blue",
+                      "blue_background",
+                      "brown",
+                      "brown_background",
+                      "gray",
+                      "gray_background",
+                      "green",
+                      "green_background",
+                      "orange",
+                      "orange_background",
+                      "pink",
+                      "pink_background",
+                      "purple",
+                      "purple_background",
+                      "red",
+                      "red_background",
+                      "yellow",
+                      "yellow_background"
+                    ]
+                  }
+                }
+              },
+              "href": {
+                "type": "string",
+                "description": "The URL of any link or mention in this text, if any. Do NOT provide a NULL value, just ignore this field if there is no link or mention."
+              },
+              "plain_text": {
+                "type": "string",
+                "description": "The plain text without annotations."
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "rich_text"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "parent": {
+            "page_id": "29c5bf41-9b20-8070-b271-fb3bcc083310"
+          },
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "你好！@"
+              }
+            },
+            {
+              "type": "mention",
+              "mention": {
+                "type": "user",
+                "user": {
+                  "id": "29cd872b-594c-8172-b723-0002706e35a6"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": {
+                "content": " 我对这个项目很感兴趣！"
+              }
+            }
+          ],
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "parent": {
+            "page_id": "29c5bf41-9b20-8070-b271-fb3bcc083310"
+          },
+          "rich_text": [
+            {
+              "type": "text",
+              "text": {
+                "content": "你好！@"
+              }
+            },
+            {
+              "type": "mention",
+              "mention": {
+                "type": "user",
+                "user": {
+                  "id": "29cd872b-594c-8172-b723-0002706e35a6"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": {
+                "content": " 我对这个项目很感兴趣！"
+              }
+            }
+          ],
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"comment\",\n  \"id\": \"2c25bf41-9b20-814e-9050-001df04792e5\",\n  \"parent\": {\n    \"type\": \"page_id\",\n    \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\n  },\n  \"discussion_id\": \"2c25bf41-9b20-8133-b401-001c8a7b64a8\",\n  \"created_time\": \"2025-12-07T12:41:00.000Z\",\n  \"last_edited_time\": \"2025-12-07T12:41:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\n  },\n  \"rich_text\": [\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \"你好！@\",\n        \"link\": null\n      },\n      \"annotations\": {\n        \"bold\": false,\n        \"italic\": false,\n        \"strikethrough\": false,\n        \"underline\": false,\n        \"code\": false,\n        \"color\": \"default\"\n      },\n      \"plain_text\": \"你好！@\",\n      \"href\": null\n    },\n    {\n      \"type\": \"mention\",\n      \"mention\": {\n        \"type\": \"user\",\n        \"user\": {\n          \"object\": \"user\",\n          \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\",\n          \"name\": \" liekon\",\n          \"avatar_url\": \"https://lh3.googleusercontent.com/a/ACg8ocILCkT_jmxpIdxDqER3YtoUrln1u-s-WSzHR4TQyJXjAv0V4g=s100\",\n          \"type\": \"person\",\n          \"person\": {\n            \"email\": \"liekonmcp@gmail.com\"\n          }\n        }\n      },\n      \"annotations\": {\n        \"bold\": false,\n        \"italic\": false,\n        \"strikethrough\": false,\n        \"underline\": false,\n        \"code\": false,\n        \"color\": \"default\"\n      },\n      \"plain_text\": \"@ liekon\",\n      \"href\": null\n    },\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \" 我对这个项目很感兴趣！\",\n        \"link\": null\n      },\n      \"annotations\": {\n        \"bold\": false,\n        \"italic\": false,\n        \"strikethrough\": false,\n        \"underline\": false,\n        \"code\": false,\n        \"color\": \"default\"\n      },\n      \"plain_text\": \" 我对这个项目很感兴趣！\",\n      \"href\": null\n    }\n  ],\n  \"display_name\": {\n    \"type\": \"integration\",\n    \"resolved_name\": \"MCP-test\"\n  },\n  \"request_id\": \"7d7acceb-4e4f-4106-bc19-4acdedd36473\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251207204150.0
+  },
+  {
+    "tool_name": "notion:notion_create_comment",
+    "original_name": "notion_create_comment",
+    "server": "notion",
+    "tool_description": "Create a comment in Notion. This requires the integration to have 'insert comment' capabilities. You can either specify a page parent or a discussion_id, but not both.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "parent": {
+          "type": "object",
+          "description": "Parent object that specifies the page to comment on. Must include a page_id if used.",
+          "properties": {
+            "page_id": {
+              "type": "string",
+              "description": "The ID of the page to comment on.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+            }
+          }
+        },
+        "discussion_id": {
+          "type": "string",
+          "description": "The ID of an existing discussion thread to add a comment to.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "rich_text": {
+          "type": "array",
+          "description": "Array of rich text objects representing the comment content.",
+          "items": {
+            "type": "object",
+            "description": "A rich text object.",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "The type of this rich text object. Possible values: text, mention, equation.",
+                "enum": [
+                  "text",
+                  "mention",
+                  "equation"
+                ]
+              },
+              "text": {
+                "type": "object",
+                "description": "Object containing text content and optional link info. Required if type is 'text'.",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "description": "The actual text content."
+                  },
+                  "link": {
+                    "type": "object",
+                    "description": "Optional link object with a 'url' field. Do NOT provide a NULL value, just ignore this field no link.",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "The URL the text links to."
+                      }
+                    }
+                  }
+                }
+              },
+              "mention": {
+                "type": "object",
+                "description": "Mention object if type is 'mention'. Represents an inline mention of a database, date, link preview, page, template mention, or user.",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "The type of the mention.",
+                    "enum": [
+                      "database",
+                      "date",
+                      "link_preview",
+                      "page",
+                      "template_mention",
+                      "user"
+                    ]
+                  },
+                  "database": {
+                    "type": "object",
+                    "description": "Database mention object. Contains a database reference with an 'id' field.",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "The ID of the mentioned database.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  },
+                  "date": {
+                    "type": "object",
+                    "description": "Date mention object, containing a date property value object.",
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "description": "An ISO 8601 formatted start date or date-time."
+                      },
+                      "end": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "An ISO 8601 formatted end date or date-time, or null if not a range."
+                      },
+                      "time_zone": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Time zone information for start and end. If null, times are in UTC."
+                      }
+                    },
+                    "required": [
+                      "start"
+                    ]
+                  },
+                  "link_preview": {
+                    "type": "object",
+                    "description": "Link Preview mention object, containing a URL for the link preview.",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "The URL for the link preview."
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ]
+                  },
+                  "page": {
+                    "type": "object",
+                    "description": "Page mention object, containing a page reference with an 'id' field.",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "The ID of the mentioned page.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  },
+                  "template_mention": {
+                    "type": "object",
+                    "description": "Template mention object, can be a template_mention_date or template_mention_user.",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "template_mention_date",
+                          "template_mention_user"
+                        ],
+                        "description": "The template mention type."
+                      },
+                      "template_mention_date": {
+                        "type": "string",
+                        "enum": [
+                          "today",
+                          "now"
+                        ],
+                        "description": "For template_mention_date type, the date keyword."
+                      },
+                      "template_mention_user": {
+                        "type": "string",
+                        "enum": [
+                          "me"
+                        ],
+                        "description": "For template_mention_user type, the user keyword."
+                      }
+                    }
+                  },
+                  "user": {
+                    "type": "object",
+                    "description": "User mention object, contains a user reference.",
+                    "properties": {
+                      "object": {
+                        "type": "string",
+                        "description": "Should be 'user'.",
+                        "enum": [
+                          "user"
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "description": "The ID of the user.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+                      }
+                    },
+                    "required": [
+                      "object",
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "oneOf": [
+                  {
+                    "required": [
+                      "database"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "date"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "link_preview"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "page"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "template_mention"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "user"
+                    ]
+                  }
+                ]
+              },
+              "equation": {
+                "type": "object",
+                "description": "Equation object if type is 'equation'. Represents an inline LaTeX equation.",
+                "properties": {
+                  "expression": {
+                    "type": "string",
+                    "description": "LaTeX string representing the inline equation."
+                  }
+                },
+                "required": [
+                  "expression"
+                ]
+              },
+              "annotations": {
+                "type": "object",
+                "description": "Styling information for the text. By default, give nothing for default text.",
+                "properties": {
+                  "bold": {
+                    "type": "boolean"
+                  },
+                  "italic": {
+                    "type": "boolean"
+                  },
+                  "strikethrough": {
+                    "type": "boolean"
+                  },
+                  "underline": {
+                    "type": "boolean"
+                  },
+                  "code": {
+                    "type": "boolean"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Color for the text.",
+                    "enum": [
+                      "default",
+                      "blue",
+                      "blue_background",
+                      "brown",
+                      "brown_background",
+                      "gray",
+                      "gray_background",
+                      "green",
+                      "green_background",
+                      "orange",
+                      "orange_background",
+                      "pink",
+                      "pink_background",
+                      "purple",
+                      "purple_background",
+                      "red",
+                      "red_background",
+                      "yellow",
+                      "yellow_background"
+                    ]
+                  }
+                }
+              },
+              "href": {
+                "type": "string",
+                "description": "The URL of any link or mention in this text, if any. Do NOT provide a NULL value, just ignore this field if there is no link or mention."
+              },
+              "plain_text": {
+                "type": "string",
+                "description": "The plain text without annotations."
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "rich_text"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "parent": {
+            "page_id": "2c25bf41-9b20-803a-a257-ce90f2adf892"
+          },
+          "rich_text": [
+            {
+              "type": "text",
+              "annotations": {
+                "bold": true
+              },
+              "text": {
+                "content": "MCPflow项目进展"
+              }
+            },
+            {
+              "type": "text",
+              "text": {
+                "content": "\n\n我建议参考 "
+              }
+            },
+            {
+              "type": "text",
+              "text": {
+                "content": "相关文档",
+                "link": {
+                  "url": "https://github.com/modelcontextprotocol"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": {
+                "content": " 来了解最新的开发进展。"
+              }
+            }
+          ],
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "parent": {
+            "page_id": "2c25bf41-9b20-803a-a257-ce90f2adf892"
+          },
+          "rich_text": [
+            {
+              "type": "text",
+              "annotations": {
+                "bold": true
+              },
+              "text": {
+                "content": "MCPflow项目进展"
+              }
+            },
+            {
+              "type": "text",
+              "text": {
+                "content": "\n\n我建议参考 "
+              }
+            },
+            {
+              "type": "text",
+              "text": {
+                "content": "相关文档",
+                "link": {
+                  "url": "https://github.com/modelcontextprotocol"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": {
+                "content": " 来了解最新的开发进展。"
+              }
+            }
+          ],
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"comment\",\n  \"id\": \"2c25bf41-9b20-81ee-9b87-001de917b6a5\",\n  \"parent\": {\n    \"type\": \"page_id\",\n    \"page_id\": \"2c25bf41-9b20-803a-a257-ce90f2adf892\"\n  },\n  \"discussion_id\": \"2c25bf41-9b20-81ca-b26b-001cacaea2d7\",\n  \"created_time\": \"2025-12-07T12:42:00.000Z\",\n  \"last_edited_time\": \"2025-12-07T12:42:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\n  },\n  \"rich_text\": [\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \"MCPflow项目进展\",\n        \"link\": null\n      },\n      \"annotations\": {\n        \"bold\": true,\n        \"italic\": false,\n        \"strikethrough\": false,\n        \"underline\": false,\n        \"code\": false,\n        \"color\": \"default\"\n      },\n      \"plain_text\": \"MCPflow项目进展\",\n      \"href\": null\n    },\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \"\\n\\n我建议参考 \",\n        \"link\": null\n      },\n      \"annotations\": {\n        \"bold\": false,\n        \"italic\": false,\n        \"strikethrough\": false,\n        \"underline\": false,\n        \"code\": false,\n        \"color\": \"default\"\n      },\n      \"plain_text\": \"\\n\\n我建议参考 \",\n      \"href\": null\n    },\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \"相关文档\",\n        \"link\": {\n          \"url\": \"https://github.com/modelcontextprotocol\"\n        }\n      },\n      \"annotations\": {\n        \"bold\": false,\n        \"italic\": false,\n        \"strikethrough\": false,\n        \"underline\": false,\n        \"code\": false,\n        \"color\": \"default\"\n      },\n      \"plain_text\": \"相关文档\",\n      \"href\": \"https://github.com/modelcontextprotocol\"\n    },\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \" 来了解最新的开发进展。\",\n        \"link\": null\n      },\n      \"annotations\": {\n        \"bold\": false,\n        \"italic\": false,\n        \"strikethrough\": false,\n        \"underline\": false,\n        \"code\": false,\n        \"color\": \"default\"\n      },\n      \"plain_text\": \" 来了解最新的开发进展。\",\n      \"href\": null\n    }\n  ],\n  \"display_name\": {\n    \"type\": \"integration\",\n    \"resolved_name\": \"MCP-test\"\n  },\n  \"request_id\": \"f269bdde-7e1b-4623-a125-e182f5a5a520\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251207204220.0
+  }
+]

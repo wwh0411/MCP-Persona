@@ -1,0 +1,107 @@
+{
+  "tushare_mcp:setup_tushare_token": {
+    "name": "setup_tushare_token",
+    "original_name": "setup_tushare_token",
+    "server": "tushare_mcp",
+    "description": "设置Tushare API token",
+    "input_schema": {
+      "properties": {
+        "token": {
+          "title": "Token",
+          "type": "string"
+        }
+      },
+      "required": [
+        "token"
+      ],
+      "title": "setup_tushare_tokenArguments",
+      "type": "object"
+    }
+  },
+  "tushare_mcp:check_token_status": {
+    "name": "check_token_status",
+    "original_name": "check_token_status",
+    "server": "tushare_mcp",
+    "description": "检查Tushare token状态",
+    "input_schema": {
+      "properties": {},
+      "title": "check_token_statusArguments",
+      "type": "object"
+    }
+  },
+  "tushare_mcp:get_stock_basic_info": {
+    "name": "get_stock_basic_info",
+    "original_name": "get_stock_basic_info",
+    "server": "tushare_mcp",
+    "description": "\n    获取股票基本信息\n    \n    参数:\n        ts_code: 股票代码（如：000001.SZ）\n        name: 股票名称（如：平安银行）\n    ",
+    "input_schema": {
+      "properties": {
+        "ts_code": {
+          "default": "",
+          "title": "Ts Code",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "title": "get_stock_basic_infoArguments",
+      "type": "object"
+    }
+  },
+  "tushare_mcp:search_stocks": {
+    "name": "search_stocks",
+    "original_name": "search_stocks",
+    "server": "tushare_mcp",
+    "description": "\n    搜索股票\n    \n    参数:\n        keyword: 关键词（可以是股票代码的一部分或股票名称的一部分）\n    ",
+    "input_schema": {
+      "properties": {
+        "keyword": {
+          "title": "Keyword",
+          "type": "string"
+        }
+      },
+      "required": [
+        "keyword"
+      ],
+      "title": "search_stocksArguments",
+      "type": "object"
+    }
+  },
+  "tushare_mcp:get_income_statement": {
+    "name": "get_income_statement",
+    "original_name": "get_income_statement",
+    "server": "tushare_mcp",
+    "description": "\n    获取利润表数据\n    \n    参数:\n        ts_code: 股票代码（如：000001.SZ）\n        start_date: 开始日期（YYYYMMDD格式，如：20230101）\n        end_date: 结束日期（YYYYMMDD格式，如：20231231）\n        report_type: 报告类型（1合并报表；2单季合并；3调整单季合并表；4调整合并报表；5调整前合并报表；6母公司报表；7母公司单季表；8母公司调整单季表；9母公司调整表；10母公司调整前报表；11母公司调整前合并报表；12母公司调整前报表）\n    ",
+    "input_schema": {
+      "properties": {
+        "ts_code": {
+          "title": "Ts Code",
+          "type": "string"
+        },
+        "start_date": {
+          "default": "",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "default": "",
+          "title": "End Date",
+          "type": "string"
+        },
+        "report_type": {
+          "default": "1",
+          "title": "Report Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ts_code"
+      ],
+      "title": "get_income_statementArguments",
+      "type": "object"
+    }
+  }
+}

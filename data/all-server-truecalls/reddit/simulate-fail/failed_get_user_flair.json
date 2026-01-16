@@ -1,0 +1,151 @@
+[
+  {
+    "tool_name": "reddit:get_user_flair",
+    "original_name": "get_user_flair",
+    "server": "reddit",
+    "tool_description": "Fetches the list of available link flairs (i.e., post flairs, not user flairs) for a given subreddit.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "subreddit": {
+          "type": "string",
+          "description": "Name of the subreddit (e.g., 'pics', 'gaming') for which to retrieve available link flairs.\nExamples:\n  \"learnpython\"\n  \"datascience\"\n  \"announcements\""
+        }
+      },
+      "required": [
+        "subreddit"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_user_flair: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"subreddit\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933467.674501243
+  },
+  {
+    "tool_name": "reddit:get_user_flair",
+    "original_name": "get_user_flair",
+    "server": "reddit",
+    "tool_description": "Fetches the list of available link flairs (i.e., post flairs, not user flairs) for a given subreddit.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "subreddit": {
+          "type": "string",
+          "description": "Name of the subreddit (e.g., 'pics', 'gaming') for which to retrieve available link flairs.\nExamples:\n  \"learnpython\"\n  \"datascience\"\n  \"announcements\""
+        }
+      },
+      "required": [
+        "subreddit"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "subreddit": 12345
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "subreddit": 12345
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_user_flair: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"number\",\n    \"path\": [\n      \"subreddit\"\n    ],\n    \"message\": \"Expected string, received number\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933483.491289156
+  },
+  {
+    "tool_name": "reddit:get_user_flair",
+    "original_name": "get_user_flair",
+    "server": "reddit",
+    "tool_description": "Fetches the list of available link flairs (i.e., post flairs, not user flairs) for a given subreddit.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "subreddit": {
+          "type": "string",
+          "description": "Name of the subreddit (e.g., 'pics', 'gaming') for which to retrieve available link flairs.\nExamples:\n  \"learnpython\"\n  \"datascience\"\n  \"announcements\""
+        }
+      },
+      "required": [
+        "subreddit"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "subreddit": ""
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "subreddit": ""
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"message\":\"{\\\"message\\\": \\\"Bad Request\\\", \\\"error\\\": 400}\",\"status_code\":400}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "message": "{\"message\": \"Bad Request\", \"error\": 400}",
+          "status_code": 400
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 933502.962925852
+  }
+]

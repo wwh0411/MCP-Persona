@@ -1,0 +1,149 @@
+[
+  {
+    "tool_name": "xiaohongshu:like_feed",
+    "original_name": "like_feed",
+    "server": "xiaohongshu",
+    "tool_description": "为指定笔记点赞或取消点赞（如已点赞将跳过点赞，如未点赞将跳过取消点赞）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "unlike": {
+          "type": "boolean",
+          "description": "是否取消点赞，true为取消点赞，false或未设置则为点赞"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: required: missing properties: [\"feed_id\" \"xsec_token\"]'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1781886.180218362
+  },
+  {
+    "tool_name": "xiaohongshu:like_feed",
+    "original_name": "like_feed",
+    "server": "xiaohongshu",
+    "tool_description": "为指定笔记点赞或取消点赞（如已点赞将跳过点赞，如未点赞将跳过取消点赞）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "unlike": {
+          "type": "boolean",
+          "description": "是否取消点赞，true为取消点赞，false或未设置则为点赞"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": 12345,
+          "xsec_token": true
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": 12345,
+          "xsec_token": true
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: validating /properties/feed_id: type: 12345 has type \"integer\", want \"string\"'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1781890.325017327
+  },
+  {
+    "tool_name": "xiaohongshu:like_feed",
+    "original_name": "like_feed",
+    "server": "xiaohongshu",
+    "tool_description": "为指定笔记点赞或取消点赞（如已点赞将跳过点赞，如未点赞将跳过取消点赞）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "unlike": {
+          "type": "boolean",
+          "description": "是否取消点赞，true为取消点赞，false或未设置则为点赞"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": "invalid_uuid_format",
+          "xsec_token": "ABlO9JDd6_xriD57-L9MiHNK4x3gOCJky6JUp9LOkIx-Y="
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": "invalid_uuid_format",
+          "xsec_token": "ABlO9JDd6_xriD57-L9MiHNK4x3gOCJky6JUp9LOkIx-Y="
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "",
+        "isError": true
+      }
+    },
+    "timestamp": 1781927.435492589
+  }
+]

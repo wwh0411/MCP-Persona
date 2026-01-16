@@ -1,0 +1,150 @@
+[
+  {
+    "tool_name": "reddit:retrieve_specific_comment",
+    "original_name": "retrieve_specific_comment",
+    "server": "reddit",
+    "tool_description": "Retrieves detailed information for a specific Reddit comment or post using its fullname.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Fullname of the comment or post to retrieve (e.g., 't1_c123456', 't3_x56789').\nExamples:\n  \"t1_c123456\"\n  \"t3_x56789\""
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool retrieve_specific_comment: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"id\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933367.713846263
+  },
+  {
+    "tool_name": "reddit:retrieve_specific_comment",
+    "original_name": "retrieve_specific_comment",
+    "server": "reddit",
+    "tool_description": "Retrieves detailed information for a specific Reddit comment or post using its fullname.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Fullname of the comment or post to retrieve (e.g., 't1_c123456', 't3_x56789').\nExamples:\n  \"t1_c123456\"\n  \"t3_x56789\""
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "id": 123456
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "id": 123456
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool retrieve_specific_comment: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"number\",\n    \"path\": [\n      \"id\"\n    ],\n    \"message\": \"Expected string, received number\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933392.586904982
+  },
+  {
+    "tool_name": "reddit:retrieve_specific_comment",
+    "original_name": "retrieve_specific_comment",
+    "server": "reddit",
+    "tool_description": "Retrieves detailed information for a specific Reddit comment or post using its fullname.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Fullname of the comment or post to retrieve (e.g., 't1_c123456', 't3_x56789').\nExamples:\n  \"t1_c123456\"\n  \"t3_x56789\""
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "id": "incorrect_format_fullname"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "id": "incorrect_format_fullname"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"things\":[]}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "things": []
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 933421.718892632
+  }
+]

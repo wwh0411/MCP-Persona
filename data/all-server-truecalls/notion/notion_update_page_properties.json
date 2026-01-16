@@ -1,0 +1,88 @@
+[
+  {
+    "tool_name": "notion:notion_update_page_properties",
+    "original_name": "notion_update_page_properties",
+    "server": "notion",
+    "tool_description": "Update properties of a page or an item in a Notion database",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID of the page or database item to update.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "properties": {
+          "type": "object",
+          "description": "Properties to update. These correspond to the columns or fields in the database."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "page_id",
+        "properties"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "page_id": "2c25bf41-9b20-80a2-9d6d-e80d7f050432",
+          "properties": {
+            "title": {
+              "title": [
+                {
+                  "text": {
+                    "content": "Updated MCP Meeting"
+                  }
+                }
+              ]
+            }
+          },
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "page_id": "2c25bf41-9b20-80a2-9d6d-e80d7f050432",
+          "properties": {
+            "title": {
+              "title": [
+                {
+                  "text": {
+                    "content": "Updated MCP Meeting"
+                  }
+                }
+              ]
+            }
+          },
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"page\",\n  \"id\": \"2c25bf41-9b20-80a2-9d6d-e80d7f050432\",\n  \"created_time\": \"2025-12-07T12:29:00.000Z\",\n  \"last_edited_time\": \"2025-12-09T06:33:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\n  },\n  \"cover\": null,\n  \"icon\": null,\n  \"parent\": {\n    \"type\": \"workspace\",\n    \"workspace\": true\n  },\n  \"archived\": false,\n  \"in_trash\": false,\n  \"is_locked\": false,\n  \"properties\": {\n    \"title\": {\n      \"id\": \"title\",\n      \"type\": \"title\",\n      \"title\": [\n        {\n          \"type\": \"text\",\n          \"text\": {\n            \"content\": \"Updated MCP Meeting\",\n            \"link\": null\n          },\n          \"annotations\": {\n            \"bold\": false,\n            \"italic\": false,\n            \"strikethrough\": false,\n            \"underline\": false,\n            \"code\": false,\n            \"color\": \"default\"\n          },\n          \"plain_text\": \"Updated MCP Meeting\",\n          \"href\": null\n        }\n      ]\n    }\n  },\n  \"url\": \"https://www.notion.so/Updated-MCP-Meeting-2c25bf419b2080a29d6de80d7f050432\",\n  \"public_url\": null,\n  \"request_id\": \"3347b212-c1ed-4342-b2c3-77f81d46dfb7\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251209143317.0
+  }
+]

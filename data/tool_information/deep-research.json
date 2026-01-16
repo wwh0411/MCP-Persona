@@ -1,0 +1,50 @@
+{
+  "deep-research:deep-research": {
+    "name": "deep-research",
+    "original_name": "deep-research",
+    "server": "deep-research",
+    "description": "Deep web information search tool that can conduct multi-round in-depth research based on keywords and topics",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "description": "User question"
+        },
+        "reference": {
+          "type": "string",
+          "description": "Reference materials"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0,
+          "maxItems": 5,
+          "description": "Search keywords, please provide 1~5 keywords. Each keyword must: include complete subject and predicate, avoid pronouns and references, have independent search value, avoid logical overlap between keywords, and be directly relevant to the question"
+        },
+        "topic": {
+          "type": "string",
+          "enum": [
+            "general",
+            "news",
+            "finance"
+          ],
+          "default": "general",
+          "description": "Search topic"
+        },
+        "rounds": {
+          "type": "number",
+          "default": 1,
+          "description": "Current search round, defaults to 1"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  }
+}

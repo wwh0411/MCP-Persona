@@ -1,0 +1,76 @@
+{
+  "weixin_spider:crawl_weixin_article": {
+    "name": "crawl_weixin_article",
+    "original_name": "crawl_weixin_article",
+    "server": "weixin_spider",
+    "description": "\n    爬取微信公众号文章内容和图片\n    \n    Args:\n        url: 微信公众号文章的URL链接\n        download_images: 是否下载文章中的图片\n        custom_filename: 自定义文件名（可选）\n    \n    Returns:\n        爬取结果的JSON字符串\n    ",
+    "input_schema": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "download_images": {
+          "default": true,
+          "title": "Download Images",
+          "type": "boolean"
+        },
+        "custom_filename": {
+          "default": null,
+          "title": "Custom Filename",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "crawl_weixin_articleArguments",
+      "type": "object"
+    }
+  },
+  "weixin_spider:analyze_article_content": {
+    "name": "analyze_article_content",
+    "original_name": "analyze_article_content",
+    "server": "weixin_spider",
+    "description": "\n    分析已爬取的文章内容，提取关键信息\n    \n    Args:\n        article_data: 文章数据对象\n        analysis_type: 分析类型：summary(摘要), keywords(关键词), images(图片信息), full(完整分析)\n    \n    Returns:\n        分析结果的JSON字符串\n    ",
+    "input_schema": {
+      "properties": {
+        "article_data": {
+          "additionalProperties": true,
+          "title": "Article Data",
+          "type": "object"
+        },
+        "analysis_type": {
+          "default": "full",
+          "title": "Analysis Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "article_data"
+      ],
+      "title": "analyze_article_contentArguments",
+      "type": "object"
+    }
+  },
+  "weixin_spider:get_article_statistics": {
+    "name": "get_article_statistics",
+    "original_name": "get_article_statistics",
+    "server": "weixin_spider",
+    "description": "\n    获取文章统计信息（字数、图片数量等）\n    \n    Args:\n        article_data: 文章数据对象\n    \n    Returns:\n        统计信息的JSON字符串\n    ",
+    "input_schema": {
+      "properties": {
+        "article_data": {
+          "additionalProperties": true,
+          "title": "Article Data",
+          "type": "object"
+        }
+      },
+      "required": [
+        "article_data"
+      ],
+      "title": "get_article_statisticsArguments",
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,1435 @@
+[
+  {
+    "tool_name": "reddit:retrieve_post_comments",
+    "original_name": "retrieve_post_comments",
+    "server": "reddit",
+    "tool_description": "Retrieves all comments for a Reddit post given its article ID (which must be for an existing, public post); nested replies within comments are returned as raw dictionaries requiring parsing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "article": {
+          "type": "string",
+          "description": "Base-36 ID of the Reddit post (e.g., 'q5u7q5'), typically found in the post's URL and not including the 't3_' prefix.\nExamples:\n  \"q5u7q5\"\n  \"13a9zao\""
+        }
+      },
+      "required": [
+        "article"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "article": "1p7ftjc"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "article": "1p7ftjc"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"comments\":[{\"author\":\"Icommentor\",\"body\":\"I worked at a place with shit like this happening all the time.\\n\\nThe owner had an MBA from Harvard. Lemme tell you, I will never be impressed by these words again.\\n\\nIf you said you were moving out of the city to save on rent, he'd try to renegotiate your salary accordingly. That's one example.\",\"id\":\"nqxk5zo\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"Ocronus\",\"body\":\"MBAs are a stain on modern society.  It's all short term gains and golden parachutes while everyone else suffers and the company they work for is snatched up for pennies on the dollar when the fruits of their labor turnout to be poison. \",\"id\":\"nqxo9ah\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":[{\"author\":\"ItalianDragon\",\"body\":\"If I were to be nominated CEO of a big company, my first decision (or one of my first one) would be to fire all the MBAs on the spot. They ruin company image, cause tensions with employees and lead to talented/skilled employees fleeing to greener pastures. There's simply zero reasons to have one in. Zero.\",\"id\":\"nqymayi\",\"parent_id\":\"t1_nqxo9ah\",\"replies\":[{\"author\":\"LobsterUnlucky7674\",\"body\":\"I have been working my way through an MBA and I gotta say there are three types of people who go for one:\\n\\n1) The folks with actual skills / who are creators\\n\\n2) The older workers looking for a way to stay relevant and/or ‘qualify’ for management\\n\\n3) The psychopath, $$$ obsessed, power hungry chucklefucks\\n\\nThe most valuable lessons I’ve learned are how to parse **business speak** and the practical classes: accounting, finance, project management, and learning how to communicate properly (which I really struggled with in the past)\",\"id\":\"nqypzw5\",\"parent_id\":\"t1_nqymayi\",\"replies\":[{\"author\":\"Powerlevel-9000\",\"body\":\"I have an MBA also. 90% of my cohort were the first two. 10% were the last group. MBAs don’t create greedy people. It gives visibility to the rules of the business world and how to navigate. The greedy people can do this for the bad of everyone but them and everyone else uses it just to make a living. Sure MBAs make a lot of money but the vast majority of them have much more in common both in lifestyle and ethics with an average Joe than a Csuite exec.\",\"id\":\"nqyu8dz\",\"parent_id\":\"t1_nqypzw5\",\"replies\":[{\"author\":\"KhonMan\",\"body\":\"The average MBA probably yes. But MBAs from “prestigious” schools may have a different population.\",\"id\":\"nqyvlb7\",\"parent_id\":\"t1_nqyu8dz\",\"replies\":null}]}]},{\"author\":\"drdoom52\",\"body\":\"And you'd be immediately booted from the position by a near unanimously vote from shareholders and the board.\\n\\nMBAs are very good at their job of funneling money upward.\",\"id\":\"nqyts4j\",\"parent_id\":\"t1_nqymayi\",\"replies\":[{\"author\":\"ItalianDragon\",\"body\":\"To me they're better at destroying company image, therefore causing lower sales and decreased revenues/loss of market share. Hardly something shareholders want to preserve their investment.\",\"id\":\"nqyurwe\",\"parent_id\":\"t1_nqyts4j\",\"replies\":[{\"author\":\"drdoom52\",\"body\":\"Yeah, but that's a long term issue, and even then....\\n\\nWhen you're looking at the upper echelons it's a mess of dealing and golden parachutes.\",\"id\":\"nqywm0p\",\"parent_id\":\"t1_nqyurwe\",\"replies\":null}]}]}]},{\"author\":\"TwoPicklesinaCivic\",\"body\":\"You just gotta HUSTLE HARDER BRO\\n\\n/s\",\"id\":\"nqyyen0\",\"parent_id\":\"t1_nqxo9ah\",\"replies\":null},{\"author\":\"-eYe-\",\"body\":\"MBA just means being academic rather than spending that time gaining experience in the rapidly changing real business world, and developing useful interpersonal and team skills.  \\nSausage factory colleges have devalued having an MBA so much that they're now worse than meaningless.\",\"id\":\"nqyp3q7\",\"parent_id\":\"t1_nqxo9ah\",\"replies\":null}]},{\"author\":\"Durendal_1707\",\"body\":\"that’s insane, I would probably quit on the spot if I had the means\",\"id\":\"nqxnbg4\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":[{\"author\":\"xigua22\",\"body\":\"Lmao that's exactly why they get away with doing it.\",\"id\":\"nqz1bsm\",\"parent_id\":\"t1_nqxnbg4\",\"replies\":null}]},{\"author\":\"my5cworth\",\"body\":\"I've worked for the MBA crowd, never again.\\n\\nOne even tried to force employees to surrender all their frequent flyer miles and hotel points etc since it was paid for by the company and therefore belongs to the company. It didn't go down well with the rest of senior staff.\",\"id\":\"nqxwovh\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":[{\"author\":\"Leinheart\",\"body\":\"I'm surprised that they didn't see that as an opportunity to reset salaries and test how lean the org can run by saddling junior staff with the seniors responsibilities and then refuse to backfill positions.\",\"id\":\"nqynz85\",\"parent_id\":\"t1_nqxwovh\",\"replies\":null}]},{\"author\":\"3_14159td\",\"body\":\"\\\"I have an MBA\\\"   \\n\\\"I have a lobotomy\\\"  \\nSame meaning\",\"id\":\"nqxqyqw\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":[{\"author\":\"fury420\",\"body\":\"Not just any lobotomy tho, one with *prestige*\",\"id\":\"nqy1ibj\",\"parent_id\":\"t1_nqxqyqw\",\"replies\":null},{\"author\":\"Anteater4746\",\"body\":\"hey… you’re not wrong but it still kinda hurts lmao\",\"id\":\"nqyk5p8\",\"parent_id\":\"t1_nqxqyqw\",\"replies\":null}]},{\"author\":\"Various_Froyo9860\",\"body\":\"I worked at a place that would occasionally get swag from our suppliers.\\n\\nIt was dirty work that was tough on clothes, so if I got a T-shirt from DuPont or whatever, it went into the rotation.\\n\\nApparently a software engineer noticed we got some lunch boxes and shirts and complained. According to the company handbook all gifts must be made available to every non management employee to win by raffle. \\n\\nHow pissed were they when I got the next Assassin's creed thru raffle!\",\"id\":\"nqy5iyx\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":null},{\"author\":\"justsomepotatosalad\",\"body\":\"I’ve never had worse leadership than Harvard MBAs. \\n\\nMy best and most successful managers had no masters degrees at all and had studied the arts or music.\",\"id\":\"nqy7ood\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":[{\"author\":\"Icommentor\",\"body\":\"The best managers I had usually had risen through the ranks. MBAs get parachuted at the top and bullshit as much as they have to to hide their lack of know-how.\",\"id\":\"nqy9aw6\",\"parent_id\":\"t1_nqy7ood\",\"replies\":null}]},{\"author\":\"Mosh00Rider\",\"body\":\"When you said renegotiate salary I thought for a second you meant increase your salary so you wouldn't have to move.\",\"id\":\"nqxw44k\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":[{\"author\":\"Icommentor\",\"body\":\"Nah. More like \\\"If you don't need as much money as before, why should I pay you the same?\\\"\",\"id\":\"nqy5gnk\",\"parent_id\":\"t1_nqxw44k\",\"replies\":[{\"author\":\"RandyHoward\",\"body\":\"I called an employer out on this bullshit before. I found out that everybody on my team was making at least 20k more than me. He tried to tell me it was because of my location. Then I pointed out that one of these coworkers lives in Mobile fucking Alabama, and cost of living where I am is a lot higher than Mobile fucking Alabama. I handed in my resignation. Then I got called into meetings with the owners and COO. Turned out I was too important to them to let me leave, and they offered me a 25k raise and all expenses paid vacation to anywhere I wanted. I accepted and stayed, and spent a week in Vegas on their dime. I only lasted another year though, because they did a very poor job managing that business and promises they made about changing their management style when I threatened to quit never happened. As it turned out, their investors ousted the owners about a year after I left and everybody in the company got laid off.\",\"id\":\"nqyr5ro\",\"parent_id\":\"t1_nqy5gnk\",\"replies\":null}]}]},{\"author\":\"dwhite195\",\"body\":\"I have a feeling the MBA has nothing to do with that behavior. He was almost certainly an ass before grad school.\",\"id\":\"nqy6gaz\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":[{\"author\":\"Icommentor\",\"body\":\"Indeed. The MBA from Harvard was presented as a proof of intelligence and professionalism. Frankly, the dude was neither exceptionnally smart, nor especially fit for his job.\",\"id\":\"nqy8yw3\",\"parent_id\":\"t1_nqy6gaz\",\"replies\":null},{\"author\":\"SparklingLimeade\",\"body\":\"Assholes existed before MBA programs, but the MBA teaches them to be way more effective in their assholery.\",\"id\":\"nqypfdq\",\"parent_id\":\"t1_nqy6gaz\",\"replies\":null}]},{\"author\":\"bitemark01\",\"body\":\"Whenever anyone mentions a big name school like this, just pretend you've never heard of it (because it doesn't really matter anyway).\\n\\n\\nThis is equivalent to someone telling you they're in Mensa\",\"id\":\"nqxq71w\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":null},{\"author\":\"thoughtlow\",\"body\":\"&gt; If you said you were moving out of the city to save on rent, he'd try to renegotiate your salary accordingly. That's one example.\\n\\nMy first reaction was: oh thats sweet he wanted to up your salary so you would have less commute and more focus for work!\\n\\nohhh....\",\"id\":\"nqy88xl\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":null},{\"author\":\"Omni33\",\"body\":\"When I figured out the hardest part of harvard is paying....\",\"id\":\"nqyfd86\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":null},{\"author\":\"Adventurous_Tea_2198\",\"body\":\"What people never say about Ivy league degrees is it’s substantially easier to get into a grad program at an Ivy league vs their undergrad programs\",\"id\":\"nqyoqth\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":null},{\"author\":\"theghostmachine\",\"body\":\"That example you gave seems like a good thing though, no? I'm probably misunderstanding what you mean\",\"id\":\"nqyp01q\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":null},{\"author\":\"rtxa\",\"body\":\"sometimes I'm glad I work in a giant, soulless yet soul-grinding megacorporation\",\"id\":\"nqywj0a\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":null},{\"author\":\"Oraistesu\",\"body\":\"\\\"Ohhhhh, you have an MBA... in that case I'll have to show you how to do it.\\\"\\n\\nhttps://youtu.be/NcoDV0dhWPA?si=2djy0hzhuOuicYem\",\"id\":\"nqz0bf0\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":null},{\"author\":\"poliuy\",\"body\":\"Getting an MBA is probably the easiest masters degree they give out\",\"id\":\"nqz1f1h\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":null},{\"author\":\"SAINTnumberFIVE\",\"body\":\"Did it work in the other direction? “I’m moving to  Manhattan to pay more rent and stimulate the economy”?\",\"id\":\"nqz1vgi\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":null},{\"author\":\"SoloAquiParaHablar\",\"body\":\"I worked at a bank that partnered with Google Cloud for a hackathon. The intent was to use GCP AI/ML to solve a banks data quality issue. But not a requirement.\\n\\nWe solved/improved the problem with their existing data setup. No GCP involved. We won.\\n\\nGoogle refused to give us the prize and ghosted us.\",\"id\":\"nqz3bm8\",\"parent_id\":\"t1_nqxk5zo\",\"replies\":null}]},{\"author\":\"__OneLove__\",\"body\":\"Employee -&gt; ‘NTA’. \\n\\nAlso/save you a click - it was a Shanghai company + a ~$400 card won via ‘lucky draw’ and…\\n\\n“*According to lawyers analyzing the case, the ownership of an official prize lies in judging whether it was obtained by luck or as a result of performing official duties. Unless the company had clear rules in place regarding staff or interns taking part in competitions while on business trips, it could not have legally demanded the GPU be handed over.*”… 🤷🏻‍♂️\",\"id\":\"nqxe8yr\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"A_Pointy_Rock\",\"body\":\"But also, what was the company going to *do* with one random mid-tier GPU?\",\"id\":\"nqxh42j\",\"parent_id\":\"t1_nqxe8yr\",\"replies\":[{\"author\":\"NULLizm\",\"body\":\"It's about power, then when the intern fought it the core issue was company ego.\",\"id\":\"nqxhe9t\",\"parent_id\":\"t1_nqxh42j\",\"replies\":[{\"author\":\"foodfighter\",\"body\":\"Likely direct manager's ego even more so than company policy.\\n\\nAnd I'm betting said manager probably wanted the card for himself.\",\"id\":\"nqxnpn3\",\"parent_id\":\"t1_nqxhe9t\",\"replies\":[{\"author\":\"owa00\",\"body\":\"Yeah, this screams manager small dick syndrome. I can already see how a lowly peasent intern dared to burst the little managers bubble of \\\"power\\\" he's managed to scrounge up in his career and he couldn't handle it. Seen stuff like this a million times.\",\"id\":\"nqxr2mb\",\"parent_id\":\"t1_nqxnpn3\",\"replies\":[{\"author\":\"InfernalPotato500\",\"body\":\"Sounds like the whole company has small dick syndrome. Imagine ganging up and bullying an intern into giving up a prize they won.\\n\\n&gt; the HR department reportedly suggested that he \\\"look for other companies.\\\" He submitted his resignation on November 19.\\n\\nHe dodged a bullet.\",\"id\":\"nqy0p2w\",\"parent_id\":\"t1_nqxr2mb\",\"replies\":[{\"author\":\"Ralphie99\",\"body\":\"A buddy of mine worked with me at an IT Training company as a salesman. The CEO / owner announced that he would be awarding a $250 gift card to whoever sold the most that month. My buddy sold the most and was expecting the gift card.\\n\\nHe saw the CEO in a hallway a week into the next month and mentioned that he’d won the contest and asked about the gift card. The CEO told him that he’d changed his mind and decided against giving out the prize. When my friend looked surprised, the CEO told him that he should be “happy to have a job in this economy” and that “maybe I should give the card to myself for paying your salary”.\\n\\nMy friend quit a couple of weeks later for another job. The CEO couldn’t understand why he was leaving.\",\"id\":\"nqym3qu\",\"parent_id\":\"t1_nqy0p2w\",\"replies\":[{\"author\":\"series-hybrid\",\"body\":\"\\\"You know how I sold more than any other salesman? Now I will be working for your biggest competitor. I brought-in over $100K in revenue for you last year, and you are throwing me away over $250\\\"\",\"id\":\"nqyptpw\",\"parent_id\":\"t1_nqym3qu\",\"replies\":null},{\"author\":\"meneldal2\",\"body\":\"\\\"You should be happy we're not eating you in this economy\\\"\",\"id\":\"nqyw60n\",\"parent_id\":\"t1_nqym3qu\",\"replies\":null},{\"author\":\"shaidyn\",\"body\":\"Reminds me of an old joke.\\n\\n\\\"A young salaryman parks at the office in the morning and walks to the doors. As he gets there the company owner parks in his reserved space in a brand new porsche. He looks at it admiringly and as the owner walks up he notices. The owner says,\\n\\n'Do you like that car?' and the worker replies, 'Yeah it's awesome.'\\n\\nThe owner says, \\\"If you work really hard, give 100% on all your projects, and go above and beyond every day, by this time next year I can buy another one.'\\\"\",\"id\":\"nqyy3fc\",\"parent_id\":\"t1_nqym3qu\",\"replies\":null}]},{\"author\":\"owa00\",\"body\":\"If the details are true and the company was just being an asshole then I'd donate to a GoFundMe for the intern.\",\"id\":\"nqy38eh\",\"parent_id\":\"t1_nqy0p2w\",\"replies\":[{\"author\":\"tekko001\",\"body\":\"*Small dick company is now demanding the intern gives them the GoFundMe money...*\",\"id\":\"nqya37g\",\"parent_id\":\"t1_nqy38eh\",\"replies\":null},{\"author\":\"Aloha_Tamborinist\",\"body\":\"Why not donate to your local foodbank instead if you've got cash to spare? It's just an internship, I'm sure this guy's doing fine.\",\"id\":\"nqycj1y\",\"parent_id\":\"t1_nqy38eh\",\"replies\":[{\"author\":\"omgblank\",\"body\":\"Doing fine? In this economy?\",\"id\":\"nqyjio2\",\"parent_id\":\"t1_nqycj1y\",\"replies\":null}]}]}]}]}]},{\"author\":\"topdangle\",\"body\":\"small man syndrome among management is ridiculous in China. like what you see in the US with business management/admin? imagine that but 10x worse and also imagine the cultural standard of bribing your boss.\\n\\nobviously if you're not working your way up you can kind of get away with pissing off your boss like you can in the US, but god its bad. I've seen people get pissed because their subordinates didn't pour them tea immediately when they saw them walk in. Giving your bosses heavily wrapped gift packages of food is standard practice for any special occasion (including if you just returned from vacation). If your boss committed to something stupid and you explain the situation rather than blaming someone else your ass is doomed.\\n\\nOP 100% believed he deserved the interns GPU and is probably raging about how they're a victim.\",\"id\":\"nqy44f1\",\"parent_id\":\"t1_nqxhe9t\",\"replies\":null},{\"author\":\"Ill-Musician-7150\",\"body\":\"Maintaining face means EVERYTHING still for a large chunk of the population in China.\",\"id\":\"nqy6vwj\",\"parent_id\":\"t1_nqxhe9t\",\"replies\":[{\"author\":\"MagicHamsta\",\"body\":\"Isn't this literal the opposite of maintaining face?\\n\\nEmployer/Manager/bosses/etc should've let the dude keep the card and bask in the good publicity. Instead employer slapped their own face by showing everyone how small their PP is.\",\"id\":\"nqyjb8v\",\"parent_id\":\"t1_nqy6vwj\",\"replies\":[{\"author\":\"soulsnoober\",\"body\":\"There's no good publicity to be had in a corporate culture like that. The only currency is force of personality expressed as abuse. What you've gotten away with irrationally demanding is the score that's kept on how deserving you are to move up. It's morally debasing, but super real, and not unique to either a corporate milieu or to the Chinese. Fundamentally, it's the underpinning of every authoritarian world view.\",\"id\":\"nqymta3\",\"parent_id\":\"t1_nqyjb8v\",\"replies\":[{\"author\":\"MagicHamsta\",\"body\":\"I meant if they let the intern keep the card, they could've spin the press to be seen in a good light (maintaining face). (e.g. \\\"**Come intern for us, we send you to nvidia events where you can win merch like GPUs**.\\\")\\n\\nInstead they showed everyone what a scrooge they are. Basically sending the message that \\\"**We're so damn greedy and our company is so broke that we steal free merch from our interns that they win at events**.\\\"\",\"id\":\"nqynjip\",\"parent_id\":\"t1_nqymta3\",\"replies\":null}]},{\"author\":\"nancybell_crewman\",\"body\":\"I assume it went something like:\\n\\n- Intern wins GPU\\n\\n- Intern's coworker childishly demands GPU\\n\\n- Intern refuses\\n\\n- Intern's coworker escalates to Intern's boss\\n\\n- Intern's boss threatens Intern with being fired if they don't give up the GPU\\n\\n- Situation escalates to Intern's boss' boss\\n\\n- Intern's boss' boss does not want to cause his guy to lose face by undermining his decision, so he doubles down\\n\\n- Situation makes the news\\n\\n- Intern's boss' boss' boss gets involved, doesn't want to lose face by backing down at this point, so he doubles down too\\n\\n- Continue to iterate through however many boss' boss' boss are needed\",\"id\":\"nqysxno\",\"parent_id\":\"t1_nqyjb8v\",\"replies\":null}]}]},{\"author\":\"3-DMan\",\"body\":\"\\\"Ok fine take it.\\\"\\n\\n*Breaks GPU in half in front of him*\",\"id\":\"nqy44ay\",\"parent_id\":\"t1_nqxhe9t\",\"replies\":null}]},{\"author\":\"BigMax\",\"body\":\"As the article states very well:\\n\\n\\\"...for some companies – and co-workers – there's no lower limit to pettiness.\\\"\\n\\nThat's all this was.  It sounds like the *company* didn't even know about it, at first it was one random coworker who demanded it.  And when he refused, that coworker escalated to the company, who then demanded it.\",\"id\":\"nqxplfx\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"DasGoat\",\"body\":\"I once had a boss demand that I give him a hat that one of the regular truck drivers gave me. I unloaded the guy on a regular basis and my boss had never even met him. It was just your average hat with the trucking company logo but WTF.\",\"id\":\"nqxnfkb\",\"parent_id\":\"t1_nqxh42j\",\"replies\":[{\"author\":\"[deleted]\",\"body\":\"[deleted]\",\"id\":\"nqxrckp\",\"parent_id\":\"t1_nqxnfkb\",\"replies\":null},{\"author\":\"Slow_Balance270\",\"body\":\"In my warehouse this is considered \\\"graft\\\" we are explicitly told not to accept any gifts from the drivers.\",\"id\":\"nqylqqk\",\"parent_id\":\"t1_nqxnfkb\",\"replies\":null}]},{\"author\":\"__OneLove__\",\"body\":\"‘We’ll teach that low-life intern and all future low-life interns to certainly think twice before interning here!’… 🤦🏻‍♂️\",\"id\":\"nqxi6f4\",\"parent_id\":\"t1_nqxh42j\",\"replies\":[{\"author\":\"wowsomuchempty\",\"body\":\"You are *NOTHING!*\",\"id\":\"nqyfv87\",\"parent_id\":\"t1_nqxi6f4\",\"replies\":null}]},{\"author\":\"Mecha-Dave\",\"body\":\"5060 is high-tier most places, especially in Asia.\\n\\nBut who are we kidding; there was a manager that wanted it.\",\"id\":\"nqxj50z\",\"parent_id\":\"t1_nqxh42j\",\"replies\":[{\"author\":\"ill0gitech\",\"body\":\"Article says bitter coworker\",\"id\":\"nqxpnj7\",\"parent_id\":\"t1_nqxj50z\",\"replies\":[{\"author\":\"dohrk\",\"body\":\"They are the same picture.\",\"id\":\"nqy5j76\",\"parent_id\":\"t1_nqxpnj7\",\"replies\":null}]},{\"author\":\"the-sexterminator\",\"body\":\"ok relax dude he's from Shanghai not the outskirts of Ulaanbaatar lol. lets not pretend like the dude is living in a place where tech is hard to find.\",\"id\":\"nqy9c5w\",\"parent_id\":\"t1_nqxj50z\",\"replies\":[{\"author\":\"Lieutenant_Joe\",\"body\":\"You went with “outskirts of bustling center of commerce that contains more than half the population of the country it’s based in” for a remote location?\",\"id\":\"nqybc1m\",\"parent_id\":\"t1_nqy9c5w\",\"replies\":[{\"author\":\"the-sexterminator\",\"body\":\"yeah I did. because clearly the guy doesn't know much about Asia if they think Shanghai is a desolate tech desert. \\n\\nlike if I said an actual tech desert like cikampek nobody knows what the fuck that is and it doesn't carry much weight.\\n\\nand while Ulaanbaatar is still quite populous, I would say a 5060 would actually be high tier there. salaries are quite low in mongolia.\",\"id\":\"nqyhnv6\",\"parent_id\":\"t1_nqybc1m\",\"replies\":[{\"author\":\"Lieutenant_Joe\",\"body\":\"While true, Ulaanbaatar is like the one place in the country where you’d likely be able to get one without difficulty\",\"id\":\"nqyjlbq\",\"parent_id\":\"t1_nqyhnv6\",\"replies\":null}]}]}]}]},{\"author\":\"theSchrodingerHat\",\"body\":\"Middle manager saw an opportunity to build his kid a gaming rig, and was desperately jealous that he’d devoted his life to fucking up features and not getting his deployment plans approved, but had never gotten any sort of bonus.\",\"id\":\"nqxi04u\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"GoodVibrations77\",\"body\":\"In my company, all gifts and prizes are given to the company, and then a drawing is held that includes all employees, except C-level staff. This way, people in roles that normally wouldn’t have the opportunity to receive swag also have a fair chance to win.\",\"id\":\"nqxjz12\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"too_late_to_abort\",\"body\":\"Someone in management is a gamer.\",\"id\":\"nqxkir4\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"For_The_Emperor923\",\"body\":\"The manager was stealing to use or sell, thats it.\",\"id\":\"nqxkxm6\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"JimJohnJimmm\",\"body\":\"Interns usually get paid shit too. Let him keep the stupid 5060.\",\"id\":\"nqxksfw\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"Illustrious-Event488\",\"body\":\"To dick the employee around. Early in my career I was forced by a manager to move my desk from 2 cubicles away from the window to 3 cubicles away since I was too junior to deserve that cubicle apparently. This is after being told the week prior that I can pick any available desk that wasn't by the window.\",\"id\":\"nqxrpse\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"Flat_Champion_1894\",\"body\":\"My company has this policy. Have to turn in anything bigger than a pen. They dont want the goods, they just dont want the potential for a vendor to bribe their way into preferential treatment.\",\"id\":\"nqxwznz\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"romario77\",\"body\":\"Some a-hole wanted a GPU for himself.\",\"id\":\"nqxwih0\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"Fuglypump\",\"body\":\"Someone in management probably wanted it for their own personal computer.\",\"id\":\"nqxwsn6\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"KaffY-\",\"body\":\"If you aren't C level your company doesn't give a shit about you and will happily throw you away for a percentage\",\"id\":\"nqy4vu1\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"wtfomg01\",\"body\":\"*cries in 2080*\",\"id\":\"nqy6aya\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"SoilMelodic7273\",\"body\":\"give it to a guy who makes over six figures because why not.\",\"id\":\"nqy6ga0\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"kellzone\",\"body\":\"Sell it and give the money to the CEO as a \\\"bonus\\\".\",\"id\":\"nqy6nh7\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"Crypt0Nihilist\",\"body\":\"It's going to be a manager who feels entitled to anything their subordinate has, or a manager who doesn't want a subordinate to have something nice that they don't have. Selfishness or pettiness.\",\"id\":\"nqy8b9f\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null},{\"author\":\"Blueguerilla\",\"body\":\"From the article it seems the company didn’t care until a jealous co-worker brought it to the attention of HR and management.\",\"id\":\"nqy8rs6\",\"parent_id\":\"t1_nqxh42j\",\"replies\":null}]},{\"author\":\"DrQuantum\",\"body\":\"This is true even in US but all that goes away if say, you're a contractor. Interns are typically employees but sometimes its a contract to hire and they still call them interns.\",\"id\":\"nqxjqlk\",\"parent_id\":\"t1_nqxe8yr\",\"replies\":[{\"author\":\"Smooth_Specialist416\",\"body\":\"Yeah I was an intern for 3 years during school, ive changed my resume to say 2 years intern + 1 year full time. \\n\\n\\nI've gotten 3 jobs since and the only place that has given me problems about this is the internship place itself ironically when I interviewed there recently.\",\"id\":\"nqy2mix\",\"parent_id\":\"t1_nqxjqlk\",\"replies\":null}]},{\"author\":\"TheGreatKonaKing\",\"body\":\"Company: 50% of our revenue this quarter came from shaking down unpaid interns. Unfortunately we were not able to shake down all of our interns.\",\"id\":\"nqxod1m\",\"parent_id\":\"t1_nqxe8yr\",\"replies\":[{\"author\":\"SPACE_ICE\",\"body\":\"new ponzi scheme just dropped! Instead of investing just tell them how much money they can make in salary after years of getting shaken down as an intern, it will stay afloat as we keep expanding the number of interns. Within about 4 years the entire human population will be employed and shaking down the late joiners!\",\"id\":\"nqy6e4l\",\"parent_id\":\"t1_nqxod1m\",\"replies\":null}]},{\"author\":\"Esperoni\",\"body\":\"Did you also save yourself a click?\\n\\na colleague informed him that the company's finance department had found out about the prize and, as the firm had paid for all aspects of the trip, he needed to hand over the card. Intern checked with finance dept and they had no knowledge of anything. The colleague lied and was jealous. Then when the company became aware, mngt asked for the Card.\",\"id\":\"nqykcrs\",\"parent_id\":\"t1_nqxe8yr\",\"replies\":null},{\"author\":\"popssawaycloud\",\"body\":\"No company should have control over your personal projects or code outside of work the intern did the smart thing by quitting who knows what else they would've demanded next. Companies like this give tech a bad name\",\"id\":\"nqxiewr\",\"parent_id\":\"t1_nqxe8yr\",\"replies\":[{\"author\":\"GregorSamsa67\",\"body\":\"The company will have argued that this was not a personal project or outside of work. He won the card at an NVIDIA event on an all-expenses paid business trip. Still extremely petty from the company, of course, particularly since he was an unpaid intern.\",\"id\":\"nqxrc2p\",\"parent_id\":\"t1_nqxiewr\",\"replies\":null},{\"author\":\"DvineINFEKT\",\"body\":\"Not to argue against your point too hard but lately tech in general has been giving tech a bad name lol\",\"id\":\"nqy4fq1\",\"parent_id\":\"t1_nqxiewr\",\"replies\":null}]},{\"author\":\"m00nh34d\",\"body\":\"A lot of companies I've worked for make you give up gifts received from vendors/etc. to remove any incentive for favouritism. Generally they distribute those gifts amongst all employees, not just those with the relationship with the vendor. The complication in this case is that it was won as part of a raffle, not a direct gift, but there is potential for the outcome to be the same (though an intern is not going to have any buying power or influence anyway, it needs to apply to everyone the same).\",\"id\":\"nqy3jj9\",\"parent_id\":\"t1_nqxe8yr\",\"replies\":[{\"author\":\"Ok_Tone6393\",\"body\":\"i think nvidia is gonna be just fine without this random company lmao\",\"id\":\"nqy9toc\",\"parent_id\":\"t1_nqy3jj9\",\"replies\":null},{\"author\":\"Mr_ToDo\",\"body\":\"When there is something like gifts that might shift things a lot of companies will just say you can't take anything, or sometimes anything valued at more then XX dollars(So cheap junk like pens and calendars that are often given away aren't thought of as a problem)\\n\\nIt can be even tighter. Had a government guy come to our company for an audit and they even refused a cup of break room coffee\\n\\nBut with presumably no rules established it was kind of silly. It sounds like his coworker threw a fit and then the company intervened. If they were trying to remediate the situation, it was a dick move to try and take the card to do it\",\"id\":\"nqyd2xp\",\"parent_id\":\"t1_nqy3jj9\",\"replies\":null}]},{\"author\":\"Free-Atmosphere6714\",\"body\":\"Also if the intern isn't paid is it an official duty?\",\"id\":\"nqyho0p\",\"parent_id\":\"t1_nqxe8yr\",\"replies\":null},{\"author\":\"Wise-Dust3700\",\"body\":\"My company says if we attend events we're not supposed to enter competitions\",\"id\":\"nqymxm2\",\"parent_id\":\"t1_nqxe8yr\",\"replies\":null},{\"author\":\"Jugaimo\",\"body\":\"It just reeks of random mid-tier abusive manager trying to bully a worker.\",\"id\":\"nqywwkf\",\"parent_id\":\"t1_nqxe8yr\",\"replies\":null},{\"author\":\"Vb_33\",\"body\":\"$400 for a 5060? That's highway robbery. They go for $299 MSRP and can be found for $280 commonly. \",\"id\":\"nqyxtrd\",\"parent_id\":\"t1_nqxe8yr\",\"replies\":null}]},{\"author\":\"meninblck9\",\"body\":\"Employer and petty co-worker are extreme douchebags. Glad the intern left, kept the card but didn’t shame the employer. You gotta be a real pos to go through all of this bc the intern entered a raffle and won.\",\"id\":\"nqxbie8\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"16tired\",\"body\":\"The employer should absolutely be shamed. “Being professional” is a two-way thing.\",\"id\":\"nqyqf67\",\"parent_id\":\"t1_nqxbie8\",\"replies\":null}]},{\"author\":\"AnuzBrown\",\"body\":\"You found the love of your life on our businesstrip? You need to send her to the CEO, he gets to fuck her firts.\",\"id\":\"nqxcbvh\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"the_knob_man\",\"body\":\"Ye ole prima nocte\",\"id\":\"nqxe8mq\",\"parent_id\":\"t1_nqxcbvh\",\"replies\":[{\"author\":\"HyperactivePandah\",\"body\":\"\\\"It is my right as CEO!\\\"\\n\\n\\\"WHAT ABOUT THE RIGHTS OF AN INTERN!?!\\\"\",\"id\":\"nqxfjzw\",\"parent_id\":\"t1_nqxe8mq\",\"replies\":[{\"author\":\"f7f7z\",\"body\":\"It's good to be the King.\",\"id\":\"nqydkd4\",\"parent_id\":\"t1_nqxfjzw\",\"replies\":null}]},{\"author\":\"taybul\",\"body\":\"Yeah but if she gets prima noctup then it's the employer's problem.\",\"id\":\"nqygv51\",\"parent_id\":\"t1_nqxe8mq\",\"replies\":null},{\"author\":\"aujusprimaenoctis\",\"body\":\"You rang?\",\"id\":\"nqykrco\",\"parent_id\":\"t1_nqxe8mq\",\"replies\":null}]},{\"author\":\"Vegaprime\",\"body\":\"Firts made it funnier, I'll allow it.\",\"id\":\"nqxjs4c\",\"parent_id\":\"t1_nqxcbvh\",\"replies\":null},{\"author\":\"BigMax\",\"body\":\"They ran out of standard rooms, and upgraded you to a suite?  Your manager will be there shortly to share the room and bed.  I hope you're not a sheet hog.\",\"id\":\"nqxq43q\",\"parent_id\":\"t1_nqxcbvh\",\"replies\":null},{\"author\":\"Workadis\",\"body\":\"Well I now have a new career goal\",\"id\":\"nqxyhhk\",\"parent_id\":\"t1_nqxcbvh\",\"replies\":null},{\"author\":\"iamasatellite\",\"body\":\"Hands off her precious firts!\",\"id\":\"nqyyo8w\",\"parent_id\":\"t1_nqxcbvh\",\"replies\":null},{\"author\":\"Lordajhs\",\"body\":\"Isn't this an alleged origin of the word \\\"Fuck\\\"?\",\"id\":\"nqz1wcp\",\"parent_id\":\"t1_nqxcbvh\",\"replies\":null}]},{\"author\":\"Arquinas\",\"body\":\"Good choice, because it's not just about the RTX. If a company is willing to argue with a person over a 400 euro mid tier graphics card, it pretty much already speaks to the character of the company and how well you are respected there. They'd eventually find something else to screw him over with even if he complied.\",\"id\":\"nqxe4zi\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"BRD73\",\"body\":\"Or how much the company is actually worth if a gift card caused them to fight over it.\",\"id\":\"nqxg4xr\",\"parent_id\":\"t1_nqxe4zi\",\"replies\":null},{\"author\":\"ItalianDragon\",\"body\":\"Absolutely this. If the person was already treated like this as an intern then I shudder at what it'd be like for them if they were an employee instead... Whoever that person is made the right choice and I really hope they're happily gaming on their brand new 5060 right now.\",\"id\":\"nqymsmq\",\"parent_id\":\"t1_nqxe4zi\",\"replies\":null},{\"author\":\"snail_bites\",\"body\":\"Yeah it's really stupid that the article frames it as this person quitting to keep the graphics card, it's absolutely about the lack of respect and boundaries. Huge red flag, even without this incident I bet it was a miserable place to work.\",\"id\":\"nqz24ai\",\"parent_id\":\"t1_nqxe4zi\",\"replies\":null}]},{\"author\":\"Impossible-Affect296\",\"body\":\"It’s like asking the intern for his lottery winnings if he decided to go to the casino during the trip. What mental gymnastics did the HR team have to pull off to come to this conclusion?\",\"id\":\"nqxeg15\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"BadSausageFactory\",\"body\":\"My wife's HR is handled by an outsourced company who keep an office on site (they have a lot of employees), and HR wanted to know why they weren't getting a holiday bonus like all the other employees. \\n\\nEMPLOYEES\",\"id\":\"nqxhcmv\",\"parent_id\":\"t1_nqxeg15\",\"replies\":[{\"author\":\"anakaine\",\"body\":\"What a bunch of potatoes.\",\"id\":\"nqxjx4e\",\"parent_id\":\"t1_nqxhcmv\",\"replies\":[{\"author\":\"BThasTBinFiji\",\"body\":\"Potatoes are useful. HR is not.\",\"id\":\"nqy7s5u\",\"parent_id\":\"t1_nqxjx4e\",\"replies\":null}]},{\"author\":\"airfryerfuntime\",\"body\":\"HR contractors are shit. They can sometimes work our kinks, but they're so entitled. We had a couple come on, and they immediately started acting like they were overhauling the entire company. I had to sit down with them and explain that they were there to fix some legal stuff, not overhaul the management structure of it the production shop.\",\"id\":\"nqy6ds1\",\"parent_id\":\"t1_nqxhcmv\",\"replies\":[{\"author\":\"SkiingAway\",\"body\":\"&gt; They can sometimes work our kinks\\n\\nThat's certainly a very hands-on approach to HR.\",\"id\":\"nqyf6rb\",\"parent_id\":\"t1_nqy6ds1\",\"replies\":[{\"author\":\"thismorningscoffee\",\"body\":\"And sometimes other body parts\",\"id\":\"nqyppj3\",\"parent_id\":\"t1_nqyf6rb\",\"replies\":null}]}]},{\"author\":\"EJoule\",\"body\":\"Time to give the bonus to the contracted company to distribute as they see fit /s\",\"id\":\"nqybt5v\",\"parent_id\":\"t1_nqxhcmv\",\"replies\":null}]}]},{\"author\":\"Darthplagueis13\",\"body\":\"I read another article about that. They basically concluded that it was a fucking stupid thing to do by the company, because aside from  \\n\\n1) being a dickmove and \\n\\n2) the company not really having much use for a gaming GPU in their corporate infrastructure\\n\\nthey also estimated that onboarding a new intern would be significantly more expensive than the price of the 5060 and the bad press it got them was probably even more damaging. \\n\\nIn any case, that intern probably dodged a bullet. All I'll say is, this shit isn't indicative of a healthy work environment.\",\"id\":\"nqy260v\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"christophocles\",\"body\":\"Yeah, this is a great learning experience to have happen during the internship and not actual employment.  Intern learned this is a shit company to work for.  If they're willing to do this, they are doing MUCH worse.  So the intern can keep the raffle prize, tell the company to fuck off, walk away with no consequences,  write some scathing glassdoor reviews, and cross them off the list of potential employers, permanently.\",\"id\":\"nqynzsv\",\"parent_id\":\"t1_nqy260v\",\"replies\":null},{\"author\":\"Horror_Response_1991\",\"body\":\"Yeah the company likely fired other people after this for killing their PR over something so stupid \",\"id\":\"nqykljl\",\"parent_id\":\"t1_nqy260v\",\"replies\":null}]},{\"author\":\"deleted_opinions\",\"body\":\"\\\"It might seem like a lot of fuss over a $400 item, but for some companies – and co-workers – there's no lower limit to pettiness.\\\"\\n\\nJesus Christ.  I would have left too.  If this is your company culture, write this off as a vacation you won something cool at.  Its not like the company will all of sudden be better someday.\",\"id\":\"nqxuyf6\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"PokeYrMomStanley\",\"body\":\"I would have let them fire me. \",\"id\":\"nqyhemu\",\"parent_id\":\"t1_nqxuyf6\",\"replies\":null}]},{\"author\":\"VVrayth\",\"body\":\"What company even was it? This stupid article doesn't say. Name and shame, people.\",\"id\":\"nqxobif\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"DvineINFEKT\",\"body\":\"yea, it's making me honestly wonder if this is even a real incident. Not a single thing in it can be fact checked, not even the trade show that they went to.\",\"id\":\"nqy56f6\",\"parent_id\":\"t1_nqxobif\",\"replies\":[{\"author\":\"Anticreativity\",\"body\":\"literally the only specific fact in the entire story is the model of GPU lol\",\"id\":\"nqyx7h5\",\"parent_id\":\"t1_nqy56f6\",\"replies\":null},{\"author\":\"qkoexz\",\"body\":\"you **WILL** rage without asking questions and you **WILL** like it\",\"id\":\"nqyjyxa\",\"parent_id\":\"t1_nqy56f6\",\"replies\":null},{\"author\":\"yitianjian\",\"body\":\"It's some tiny company in China. Unfortunately plenty of power tripping abusive companies there.\",\"id\":\"nqz1838\",\"parent_id\":\"t1_nqy56f6\",\"replies\":null}]},{\"author\":\"FolkSong\",\"body\":\"They don't know, since the techspot writer just got the info from some other article.\\n\\nThe whole thing could be completely made up but there are now hundreds of articles about it.\",\"id\":\"nqyt67j\",\"parent_id\":\"t1_nqxobif\",\"replies\":null}]},{\"author\":\"Kimpak\",\"body\":\"I won $500 at the last Cisco Live I went to for a work trip. There's no way I would have given that up to my employer if they lost their mind and asked for it. In the U.S. I don't even think that would be legal.  Or at the very least it would create some weird tax problems.\",\"id\":\"nqxh3q9\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"Darthplagueis13\",\"body\":\"So, apparently the legal framework is pretty much this: The only way the employer could be entitled to the money is if participating in the lottery was explicitly part of your obligations in that work trip. \\n\\nIf it's something you do at your leisure, it's none of their business.\",\"id\":\"nqy2ns1\",\"parent_id\":\"t1_nqxh3q9\",\"replies\":null}]},{\"author\":\"WriterWri\",\"body\":\"I won a couple journalism awards while an intern &amp; despite the contest saying the awards belong to the person, my boss never gave them to me. \\n\\n\\\"They'll look better on our wall than yours\\\"\\n\\nShitty bosses are the worst.\",\"id\":\"nqylwbh\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"trydola\",\"body\":\"Imagine asking for negative PR over $400, fucking greedy companies\",\"id\":\"nqxnsnn\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Telefundo\",\"body\":\"&gt;Would you be willing to quit an internship over an RTX 5060?\\n\\nNot exactly no. However I wouldn't be willing to continue working at a company that displayed such a miserable level of pettiness.\",\"id\":\"nqy767p\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"TheLaVeyan\",\"body\":\"The whole report is misleading.  He didn't \\\"quit\\\".\\n\\n&gt;Despite the constant pressure, he never handed over the RTX 5060. While the intern wasn't forced to leave, the HR department reportedly suggested that he \\\"look for other companies.\\\" He submitted his resignation on November 19.\\n\\nThat's textbook constructive dismissal.\",\"id\":\"nqyo3w4\",\"parent_id\":\"t1_nqy767p\",\"replies\":null}]},{\"author\":\"sysadminbj\",\"body\":\"That's seriously fucked up...  If you're going to be that petty to your employees, just make sure you have a corporate gift policy in place.\\n\\nGood on that intern for telling them to go screw themselves.  That's probably not a very good career decision though....\",\"id\":\"nqxe8j0\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Hoak2017\",\"body\":\"Imagine losing a staff member and destroying your company's reputation over a $299 card.\\n\\nFor context, this is the 'hill' management decided to die on: \\\\[ [https://amzn.to/3XQ8Cwm](https://amzn.to/3XQ8Cwm) \\\\] Hope the intern enjoys the upgrade.\",\"id\":\"nqxly7b\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"ImprovementMain7109\",\"body\":\"This is such a perfect example of \\\"technically maybe defensible, practically insane.\\\" Even if the company paid for the ticket, unless there's a clear written policy that anything you win belongs to the firm, it's his card. At my old asset management job, people constantly went to sponsor events, raffles, golf days, whatever. Swag and prizes were understood to be personal unless it was explicitly a client gift or explicitly organized as \\\"for the desk.\\\" Everyone knew that line.  \\n\\nWhat makes this gross is the power dynamic. It's an intern, not a partner arguing with another partner. HR and managers know most interns are desperate for a reference, so they try to retroactively invent rules like \\\"it was won on company time.\\\" If your culture is so brittle you’re willing to lose talent over a 500–800€ GPU, the GPU is not your problem. The mindset is.\",\"id\":\"nqybuls\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"MyAccountWasBanned7\",\"body\":\"I had this argument with some coworkers. The very large company I work for does this too. Any swag or prizes from events you attend, as well as any gifts sent in from contractors or partners, need to be turned over to the company. They then use these as prizes in various United Way raffles or other fundraising events throughout the year.\\n\\nMind you, this is a private company and the owner is a billionaire. There is no reason that employees should have to give up their own money for the company to support the United Way or any other charity or cause.\",\"id\":\"nqy0qfm\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"penguished\",\"body\":\"&gt; They then use these as prizes in various United Way raffles\\n\\nThat's awful. I don't like when companies in general hit their employees up for anything related to charity. So you want to make your employees bankroll your tax cut? They have no shame.\",\"id\":\"nqy5o7p\",\"parent_id\":\"t1_nqy0qfm\",\"replies\":null},{\"author\":\"Reversi8\",\"body\":\"I wouldn’t pick up a single piece of swag, just fly home empty handed.\",\"id\":\"nqycfgf\",\"parent_id\":\"t1_nqy0qfm\",\"replies\":null},{\"author\":\"Dat_Mustache\",\"body\":\"I would challenge the fuck out of this decision.\",\"id\":\"nqytal6\",\"parent_id\":\"t1_nqy0qfm\",\"replies\":null},{\"author\":\"SoulOfTheDragon\",\"body\":\"That's actually different, very much so even. Receiving gifts from contractor / partners can be considered as bribes. Mostly the rule is that you have to refuse them, not just to turn them in.\",\"id\":\"nqyz6fd\",\"parent_id\":\"t1_nqy0qfm\",\"replies\":null}]},{\"author\":\"sebmojo99\",\"body\":\"intern? so he wasn't being paid?\",\"id\":\"nqy3bgz\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"PrimeIntellect\",\"body\":\"the card is irrelevant, but he did find out that his employer is unimaginably stingy you won't ever be getting raises there\",\"id\":\"nqy6ezm\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Jugad\",\"body\":\"In 2005, I was employed by Texas Instruments (TI) on the Pocket Projector (the world's first LED based micro projector) and I was helping Samsung to bring it to market - https://www.projectorcentral.com/Samsung-Pocket_Imager_SP-P310ME.htm . Samsung was doing the integration - managing the outer packaging and customizing the UX software, while all the inner stuff was Texas Instruments and Carl Zeiss (optics).\\n\\nI was one of the engineers writing a bunch of the embedded software interfaces to control the hardware (controlling the 3 LEDs, and some image processing stuff). Close to the release / production dates, I went onsite to South Korea to help Samsung put the finishing touches on their end. Strictly speaking, I was a consultant from TI and my \\\"job\\\" was to help their engineers with the integration work, and help to resolve TI side problems.\\n\\nThey had a few engineers working on this, but were having trouble finishing everything on time (as usual)... so they requested me to hop on and help solve problems on their side. Without hesitation, I jumped in and started helping them, debugging their code, and adding features. I would generally leave at 6pm to take the bus to my hotel, and their team would often hang around until later in the night.\\n\\nThe Samsung project manager requested \\\"extra\\\" help with the final push and lured me in by promising to give me a pocket projector. I didn't need the lure, but I am glad he thought I did. We worked late evenings for the last month to burn through the remaining work, and as promised, while leaving, the manager gave me a Pocket Projector (worth about a thousand dollars in the market at the time... but its much more valuable to me - still have it).\\n\\nI was young and naive. When I returned, I proudly showed the projector to my friends, team and manager... big mistake.\\n\\nThe manager tried to take it away from me... by saying that they didn't give this to \\\"you\\\". They gave it to the \\\"team\\\". I obviously disagreed. My relationship with the manager was never the same after that. Thankfully, something better came up and I left within the year.\\n\\nps: To clarify (in case anyone is wondering)... TI and Samsung are both awesome companies to work for. One of the best times of my working career. It was just this manager in this particular instance... he was otherwise good enough.\",\"id\":\"nqybdmx\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"PokeYrMomStanley\",\"body\":\"Can't be a good person with greed this deeply seated.\",\"id\":\"nqyicul\",\"parent_id\":\"t1_nqybdmx\",\"replies\":null}]},{\"author\":\"supnov3\",\"body\":\"This is the dumbest article. I can't even tell the basic fact about who the company that did this is. Is it nvidia? or did they just get mentioned because they hosted an event?\",\"id\":\"nqykok3\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"chronichyjinx\",\"body\":\"You can't be happy for the guy? They probably got some free advertising out of it by him winning and announcing the person / company that won. Can't you just say congrats and be happy for him?\",\"id\":\"nqxtni8\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"jianh1989\",\"body\":\"If anyone knows, do name and shame the company. Spread the words.\\n\\nThis small dick energy behaviour needs to be called out.\",\"id\":\"nqxue0l\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"deedubfry\",\"body\":\"When I was 16 I was working at a video store. There was a contest going on at the time to promote “The Bedroom Window”. Grand prize was 10k and a brass bed. The people who ran the place threw away the scratch off cards. So I took them out, scratched them off and hey! I won!!! They demanded I gave them back the cards. The owner even said “my movie, my ticket, my money.”  Then a month later they fired me. It took a long time for me to get past this.\",\"id\":\"nqxv11c\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Situational_Hagun\",\"body\":\"How to tell me this isn't the company I want to work for in one easy step.\",\"id\":\"nqxva53\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"JonBot5000\",\"body\":\"Back when I worked for a mom and pop IT shop, we would regularly get to go Intel and distributor events that had all kinds of swag and giveaways/raffles. I even won a CPU once. The item belongs to the winner, not the company.\",\"id\":\"nqxvuz5\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Pretty_Frosting_2588\",\"body\":\"2008 or so a few of us won blackberry phones from a conference and my old job tried to say the company won it and wanted us to give them to IT to get policy on it.  Hell nah, I had to pay taxes on the thing and when I found that out I asked the event if I should be doing it or if I should contact someone at my work to fax their tax info and the guys said no, it's yours bud. After I sent that email back we never heard anymore from them. The others were about to hand theirs over, I probably would have just resigned over it. I didn't want to use it for work or have the device restricted from them. \",\"id\":\"nqyb1hz\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Yogs_Zach\",\"body\":\"Intern for what company?\",\"id\":\"nqyczbd\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"bardicjourney\",\"body\":\"At every company ive ever worked for, the executives just rig the drawing for any high ticket item so either a member of the leadership team gets it, or their preferred office pet will win. I think I saw a regular employee get a 25 dollar Amazon gift card one time, but in some cases we'd have to stand around once a month to watch them give themselves presents for our hard work.\",\"id\":\"nqxwijf\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":[{\"author\":\"nickkrewson\",\"body\":\"This why anyone in a leadership or management position should always be ineligible for giveaways within a company.\\n\\nEven if every member of leadership and management is an angel, making them ineligible removes even that much potential for corruption.\",\"id\":\"nqy25zx\",\"parent_id\":\"t1_nqxwijf\",\"replies\":[{\"author\":\"bardicjourney\",\"body\":\"Yup. The only reason people stayed was the pay was decent and the only way to get fired was to stop showing up. One guy repeatedly harassed another coworker and he got promoted every time she reported him. He went from entry level to director in like 18 months but eventually got fired when he no-showed. Turns out he was sitting on jail for possession of cocaine with intent to distribute. He got caught because he kept showing up to NA meetings trying to sell to people and get women to leave with him, and was reported by volunteers.\\n\\nInterestingly enough, the VP who kept promoting him was way less energetic and erratic after the rapey coke dealer was gone\",\"id\":\"nqy4wl9\",\"parent_id\":\"t1_nqy25zx\",\"replies\":null}]}]},{\"author\":\"OnlineParacosm\",\"body\":\"Wow, China really needs all the compute they can get 🙊\",\"id\":\"nqxhgv9\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"hobbylobbyrickybobby\",\"body\":\"Bro it's a 5060 just give it to the guy\",\"id\":\"nqxjvq9\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Goats_vs_Aliens\",\"body\":\"What is the name of the company?\",\"id\":\"nqy7ech\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Wise-Novel-1595\",\"body\":\"This sounds like one stupid ass company.\",\"id\":\"nqy95oa\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"dguy101\",\"body\":\"I won $1500 in Vegas on a business trip as an intern years ago. I probably would have done the same if my company tried to pull this shit.\",\"id\":\"nqyah89\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"TouchMeFrogs\",\"body\":\"I would have broken it and handed it over, then stolen as many office products as possible.\",\"id\":\"nqybp53\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"1h8fulkat\",\"body\":\"Better not play the lottery when on a business trip with the company....\",\"id\":\"nqyd8lr\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"DieCastDontDie\",\"body\":\"He knows where to draw the line. He'll go farther in his career than most people\",\"id\":\"nqyhveo\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"ThrowawayAl2018\",\"body\":\"Scenario: I buy a lottery ticket during a company sponsored business trip and won some $$$. Since the trip is funded by the company, the winnings belongs to company even though I paid with my own pocket money? \\n\\nedit: Had a laugh about the other post about getting lucky and finding love, but CEO gets to sleep with her first as they met during company sponsored business trip.\",\"id\":\"nqyk03c\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"balthisar\",\"body\":\"Prizes are often considered potentially gifts. I won a 500 gram silver bar at a metal show many years ago (coincidentally, also in China). I simply had to file a report with the office of the general counsel so they could verify it was a prize, and not a bribe or gift – this was China, after all, and while my American company complies with non-corruption practices, some of the local national employees bring their culture with them through our doors.\",\"id\":\"nqykx2l\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"btc909\",\"body\":\"I went to an AMD event, I let someone go ahead of me in line &amp; guess who had the winning ticket.\",\"id\":\"nqytbdl\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Beneficial_Cash_8420\",\"body\":\"Toy Yoda them bitches\",\"id\":\"nqyvhiw\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Free-Deer5165\",\"body\":\"It all makes sense because it's a Chinese company. \",\"id\":\"nqyzgvs\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"ChunkStumpmon\",\"body\":\"This happened to me for one often gigantic wine bottles at a wine tasting when I was running a night club.\",\"id\":\"nqz0flv\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"NoImag1nat1on\",\"body\":\"That's the best start into the business world. Tells you everything you need to know, off the bat!\\n\\nr/antiwork\",\"id\":\"nqysj95\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"manimsoblack\",\"body\":\"The only scenario I can think of that would possibly allow the company to keep it is if entry was automatic as a result of them attending, as in all attendees were given the same chance regardless of them doing ANYTHING. If the intern had to sign up, pay, show up to a specific lecture, or do any act that didn't involve just existing there, then the intern is the rightful owner. And even in the former case the company is shitty asf for claiming it unless there are specific rules about gifting etc that may make them run afoul of some sort of regulation.\",\"id\":\"nqxirzy\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Opening-Ad-2769\",\"body\":\"I would have slightly damaged it and then handed it over\",\"id\":\"nqxi1eq\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"airfryerfuntime\",\"body\":\"All this for a $400 GPU?\",\"id\":\"nqy5s0l\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"ollomulder\",\"body\":\"https://youtu.be/FZVMB8mrNO0\",\"id\":\"nqylz0p\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"btc909\",\"body\":\"Short the card out, remove / damage the warranty sticker and hand it over.\",\"id\":\"nqyt8qd\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"Rushguy\",\"body\":\"20 years ago in my first 10 months at a company I won two super bowl tickets from a raffle at an industry national convention. I had already left to fly home but my colleagues heard the announcement at the closing dinner so I found out at work the next monday. My boss said -\\\"You should take your dad - what a great thing\\\" I said I couldn't afford the airfare, hotel and other expenses so I figured I would sell them. Next day boss said \\\"Expense everything - take your dad.\\\" So I did. We had a phenomenal weekend. In the airport heading home, my dad fell down the escalator and died. Just kidding about that last part - the story was too sweet so I had to f\\\\*ck it up. True store until the \\\"dad died\\\" part. He lives on and every super bowl we talk about it. Different world.\",\"id\":\"nqz1uck\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"davik2001\",\"body\":\"Most Fortune 500 companies have conflict of interest policies which include things like this.  I have won a few things like this at conferences but just left them at my hotel room when I went back home because I didn’t want the heat that occurs.\",\"id\":\"nqz23yg\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null},{\"author\":\"remembermemories\",\"body\":\"NTA. That employer tried daylight robbery.\",\"id\":\"nqz25jf\",\"parent_id\":\"t3_1p7ftjc\",\"replies\":null}]}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "comments": [
+            {
+              "author": "Icommentor",
+              "body": "I worked at a place with shit like this happening all the time.\n\nThe owner had an MBA from Harvard. Lemme tell you, I will never be impressed by these words again.\n\nIf you said you were moving out of the city to save on rent, he'd try to renegotiate your salary accordingly. That's one example.",
+              "id": "nqxk5zo",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "Ocronus",
+                  "body": "MBAs are a stain on modern society.  It's all short term gains and golden parachutes while everyone else suffers and the company they work for is snatched up for pennies on the dollar when the fruits of their labor turnout to be poison. ",
+                  "id": "nqxo9ah",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": [
+                    {
+                      "author": "ItalianDragon",
+                      "body": "If I were to be nominated CEO of a big company, my first decision (or one of my first one) would be to fire all the MBAs on the spot. They ruin company image, cause tensions with employees and lead to talented/skilled employees fleeing to greener pastures. There's simply zero reasons to have one in. Zero.",
+                      "id": "nqymayi",
+                      "parent_id": "t1_nqxo9ah",
+                      "replies": [
+                        {
+                          "author": "LobsterUnlucky7674",
+                          "body": "I have been working my way through an MBA and I gotta say there are three types of people who go for one:\n\n1) The folks with actual skills / who are creators\n\n2) The older workers looking for a way to stay relevant and/or ‘qualify’ for management\n\n3) The psychopath, $$$ obsessed, power hungry chucklefucks\n\nThe most valuable lessons I’ve learned are how to parse **business speak** and the practical classes: accounting, finance, project management, and learning how to communicate properly (which I really struggled with in the past)",
+                          "id": "nqypzw5",
+                          "parent_id": "t1_nqymayi",
+                          "replies": [
+                            {
+                              "author": "Powerlevel-9000",
+                              "body": "I have an MBA also. 90% of my cohort were the first two. 10% were the last group. MBAs don’t create greedy people. It gives visibility to the rules of the business world and how to navigate. The greedy people can do this for the bad of everyone but them and everyone else uses it just to make a living. Sure MBAs make a lot of money but the vast majority of them have much more in common both in lifestyle and ethics with an average Joe than a Csuite exec.",
+                              "id": "nqyu8dz",
+                              "parent_id": "t1_nqypzw5",
+                              "replies": [
+                                {
+                                  "author": "KhonMan",
+                                  "body": "The average MBA probably yes. But MBAs from “prestigious” schools may have a different population.",
+                                  "id": "nqyvlb7",
+                                  "parent_id": "t1_nqyu8dz",
+                                  "replies": null
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "author": "drdoom52",
+                          "body": "And you'd be immediately booted from the position by a near unanimously vote from shareholders and the board.\n\nMBAs are very good at their job of funneling money upward.",
+                          "id": "nqyts4j",
+                          "parent_id": "t1_nqymayi",
+                          "replies": [
+                            {
+                              "author": "ItalianDragon",
+                              "body": "To me they're better at destroying company image, therefore causing lower sales and decreased revenues/loss of market share. Hardly something shareholders want to preserve their investment.",
+                              "id": "nqyurwe",
+                              "parent_id": "t1_nqyts4j",
+                              "replies": [
+                                {
+                                  "author": "drdoom52",
+                                  "body": "Yeah, but that's a long term issue, and even then....\n\nWhen you're looking at the upper echelons it's a mess of dealing and golden parachutes.",
+                                  "id": "nqywm0p",
+                                  "parent_id": "t1_nqyurwe",
+                                  "replies": null
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "author": "TwoPicklesinaCivic",
+                      "body": "You just gotta HUSTLE HARDER BRO\n\n/s",
+                      "id": "nqyyen0",
+                      "parent_id": "t1_nqxo9ah",
+                      "replies": null
+                    },
+                    {
+                      "author": "-eYe-",
+                      "body": "MBA just means being academic rather than spending that time gaining experience in the rapidly changing real business world, and developing useful interpersonal and team skills.  \nSausage factory colleges have devalued having an MBA so much that they're now worse than meaningless.",
+                      "id": "nqyp3q7",
+                      "parent_id": "t1_nqxo9ah",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "Durendal_1707",
+                  "body": "that’s insane, I would probably quit on the spot if I had the means",
+                  "id": "nqxnbg4",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": [
+                    {
+                      "author": "xigua22",
+                      "body": "Lmao that's exactly why they get away with doing it.",
+                      "id": "nqz1bsm",
+                      "parent_id": "t1_nqxnbg4",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "my5cworth",
+                  "body": "I've worked for the MBA crowd, never again.\n\nOne even tried to force employees to surrender all their frequent flyer miles and hotel points etc since it was paid for by the company and therefore belongs to the company. It didn't go down well with the rest of senior staff.",
+                  "id": "nqxwovh",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": [
+                    {
+                      "author": "Leinheart",
+                      "body": "I'm surprised that they didn't see that as an opportunity to reset salaries and test how lean the org can run by saddling junior staff with the seniors responsibilities and then refuse to backfill positions.",
+                      "id": "nqynz85",
+                      "parent_id": "t1_nqxwovh",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "3_14159td",
+                  "body": "\"I have an MBA\"   \n\"I have a lobotomy\"  \nSame meaning",
+                  "id": "nqxqyqw",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": [
+                    {
+                      "author": "fury420",
+                      "body": "Not just any lobotomy tho, one with *prestige*",
+                      "id": "nqy1ibj",
+                      "parent_id": "t1_nqxqyqw",
+                      "replies": null
+                    },
+                    {
+                      "author": "Anteater4746",
+                      "body": "hey… you’re not wrong but it still kinda hurts lmao",
+                      "id": "nqyk5p8",
+                      "parent_id": "t1_nqxqyqw",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "Various_Froyo9860",
+                  "body": "I worked at a place that would occasionally get swag from our suppliers.\n\nIt was dirty work that was tough on clothes, so if I got a T-shirt from DuPont or whatever, it went into the rotation.\n\nApparently a software engineer noticed we got some lunch boxes and shirts and complained. According to the company handbook all gifts must be made available to every non management employee to win by raffle. \n\nHow pissed were they when I got the next Assassin's creed thru raffle!",
+                  "id": "nqy5iyx",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": null
+                },
+                {
+                  "author": "justsomepotatosalad",
+                  "body": "I’ve never had worse leadership than Harvard MBAs. \n\nMy best and most successful managers had no masters degrees at all and had studied the arts or music.",
+                  "id": "nqy7ood",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": [
+                    {
+                      "author": "Icommentor",
+                      "body": "The best managers I had usually had risen through the ranks. MBAs get parachuted at the top and bullshit as much as they have to to hide their lack of know-how.",
+                      "id": "nqy9aw6",
+                      "parent_id": "t1_nqy7ood",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "Mosh00Rider",
+                  "body": "When you said renegotiate salary I thought for a second you meant increase your salary so you wouldn't have to move.",
+                  "id": "nqxw44k",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": [
+                    {
+                      "author": "Icommentor",
+                      "body": "Nah. More like \"If you don't need as much money as before, why should I pay you the same?\"",
+                      "id": "nqy5gnk",
+                      "parent_id": "t1_nqxw44k",
+                      "replies": [
+                        {
+                          "author": "RandyHoward",
+                          "body": "I called an employer out on this bullshit before. I found out that everybody on my team was making at least 20k more than me. He tried to tell me it was because of my location. Then I pointed out that one of these coworkers lives in Mobile fucking Alabama, and cost of living where I am is a lot higher than Mobile fucking Alabama. I handed in my resignation. Then I got called into meetings with the owners and COO. Turned out I was too important to them to let me leave, and they offered me a 25k raise and all expenses paid vacation to anywhere I wanted. I accepted and stayed, and spent a week in Vegas on their dime. I only lasted another year though, because they did a very poor job managing that business and promises they made about changing their management style when I threatened to quit never happened. As it turned out, their investors ousted the owners about a year after I left and everybody in the company got laid off.",
+                          "id": "nqyr5ro",
+                          "parent_id": "t1_nqy5gnk",
+                          "replies": null
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "author": "dwhite195",
+                  "body": "I have a feeling the MBA has nothing to do with that behavior. He was almost certainly an ass before grad school.",
+                  "id": "nqy6gaz",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": [
+                    {
+                      "author": "Icommentor",
+                      "body": "Indeed. The MBA from Harvard was presented as a proof of intelligence and professionalism. Frankly, the dude was neither exceptionnally smart, nor especially fit for his job.",
+                      "id": "nqy8yw3",
+                      "parent_id": "t1_nqy6gaz",
+                      "replies": null
+                    },
+                    {
+                      "author": "SparklingLimeade",
+                      "body": "Assholes existed before MBA programs, but the MBA teaches them to be way more effective in their assholery.",
+                      "id": "nqypfdq",
+                      "parent_id": "t1_nqy6gaz",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "bitemark01",
+                  "body": "Whenever anyone mentions a big name school like this, just pretend you've never heard of it (because it doesn't really matter anyway).\n\n\nThis is equivalent to someone telling you they're in Mensa",
+                  "id": "nqxq71w",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": null
+                },
+                {
+                  "author": "thoughtlow",
+                  "body": "&gt; If you said you were moving out of the city to save on rent, he'd try to renegotiate your salary accordingly. That's one example.\n\nMy first reaction was: oh thats sweet he wanted to up your salary so you would have less commute and more focus for work!\n\nohhh....",
+                  "id": "nqy88xl",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": null
+                },
+                {
+                  "author": "Omni33",
+                  "body": "When I figured out the hardest part of harvard is paying....",
+                  "id": "nqyfd86",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": null
+                },
+                {
+                  "author": "Adventurous_Tea_2198",
+                  "body": "What people never say about Ivy league degrees is it’s substantially easier to get into a grad program at an Ivy league vs their undergrad programs",
+                  "id": "nqyoqth",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": null
+                },
+                {
+                  "author": "theghostmachine",
+                  "body": "That example you gave seems like a good thing though, no? I'm probably misunderstanding what you mean",
+                  "id": "nqyp01q",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": null
+                },
+                {
+                  "author": "rtxa",
+                  "body": "sometimes I'm glad I work in a giant, soulless yet soul-grinding megacorporation",
+                  "id": "nqywj0a",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": null
+                },
+                {
+                  "author": "Oraistesu",
+                  "body": "\"Ohhhhh, you have an MBA... in that case I'll have to show you how to do it.\"\n\nhttps://youtu.be/NcoDV0dhWPA?si=2djy0hzhuOuicYem",
+                  "id": "nqz0bf0",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": null
+                },
+                {
+                  "author": "poliuy",
+                  "body": "Getting an MBA is probably the easiest masters degree they give out",
+                  "id": "nqz1f1h",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": null
+                },
+                {
+                  "author": "SAINTnumberFIVE",
+                  "body": "Did it work in the other direction? “I’m moving to  Manhattan to pay more rent and stimulate the economy”?",
+                  "id": "nqz1vgi",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": null
+                },
+                {
+                  "author": "SoloAquiParaHablar",
+                  "body": "I worked at a bank that partnered with Google Cloud for a hackathon. The intent was to use GCP AI/ML to solve a banks data quality issue. But not a requirement.\n\nWe solved/improved the problem with their existing data setup. No GCP involved. We won.\n\nGoogle refused to give us the prize and ghosted us.",
+                  "id": "nqz3bm8",
+                  "parent_id": "t1_nqxk5zo",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "__OneLove__",
+              "body": "Employee -&gt; ‘NTA’. \n\nAlso/save you a click - it was a Shanghai company + a ~$400 card won via ‘lucky draw’ and…\n\n“*According to lawyers analyzing the case, the ownership of an official prize lies in judging whether it was obtained by luck or as a result of performing official duties. Unless the company had clear rules in place regarding staff or interns taking part in competitions while on business trips, it could not have legally demanded the GPU be handed over.*”… 🤷🏻‍♂️",
+              "id": "nqxe8yr",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "A_Pointy_Rock",
+                  "body": "But also, what was the company going to *do* with one random mid-tier GPU?",
+                  "id": "nqxh42j",
+                  "parent_id": "t1_nqxe8yr",
+                  "replies": [
+                    {
+                      "author": "NULLizm",
+                      "body": "It's about power, then when the intern fought it the core issue was company ego.",
+                      "id": "nqxhe9t",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": [
+                        {
+                          "author": "foodfighter",
+                          "body": "Likely direct manager's ego even more so than company policy.\n\nAnd I'm betting said manager probably wanted the card for himself.",
+                          "id": "nqxnpn3",
+                          "parent_id": "t1_nqxhe9t",
+                          "replies": [
+                            {
+                              "author": "owa00",
+                              "body": "Yeah, this screams manager small dick syndrome. I can already see how a lowly peasent intern dared to burst the little managers bubble of \"power\" he's managed to scrounge up in his career and he couldn't handle it. Seen stuff like this a million times.",
+                              "id": "nqxr2mb",
+                              "parent_id": "t1_nqxnpn3",
+                              "replies": [
+                                {
+                                  "author": "InfernalPotato500",
+                                  "body": "Sounds like the whole company has small dick syndrome. Imagine ganging up and bullying an intern into giving up a prize they won.\n\n&gt; the HR department reportedly suggested that he \"look for other companies.\" He submitted his resignation on November 19.\n\nHe dodged a bullet.",
+                                  "id": "nqy0p2w",
+                                  "parent_id": "t1_nqxr2mb",
+                                  "replies": [
+                                    {
+                                      "author": "Ralphie99",
+                                      "body": "A buddy of mine worked with me at an IT Training company as a salesman. The CEO / owner announced that he would be awarding a $250 gift card to whoever sold the most that month. My buddy sold the most and was expecting the gift card.\n\nHe saw the CEO in a hallway a week into the next month and mentioned that he’d won the contest and asked about the gift card. The CEO told him that he’d changed his mind and decided against giving out the prize. When my friend looked surprised, the CEO told him that he should be “happy to have a job in this economy” and that “maybe I should give the card to myself for paying your salary”.\n\nMy friend quit a couple of weeks later for another job. The CEO couldn’t understand why he was leaving.",
+                                      "id": "nqym3qu",
+                                      "parent_id": "t1_nqy0p2w",
+                                      "replies": [
+                                        {
+                                          "author": "series-hybrid",
+                                          "body": "\"You know how I sold more than any other salesman? Now I will be working for your biggest competitor. I brought-in over $100K in revenue for you last year, and you are throwing me away over $250\"",
+                                          "id": "nqyptpw",
+                                          "parent_id": "t1_nqym3qu",
+                                          "replies": null
+                                        },
+                                        {
+                                          "author": "meneldal2",
+                                          "body": "\"You should be happy we're not eating you in this economy\"",
+                                          "id": "nqyw60n",
+                                          "parent_id": "t1_nqym3qu",
+                                          "replies": null
+                                        },
+                                        {
+                                          "author": "shaidyn",
+                                          "body": "Reminds me of an old joke.\n\n\"A young salaryman parks at the office in the morning and walks to the doors. As he gets there the company owner parks in his reserved space in a brand new porsche. He looks at it admiringly and as the owner walks up he notices. The owner says,\n\n'Do you like that car?' and the worker replies, 'Yeah it's awesome.'\n\nThe owner says, \"If you work really hard, give 100% on all your projects, and go above and beyond every day, by this time next year I can buy another one.'\"",
+                                          "id": "nqyy3fc",
+                                          "parent_id": "t1_nqym3qu",
+                                          "replies": null
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "author": "owa00",
+                                      "body": "If the details are true and the company was just being an asshole then I'd donate to a GoFundMe for the intern.",
+                                      "id": "nqy38eh",
+                                      "parent_id": "t1_nqy0p2w",
+                                      "replies": [
+                                        {
+                                          "author": "tekko001",
+                                          "body": "*Small dick company is now demanding the intern gives them the GoFundMe money...*",
+                                          "id": "nqya37g",
+                                          "parent_id": "t1_nqy38eh",
+                                          "replies": null
+                                        },
+                                        {
+                                          "author": "Aloha_Tamborinist",
+                                          "body": "Why not donate to your local foodbank instead if you've got cash to spare? It's just an internship, I'm sure this guy's doing fine.",
+                                          "id": "nqycj1y",
+                                          "parent_id": "t1_nqy38eh",
+                                          "replies": [
+                                            {
+                                              "author": "omgblank",
+                                              "body": "Doing fine? In this economy?",
+                                              "id": "nqyjio2",
+                                              "parent_id": "t1_nqycj1y",
+                                              "replies": null
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "author": "topdangle",
+                          "body": "small man syndrome among management is ridiculous in China. like what you see in the US with business management/admin? imagine that but 10x worse and also imagine the cultural standard of bribing your boss.\n\nobviously if you're not working your way up you can kind of get away with pissing off your boss like you can in the US, but god its bad. I've seen people get pissed because their subordinates didn't pour them tea immediately when they saw them walk in. Giving your bosses heavily wrapped gift packages of food is standard practice for any special occasion (including if you just returned from vacation). If your boss committed to something stupid and you explain the situation rather than blaming someone else your ass is doomed.\n\nOP 100% believed he deserved the interns GPU and is probably raging about how they're a victim.",
+                          "id": "nqy44f1",
+                          "parent_id": "t1_nqxhe9t",
+                          "replies": null
+                        },
+                        {
+                          "author": "Ill-Musician-7150",
+                          "body": "Maintaining face means EVERYTHING still for a large chunk of the population in China.",
+                          "id": "nqy6vwj",
+                          "parent_id": "t1_nqxhe9t",
+                          "replies": [
+                            {
+                              "author": "MagicHamsta",
+                              "body": "Isn't this literal the opposite of maintaining face?\n\nEmployer/Manager/bosses/etc should've let the dude keep the card and bask in the good publicity. Instead employer slapped their own face by showing everyone how small their PP is.",
+                              "id": "nqyjb8v",
+                              "parent_id": "t1_nqy6vwj",
+                              "replies": [
+                                {
+                                  "author": "soulsnoober",
+                                  "body": "There's no good publicity to be had in a corporate culture like that. The only currency is force of personality expressed as abuse. What you've gotten away with irrationally demanding is the score that's kept on how deserving you are to move up. It's morally debasing, but super real, and not unique to either a corporate milieu or to the Chinese. Fundamentally, it's the underpinning of every authoritarian world view.",
+                                  "id": "nqymta3",
+                                  "parent_id": "t1_nqyjb8v",
+                                  "replies": [
+                                    {
+                                      "author": "MagicHamsta",
+                                      "body": "I meant if they let the intern keep the card, they could've spin the press to be seen in a good light (maintaining face). (e.g. \"**Come intern for us, we send you to nvidia events where you can win merch like GPUs**.\")\n\nInstead they showed everyone what a scrooge they are. Basically sending the message that \"**We're so damn greedy and our company is so broke that we steal free merch from our interns that they win at events**.\"",
+                                      "id": "nqynjip",
+                                      "parent_id": "t1_nqymta3",
+                                      "replies": null
+                                    }
+                                  ]
+                                },
+                                {
+                                  "author": "nancybell_crewman",
+                                  "body": "I assume it went something like:\n\n- Intern wins GPU\n\n- Intern's coworker childishly demands GPU\n\n- Intern refuses\n\n- Intern's coworker escalates to Intern's boss\n\n- Intern's boss threatens Intern with being fired if they don't give up the GPU\n\n- Situation escalates to Intern's boss' boss\n\n- Intern's boss' boss does not want to cause his guy to lose face by undermining his decision, so he doubles down\n\n- Situation makes the news\n\n- Intern's boss' boss' boss gets involved, doesn't want to lose face by backing down at this point, so he doubles down too\n\n- Continue to iterate through however many boss' boss' boss are needed",
+                                  "id": "nqysxno",
+                                  "parent_id": "t1_nqyjb8v",
+                                  "replies": null
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "author": "3-DMan",
+                          "body": "\"Ok fine take it.\"\n\n*Breaks GPU in half in front of him*",
+                          "id": "nqy44ay",
+                          "parent_id": "t1_nqxhe9t",
+                          "replies": null
+                        }
+                      ]
+                    },
+                    {
+                      "author": "BigMax",
+                      "body": "As the article states very well:\n\n\"...for some companies – and co-workers – there's no lower limit to pettiness.\"\n\nThat's all this was.  It sounds like the *company* didn't even know about it, at first it was one random coworker who demanded it.  And when he refused, that coworker escalated to the company, who then demanded it.",
+                      "id": "nqxplfx",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "DasGoat",
+                      "body": "I once had a boss demand that I give him a hat that one of the regular truck drivers gave me. I unloaded the guy on a regular basis and my boss had never even met him. It was just your average hat with the trucking company logo but WTF.",
+                      "id": "nqxnfkb",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": [
+                        {
+                          "author": "[deleted]",
+                          "body": "[deleted]",
+                          "id": "nqxrckp",
+                          "parent_id": "t1_nqxnfkb",
+                          "replies": null
+                        },
+                        {
+                          "author": "Slow_Balance270",
+                          "body": "In my warehouse this is considered \"graft\" we are explicitly told not to accept any gifts from the drivers.",
+                          "id": "nqylqqk",
+                          "parent_id": "t1_nqxnfkb",
+                          "replies": null
+                        }
+                      ]
+                    },
+                    {
+                      "author": "__OneLove__",
+                      "body": "‘We’ll teach that low-life intern and all future low-life interns to certainly think twice before interning here!’… 🤦🏻‍♂️",
+                      "id": "nqxi6f4",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": [
+                        {
+                          "author": "wowsomuchempty",
+                          "body": "You are *NOTHING!*",
+                          "id": "nqyfv87",
+                          "parent_id": "t1_nqxi6f4",
+                          "replies": null
+                        }
+                      ]
+                    },
+                    {
+                      "author": "Mecha-Dave",
+                      "body": "5060 is high-tier most places, especially in Asia.\n\nBut who are we kidding; there was a manager that wanted it.",
+                      "id": "nqxj50z",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": [
+                        {
+                          "author": "ill0gitech",
+                          "body": "Article says bitter coworker",
+                          "id": "nqxpnj7",
+                          "parent_id": "t1_nqxj50z",
+                          "replies": [
+                            {
+                              "author": "dohrk",
+                              "body": "They are the same picture.",
+                              "id": "nqy5j76",
+                              "parent_id": "t1_nqxpnj7",
+                              "replies": null
+                            }
+                          ]
+                        },
+                        {
+                          "author": "the-sexterminator",
+                          "body": "ok relax dude he's from Shanghai not the outskirts of Ulaanbaatar lol. lets not pretend like the dude is living in a place where tech is hard to find.",
+                          "id": "nqy9c5w",
+                          "parent_id": "t1_nqxj50z",
+                          "replies": [
+                            {
+                              "author": "Lieutenant_Joe",
+                              "body": "You went with “outskirts of bustling center of commerce that contains more than half the population of the country it’s based in” for a remote location?",
+                              "id": "nqybc1m",
+                              "parent_id": "t1_nqy9c5w",
+                              "replies": [
+                                {
+                                  "author": "the-sexterminator",
+                                  "body": "yeah I did. because clearly the guy doesn't know much about Asia if they think Shanghai is a desolate tech desert. \n\nlike if I said an actual tech desert like cikampek nobody knows what the fuck that is and it doesn't carry much weight.\n\nand while Ulaanbaatar is still quite populous, I would say a 5060 would actually be high tier there. salaries are quite low in mongolia.",
+                                  "id": "nqyhnv6",
+                                  "parent_id": "t1_nqybc1m",
+                                  "replies": [
+                                    {
+                                      "author": "Lieutenant_Joe",
+                                      "body": "While true, Ulaanbaatar is like the one place in the country where you’d likely be able to get one without difficulty",
+                                      "id": "nqyjlbq",
+                                      "parent_id": "t1_nqyhnv6",
+                                      "replies": null
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "author": "theSchrodingerHat",
+                      "body": "Middle manager saw an opportunity to build his kid a gaming rig, and was desperately jealous that he’d devoted his life to fucking up features and not getting his deployment plans approved, but had never gotten any sort of bonus.",
+                      "id": "nqxi04u",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "GoodVibrations77",
+                      "body": "In my company, all gifts and prizes are given to the company, and then a drawing is held that includes all employees, except C-level staff. This way, people in roles that normally wouldn’t have the opportunity to receive swag also have a fair chance to win.",
+                      "id": "nqxjz12",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "too_late_to_abort",
+                      "body": "Someone in management is a gamer.",
+                      "id": "nqxkir4",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "For_The_Emperor923",
+                      "body": "The manager was stealing to use or sell, thats it.",
+                      "id": "nqxkxm6",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "JimJohnJimmm",
+                      "body": "Interns usually get paid shit too. Let him keep the stupid 5060.",
+                      "id": "nqxksfw",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "Illustrious-Event488",
+                      "body": "To dick the employee around. Early in my career I was forced by a manager to move my desk from 2 cubicles away from the window to 3 cubicles away since I was too junior to deserve that cubicle apparently. This is after being told the week prior that I can pick any available desk that wasn't by the window.",
+                      "id": "nqxrpse",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "Flat_Champion_1894",
+                      "body": "My company has this policy. Have to turn in anything bigger than a pen. They dont want the goods, they just dont want the potential for a vendor to bribe their way into preferential treatment.",
+                      "id": "nqxwznz",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "romario77",
+                      "body": "Some a-hole wanted a GPU for himself.",
+                      "id": "nqxwih0",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "Fuglypump",
+                      "body": "Someone in management probably wanted it for their own personal computer.",
+                      "id": "nqxwsn6",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "KaffY-",
+                      "body": "If you aren't C level your company doesn't give a shit about you and will happily throw you away for a percentage",
+                      "id": "nqy4vu1",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "wtfomg01",
+                      "body": "*cries in 2080*",
+                      "id": "nqy6aya",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "SoilMelodic7273",
+                      "body": "give it to a guy who makes over six figures because why not.",
+                      "id": "nqy6ga0",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "kellzone",
+                      "body": "Sell it and give the money to the CEO as a \"bonus\".",
+                      "id": "nqy6nh7",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "Crypt0Nihilist",
+                      "body": "It's going to be a manager who feels entitled to anything their subordinate has, or a manager who doesn't want a subordinate to have something nice that they don't have. Selfishness or pettiness.",
+                      "id": "nqy8b9f",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    },
+                    {
+                      "author": "Blueguerilla",
+                      "body": "From the article it seems the company didn’t care until a jealous co-worker brought it to the attention of HR and management.",
+                      "id": "nqy8rs6",
+                      "parent_id": "t1_nqxh42j",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "DrQuantum",
+                  "body": "This is true even in US but all that goes away if say, you're a contractor. Interns are typically employees but sometimes its a contract to hire and they still call them interns.",
+                  "id": "nqxjqlk",
+                  "parent_id": "t1_nqxe8yr",
+                  "replies": [
+                    {
+                      "author": "Smooth_Specialist416",
+                      "body": "Yeah I was an intern for 3 years during school, ive changed my resume to say 2 years intern + 1 year full time. \n\n\nI've gotten 3 jobs since and the only place that has given me problems about this is the internship place itself ironically when I interviewed there recently.",
+                      "id": "nqy2mix",
+                      "parent_id": "t1_nqxjqlk",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "TheGreatKonaKing",
+                  "body": "Company: 50% of our revenue this quarter came from shaking down unpaid interns. Unfortunately we were not able to shake down all of our interns.",
+                  "id": "nqxod1m",
+                  "parent_id": "t1_nqxe8yr",
+                  "replies": [
+                    {
+                      "author": "SPACE_ICE",
+                      "body": "new ponzi scheme just dropped! Instead of investing just tell them how much money they can make in salary after years of getting shaken down as an intern, it will stay afloat as we keep expanding the number of interns. Within about 4 years the entire human population will be employed and shaking down the late joiners!",
+                      "id": "nqy6e4l",
+                      "parent_id": "t1_nqxod1m",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "Esperoni",
+                  "body": "Did you also save yourself a click?\n\na colleague informed him that the company's finance department had found out about the prize and, as the firm had paid for all aspects of the trip, he needed to hand over the card. Intern checked with finance dept and they had no knowledge of anything. The colleague lied and was jealous. Then when the company became aware, mngt asked for the Card.",
+                  "id": "nqykcrs",
+                  "parent_id": "t1_nqxe8yr",
+                  "replies": null
+                },
+                {
+                  "author": "popssawaycloud",
+                  "body": "No company should have control over your personal projects or code outside of work the intern did the smart thing by quitting who knows what else they would've demanded next. Companies like this give tech a bad name",
+                  "id": "nqxiewr",
+                  "parent_id": "t1_nqxe8yr",
+                  "replies": [
+                    {
+                      "author": "GregorSamsa67",
+                      "body": "The company will have argued that this was not a personal project or outside of work. He won the card at an NVIDIA event on an all-expenses paid business trip. Still extremely petty from the company, of course, particularly since he was an unpaid intern.",
+                      "id": "nqxrc2p",
+                      "parent_id": "t1_nqxiewr",
+                      "replies": null
+                    },
+                    {
+                      "author": "DvineINFEKT",
+                      "body": "Not to argue against your point too hard but lately tech in general has been giving tech a bad name lol",
+                      "id": "nqy4fq1",
+                      "parent_id": "t1_nqxiewr",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "m00nh34d",
+                  "body": "A lot of companies I've worked for make you give up gifts received from vendors/etc. to remove any incentive for favouritism. Generally they distribute those gifts amongst all employees, not just those with the relationship with the vendor. The complication in this case is that it was won as part of a raffle, not a direct gift, but there is potential for the outcome to be the same (though an intern is not going to have any buying power or influence anyway, it needs to apply to everyone the same).",
+                  "id": "nqy3jj9",
+                  "parent_id": "t1_nqxe8yr",
+                  "replies": [
+                    {
+                      "author": "Ok_Tone6393",
+                      "body": "i think nvidia is gonna be just fine without this random company lmao",
+                      "id": "nqy9toc",
+                      "parent_id": "t1_nqy3jj9",
+                      "replies": null
+                    },
+                    {
+                      "author": "Mr_ToDo",
+                      "body": "When there is something like gifts that might shift things a lot of companies will just say you can't take anything, or sometimes anything valued at more then XX dollars(So cheap junk like pens and calendars that are often given away aren't thought of as a problem)\n\nIt can be even tighter. Had a government guy come to our company for an audit and they even refused a cup of break room coffee\n\nBut with presumably no rules established it was kind of silly. It sounds like his coworker threw a fit and then the company intervened. If they were trying to remediate the situation, it was a dick move to try and take the card to do it",
+                      "id": "nqyd2xp",
+                      "parent_id": "t1_nqy3jj9",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "Free-Atmosphere6714",
+                  "body": "Also if the intern isn't paid is it an official duty?",
+                  "id": "nqyho0p",
+                  "parent_id": "t1_nqxe8yr",
+                  "replies": null
+                },
+                {
+                  "author": "Wise-Dust3700",
+                  "body": "My company says if we attend events we're not supposed to enter competitions",
+                  "id": "nqymxm2",
+                  "parent_id": "t1_nqxe8yr",
+                  "replies": null
+                },
+                {
+                  "author": "Jugaimo",
+                  "body": "It just reeks of random mid-tier abusive manager trying to bully a worker.",
+                  "id": "nqywwkf",
+                  "parent_id": "t1_nqxe8yr",
+                  "replies": null
+                },
+                {
+                  "author": "Vb_33",
+                  "body": "$400 for a 5060? That's highway robbery. They go for $299 MSRP and can be found for $280 commonly. ",
+                  "id": "nqyxtrd",
+                  "parent_id": "t1_nqxe8yr",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "meninblck9",
+              "body": "Employer and petty co-worker are extreme douchebags. Glad the intern left, kept the card but didn’t shame the employer. You gotta be a real pos to go through all of this bc the intern entered a raffle and won.",
+              "id": "nqxbie8",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "16tired",
+                  "body": "The employer should absolutely be shamed. “Being professional” is a two-way thing.",
+                  "id": "nqyqf67",
+                  "parent_id": "t1_nqxbie8",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "AnuzBrown",
+              "body": "You found the love of your life on our businesstrip? You need to send her to the CEO, he gets to fuck her firts.",
+              "id": "nqxcbvh",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "the_knob_man",
+                  "body": "Ye ole prima nocte",
+                  "id": "nqxe8mq",
+                  "parent_id": "t1_nqxcbvh",
+                  "replies": [
+                    {
+                      "author": "HyperactivePandah",
+                      "body": "\"It is my right as CEO!\"\n\n\"WHAT ABOUT THE RIGHTS OF AN INTERN!?!\"",
+                      "id": "nqxfjzw",
+                      "parent_id": "t1_nqxe8mq",
+                      "replies": [
+                        {
+                          "author": "f7f7z",
+                          "body": "It's good to be the King.",
+                          "id": "nqydkd4",
+                          "parent_id": "t1_nqxfjzw",
+                          "replies": null
+                        }
+                      ]
+                    },
+                    {
+                      "author": "taybul",
+                      "body": "Yeah but if she gets prima noctup then it's the employer's problem.",
+                      "id": "nqygv51",
+                      "parent_id": "t1_nqxe8mq",
+                      "replies": null
+                    },
+                    {
+                      "author": "aujusprimaenoctis",
+                      "body": "You rang?",
+                      "id": "nqykrco",
+                      "parent_id": "t1_nqxe8mq",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "Vegaprime",
+                  "body": "Firts made it funnier, I'll allow it.",
+                  "id": "nqxjs4c",
+                  "parent_id": "t1_nqxcbvh",
+                  "replies": null
+                },
+                {
+                  "author": "BigMax",
+                  "body": "They ran out of standard rooms, and upgraded you to a suite?  Your manager will be there shortly to share the room and bed.  I hope you're not a sheet hog.",
+                  "id": "nqxq43q",
+                  "parent_id": "t1_nqxcbvh",
+                  "replies": null
+                },
+                {
+                  "author": "Workadis",
+                  "body": "Well I now have a new career goal",
+                  "id": "nqxyhhk",
+                  "parent_id": "t1_nqxcbvh",
+                  "replies": null
+                },
+                {
+                  "author": "iamasatellite",
+                  "body": "Hands off her precious firts!",
+                  "id": "nqyyo8w",
+                  "parent_id": "t1_nqxcbvh",
+                  "replies": null
+                },
+                {
+                  "author": "Lordajhs",
+                  "body": "Isn't this an alleged origin of the word \"Fuck\"?",
+                  "id": "nqz1wcp",
+                  "parent_id": "t1_nqxcbvh",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "Arquinas",
+              "body": "Good choice, because it's not just about the RTX. If a company is willing to argue with a person over a 400 euro mid tier graphics card, it pretty much already speaks to the character of the company and how well you are respected there. They'd eventually find something else to screw him over with even if he complied.",
+              "id": "nqxe4zi",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "BRD73",
+                  "body": "Or how much the company is actually worth if a gift card caused them to fight over it.",
+                  "id": "nqxg4xr",
+                  "parent_id": "t1_nqxe4zi",
+                  "replies": null
+                },
+                {
+                  "author": "ItalianDragon",
+                  "body": "Absolutely this. If the person was already treated like this as an intern then I shudder at what it'd be like for them if they were an employee instead... Whoever that person is made the right choice and I really hope they're happily gaming on their brand new 5060 right now.",
+                  "id": "nqymsmq",
+                  "parent_id": "t1_nqxe4zi",
+                  "replies": null
+                },
+                {
+                  "author": "snail_bites",
+                  "body": "Yeah it's really stupid that the article frames it as this person quitting to keep the graphics card, it's absolutely about the lack of respect and boundaries. Huge red flag, even without this incident I bet it was a miserable place to work.",
+                  "id": "nqz24ai",
+                  "parent_id": "t1_nqxe4zi",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "Impossible-Affect296",
+              "body": "It’s like asking the intern for his lottery winnings if he decided to go to the casino during the trip. What mental gymnastics did the HR team have to pull off to come to this conclusion?",
+              "id": "nqxeg15",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "BadSausageFactory",
+                  "body": "My wife's HR is handled by an outsourced company who keep an office on site (they have a lot of employees), and HR wanted to know why they weren't getting a holiday bonus like all the other employees. \n\nEMPLOYEES",
+                  "id": "nqxhcmv",
+                  "parent_id": "t1_nqxeg15",
+                  "replies": [
+                    {
+                      "author": "anakaine",
+                      "body": "What a bunch of potatoes.",
+                      "id": "nqxjx4e",
+                      "parent_id": "t1_nqxhcmv",
+                      "replies": [
+                        {
+                          "author": "BThasTBinFiji",
+                          "body": "Potatoes are useful. HR is not.",
+                          "id": "nqy7s5u",
+                          "parent_id": "t1_nqxjx4e",
+                          "replies": null
+                        }
+                      ]
+                    },
+                    {
+                      "author": "airfryerfuntime",
+                      "body": "HR contractors are shit. They can sometimes work our kinks, but they're so entitled. We had a couple come on, and they immediately started acting like they were overhauling the entire company. I had to sit down with them and explain that they were there to fix some legal stuff, not overhaul the management structure of it the production shop.",
+                      "id": "nqy6ds1",
+                      "parent_id": "t1_nqxhcmv",
+                      "replies": [
+                        {
+                          "author": "SkiingAway",
+                          "body": "&gt; They can sometimes work our kinks\n\nThat's certainly a very hands-on approach to HR.",
+                          "id": "nqyf6rb",
+                          "parent_id": "t1_nqy6ds1",
+                          "replies": [
+                            {
+                              "author": "thismorningscoffee",
+                              "body": "And sometimes other body parts",
+                              "id": "nqyppj3",
+                              "parent_id": "t1_nqyf6rb",
+                              "replies": null
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "author": "EJoule",
+                      "body": "Time to give the bonus to the contracted company to distribute as they see fit /s",
+                      "id": "nqybt5v",
+                      "parent_id": "t1_nqxhcmv",
+                      "replies": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "author": "Darthplagueis13",
+              "body": "I read another article about that. They basically concluded that it was a fucking stupid thing to do by the company, because aside from  \n\n1) being a dickmove and \n\n2) the company not really having much use for a gaming GPU in their corporate infrastructure\n\nthey also estimated that onboarding a new intern would be significantly more expensive than the price of the 5060 and the bad press it got them was probably even more damaging. \n\nIn any case, that intern probably dodged a bullet. All I'll say is, this shit isn't indicative of a healthy work environment.",
+              "id": "nqy260v",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "christophocles",
+                  "body": "Yeah, this is a great learning experience to have happen during the internship and not actual employment.  Intern learned this is a shit company to work for.  If they're willing to do this, they are doing MUCH worse.  So the intern can keep the raffle prize, tell the company to fuck off, walk away with no consequences,  write some scathing glassdoor reviews, and cross them off the list of potential employers, permanently.",
+                  "id": "nqynzsv",
+                  "parent_id": "t1_nqy260v",
+                  "replies": null
+                },
+                {
+                  "author": "Horror_Response_1991",
+                  "body": "Yeah the company likely fired other people after this for killing their PR over something so stupid ",
+                  "id": "nqykljl",
+                  "parent_id": "t1_nqy260v",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "deleted_opinions",
+              "body": "\"It might seem like a lot of fuss over a $400 item, but for some companies – and co-workers – there's no lower limit to pettiness.\"\n\nJesus Christ.  I would have left too.  If this is your company culture, write this off as a vacation you won something cool at.  Its not like the company will all of sudden be better someday.",
+              "id": "nqxuyf6",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "PokeYrMomStanley",
+                  "body": "I would have let them fire me. ",
+                  "id": "nqyhemu",
+                  "parent_id": "t1_nqxuyf6",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "VVrayth",
+              "body": "What company even was it? This stupid article doesn't say. Name and shame, people.",
+              "id": "nqxobif",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "DvineINFEKT",
+                  "body": "yea, it's making me honestly wonder if this is even a real incident. Not a single thing in it can be fact checked, not even the trade show that they went to.",
+                  "id": "nqy56f6",
+                  "parent_id": "t1_nqxobif",
+                  "replies": [
+                    {
+                      "author": "Anticreativity",
+                      "body": "literally the only specific fact in the entire story is the model of GPU lol",
+                      "id": "nqyx7h5",
+                      "parent_id": "t1_nqy56f6",
+                      "replies": null
+                    },
+                    {
+                      "author": "qkoexz",
+                      "body": "you **WILL** rage without asking questions and you **WILL** like it",
+                      "id": "nqyjyxa",
+                      "parent_id": "t1_nqy56f6",
+                      "replies": null
+                    },
+                    {
+                      "author": "yitianjian",
+                      "body": "It's some tiny company in China. Unfortunately plenty of power tripping abusive companies there.",
+                      "id": "nqz1838",
+                      "parent_id": "t1_nqy56f6",
+                      "replies": null
+                    }
+                  ]
+                },
+                {
+                  "author": "FolkSong",
+                  "body": "They don't know, since the techspot writer just got the info from some other article.\n\nThe whole thing could be completely made up but there are now hundreds of articles about it.",
+                  "id": "nqyt67j",
+                  "parent_id": "t1_nqxobif",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "Kimpak",
+              "body": "I won $500 at the last Cisco Live I went to for a work trip. There's no way I would have given that up to my employer if they lost their mind and asked for it. In the U.S. I don't even think that would be legal.  Or at the very least it would create some weird tax problems.",
+              "id": "nqxh3q9",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "Darthplagueis13",
+                  "body": "So, apparently the legal framework is pretty much this: The only way the employer could be entitled to the money is if participating in the lottery was explicitly part of your obligations in that work trip. \n\nIf it's something you do at your leisure, it's none of their business.",
+                  "id": "nqy2ns1",
+                  "parent_id": "t1_nqxh3q9",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "WriterWri",
+              "body": "I won a couple journalism awards while an intern &amp; despite the contest saying the awards belong to the person, my boss never gave them to me. \n\n\"They'll look better on our wall than yours\"\n\nShitty bosses are the worst.",
+              "id": "nqylwbh",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "trydola",
+              "body": "Imagine asking for negative PR over $400, fucking greedy companies",
+              "id": "nqxnsnn",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Telefundo",
+              "body": "&gt;Would you be willing to quit an internship over an RTX 5060?\n\nNot exactly no. However I wouldn't be willing to continue working at a company that displayed such a miserable level of pettiness.",
+              "id": "nqy767p",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "TheLaVeyan",
+                  "body": "The whole report is misleading.  He didn't \"quit\".\n\n&gt;Despite the constant pressure, he never handed over the RTX 5060. While the intern wasn't forced to leave, the HR department reportedly suggested that he \"look for other companies.\" He submitted his resignation on November 19.\n\nThat's textbook constructive dismissal.",
+                  "id": "nqyo3w4",
+                  "parent_id": "t1_nqy767p",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "sysadminbj",
+              "body": "That's seriously fucked up...  If you're going to be that petty to your employees, just make sure you have a corporate gift policy in place.\n\nGood on that intern for telling them to go screw themselves.  That's probably not a very good career decision though....",
+              "id": "nqxe8j0",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Hoak2017",
+              "body": "Imagine losing a staff member and destroying your company's reputation over a $299 card.\n\nFor context, this is the 'hill' management decided to die on: \\[ [https://amzn.to/3XQ8Cwm](https://amzn.to/3XQ8Cwm) \\] Hope the intern enjoys the upgrade.",
+              "id": "nqxly7b",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "ImprovementMain7109",
+              "body": "This is such a perfect example of \"technically maybe defensible, practically insane.\" Even if the company paid for the ticket, unless there's a clear written policy that anything you win belongs to the firm, it's his card. At my old asset management job, people constantly went to sponsor events, raffles, golf days, whatever. Swag and prizes were understood to be personal unless it was explicitly a client gift or explicitly organized as \"for the desk.\" Everyone knew that line.  \n\nWhat makes this gross is the power dynamic. It's an intern, not a partner arguing with another partner. HR and managers know most interns are desperate for a reference, so they try to retroactively invent rules like \"it was won on company time.\" If your culture is so brittle you’re willing to lose talent over a 500–800€ GPU, the GPU is not your problem. The mindset is.",
+              "id": "nqybuls",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "MyAccountWasBanned7",
+              "body": "I had this argument with some coworkers. The very large company I work for does this too. Any swag or prizes from events you attend, as well as any gifts sent in from contractors or partners, need to be turned over to the company. They then use these as prizes in various United Way raffles or other fundraising events throughout the year.\n\nMind you, this is a private company and the owner is a billionaire. There is no reason that employees should have to give up their own money for the company to support the United Way or any other charity or cause.",
+              "id": "nqy0qfm",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "penguished",
+                  "body": "&gt; They then use these as prizes in various United Way raffles\n\nThat's awful. I don't like when companies in general hit their employees up for anything related to charity. So you want to make your employees bankroll your tax cut? They have no shame.",
+                  "id": "nqy5o7p",
+                  "parent_id": "t1_nqy0qfm",
+                  "replies": null
+                },
+                {
+                  "author": "Reversi8",
+                  "body": "I wouldn’t pick up a single piece of swag, just fly home empty handed.",
+                  "id": "nqycfgf",
+                  "parent_id": "t1_nqy0qfm",
+                  "replies": null
+                },
+                {
+                  "author": "Dat_Mustache",
+                  "body": "I would challenge the fuck out of this decision.",
+                  "id": "nqytal6",
+                  "parent_id": "t1_nqy0qfm",
+                  "replies": null
+                },
+                {
+                  "author": "SoulOfTheDragon",
+                  "body": "That's actually different, very much so even. Receiving gifts from contractor / partners can be considered as bribes. Mostly the rule is that you have to refuse them, not just to turn them in.",
+                  "id": "nqyz6fd",
+                  "parent_id": "t1_nqy0qfm",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "sebmojo99",
+              "body": "intern? so he wasn't being paid?",
+              "id": "nqy3bgz",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "PrimeIntellect",
+              "body": "the card is irrelevant, but he did find out that his employer is unimaginably stingy you won't ever be getting raises there",
+              "id": "nqy6ezm",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Jugad",
+              "body": "In 2005, I was employed by Texas Instruments (TI) on the Pocket Projector (the world's first LED based micro projector) and I was helping Samsung to bring it to market - https://www.projectorcentral.com/Samsung-Pocket_Imager_SP-P310ME.htm . Samsung was doing the integration - managing the outer packaging and customizing the UX software, while all the inner stuff was Texas Instruments and Carl Zeiss (optics).\n\nI was one of the engineers writing a bunch of the embedded software interfaces to control the hardware (controlling the 3 LEDs, and some image processing stuff). Close to the release / production dates, I went onsite to South Korea to help Samsung put the finishing touches on their end. Strictly speaking, I was a consultant from TI and my \"job\" was to help their engineers with the integration work, and help to resolve TI side problems.\n\nThey had a few engineers working on this, but were having trouble finishing everything on time (as usual)... so they requested me to hop on and help solve problems on their side. Without hesitation, I jumped in and started helping them, debugging their code, and adding features. I would generally leave at 6pm to take the bus to my hotel, and their team would often hang around until later in the night.\n\nThe Samsung project manager requested \"extra\" help with the final push and lured me in by promising to give me a pocket projector. I didn't need the lure, but I am glad he thought I did. We worked late evenings for the last month to burn through the remaining work, and as promised, while leaving, the manager gave me a Pocket Projector (worth about a thousand dollars in the market at the time... but its much more valuable to me - still have it).\n\nI was young and naive. When I returned, I proudly showed the projector to my friends, team and manager... big mistake.\n\nThe manager tried to take it away from me... by saying that they didn't give this to \"you\". They gave it to the \"team\". I obviously disagreed. My relationship with the manager was never the same after that. Thankfully, something better came up and I left within the year.\n\nps: To clarify (in case anyone is wondering)... TI and Samsung are both awesome companies to work for. One of the best times of my working career. It was just this manager in this particular instance... he was otherwise good enough.",
+              "id": "nqybdmx",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "PokeYrMomStanley",
+                  "body": "Can't be a good person with greed this deeply seated.",
+                  "id": "nqyicul",
+                  "parent_id": "t1_nqybdmx",
+                  "replies": null
+                }
+              ]
+            },
+            {
+              "author": "supnov3",
+              "body": "This is the dumbest article. I can't even tell the basic fact about who the company that did this is. Is it nvidia? or did they just get mentioned because they hosted an event?",
+              "id": "nqykok3",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "chronichyjinx",
+              "body": "You can't be happy for the guy? They probably got some free advertising out of it by him winning and announcing the person / company that won. Can't you just say congrats and be happy for him?",
+              "id": "nqxtni8",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "jianh1989",
+              "body": "If anyone knows, do name and shame the company. Spread the words.\n\nThis small dick energy behaviour needs to be called out.",
+              "id": "nqxue0l",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "deedubfry",
+              "body": "When I was 16 I was working at a video store. There was a contest going on at the time to promote “The Bedroom Window”. Grand prize was 10k and a brass bed. The people who ran the place threw away the scratch off cards. So I took them out, scratched them off and hey! I won!!! They demanded I gave them back the cards. The owner even said “my movie, my ticket, my money.”  Then a month later they fired me. It took a long time for me to get past this.",
+              "id": "nqxv11c",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Situational_Hagun",
+              "body": "How to tell me this isn't the company I want to work for in one easy step.",
+              "id": "nqxva53",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "JonBot5000",
+              "body": "Back when I worked for a mom and pop IT shop, we would regularly get to go Intel and distributor events that had all kinds of swag and giveaways/raffles. I even won a CPU once. The item belongs to the winner, not the company.",
+              "id": "nqxvuz5",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Pretty_Frosting_2588",
+              "body": "2008 or so a few of us won blackberry phones from a conference and my old job tried to say the company won it and wanted us to give them to IT to get policy on it.  Hell nah, I had to pay taxes on the thing and when I found that out I asked the event if I should be doing it or if I should contact someone at my work to fax their tax info and the guys said no, it's yours bud. After I sent that email back we never heard anymore from them. The others were about to hand theirs over, I probably would have just resigned over it. I didn't want to use it for work or have the device restricted from them. ",
+              "id": "nqyb1hz",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Yogs_Zach",
+              "body": "Intern for what company?",
+              "id": "nqyczbd",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "bardicjourney",
+              "body": "At every company ive ever worked for, the executives just rig the drawing for any high ticket item so either a member of the leadership team gets it, or their preferred office pet will win. I think I saw a regular employee get a 25 dollar Amazon gift card one time, but in some cases we'd have to stand around once a month to watch them give themselves presents for our hard work.",
+              "id": "nqxwijf",
+              "parent_id": "t3_1p7ftjc",
+              "replies": [
+                {
+                  "author": "nickkrewson",
+                  "body": "This why anyone in a leadership or management position should always be ineligible for giveaways within a company.\n\nEven if every member of leadership and management is an angel, making them ineligible removes even that much potential for corruption.",
+                  "id": "nqy25zx",
+                  "parent_id": "t1_nqxwijf",
+                  "replies": [
+                    {
+                      "author": "bardicjourney",
+                      "body": "Yup. The only reason people stayed was the pay was decent and the only way to get fired was to stop showing up. One guy repeatedly harassed another coworker and he got promoted every time she reported him. He went from entry level to director in like 18 months but eventually got fired when he no-showed. Turns out he was sitting on jail for possession of cocaine with intent to distribute. He got caught because he kept showing up to NA meetings trying to sell to people and get women to leave with him, and was reported by volunteers.\n\nInterestingly enough, the VP who kept promoting him was way less energetic and erratic after the rapey coke dealer was gone",
+                      "id": "nqy4wl9",
+                      "parent_id": "t1_nqy25zx",
+                      "replies": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "author": "OnlineParacosm",
+              "body": "Wow, China really needs all the compute they can get 🙊",
+              "id": "nqxhgv9",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "hobbylobbyrickybobby",
+              "body": "Bro it's a 5060 just give it to the guy",
+              "id": "nqxjvq9",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Goats_vs_Aliens",
+              "body": "What is the name of the company?",
+              "id": "nqy7ech",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Wise-Novel-1595",
+              "body": "This sounds like one stupid ass company.",
+              "id": "nqy95oa",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "dguy101",
+              "body": "I won $1500 in Vegas on a business trip as an intern years ago. I probably would have done the same if my company tried to pull this shit.",
+              "id": "nqyah89",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "TouchMeFrogs",
+              "body": "I would have broken it and handed it over, then stolen as many office products as possible.",
+              "id": "nqybp53",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "1h8fulkat",
+              "body": "Better not play the lottery when on a business trip with the company....",
+              "id": "nqyd8lr",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "DieCastDontDie",
+              "body": "He knows where to draw the line. He'll go farther in his career than most people",
+              "id": "nqyhveo",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "ThrowawayAl2018",
+              "body": "Scenario: I buy a lottery ticket during a company sponsored business trip and won some $$$. Since the trip is funded by the company, the winnings belongs to company even though I paid with my own pocket money? \n\nedit: Had a laugh about the other post about getting lucky and finding love, but CEO gets to sleep with her first as they met during company sponsored business trip.",
+              "id": "nqyk03c",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "balthisar",
+              "body": "Prizes are often considered potentially gifts. I won a 500 gram silver bar at a metal show many years ago (coincidentally, also in China). I simply had to file a report with the office of the general counsel so they could verify it was a prize, and not a bribe or gift – this was China, after all, and while my American company complies with non-corruption practices, some of the local national employees bring their culture with them through our doors.",
+              "id": "nqykx2l",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "btc909",
+              "body": "I went to an AMD event, I let someone go ahead of me in line &amp; guess who had the winning ticket.",
+              "id": "nqytbdl",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Beneficial_Cash_8420",
+              "body": "Toy Yoda them bitches",
+              "id": "nqyvhiw",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Free-Deer5165",
+              "body": "It all makes sense because it's a Chinese company. ",
+              "id": "nqyzgvs",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "ChunkStumpmon",
+              "body": "This happened to me for one often gigantic wine bottles at a wine tasting when I was running a night club.",
+              "id": "nqz0flv",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "NoImag1nat1on",
+              "body": "That's the best start into the business world. Tells you everything you need to know, off the bat!\n\nr/antiwork",
+              "id": "nqysj95",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "manimsoblack",
+              "body": "The only scenario I can think of that would possibly allow the company to keep it is if entry was automatic as a result of them attending, as in all attendees were given the same chance regardless of them doing ANYTHING. If the intern had to sign up, pay, show up to a specific lecture, or do any act that didn't involve just existing there, then the intern is the rightful owner. And even in the former case the company is shitty asf for claiming it unless there are specific rules about gifting etc that may make them run afoul of some sort of regulation.",
+              "id": "nqxirzy",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Opening-Ad-2769",
+              "body": "I would have slightly damaged it and then handed it over",
+              "id": "nqxi1eq",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "airfryerfuntime",
+              "body": "All this for a $400 GPU?",
+              "id": "nqy5s0l",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "ollomulder",
+              "body": "https://youtu.be/FZVMB8mrNO0",
+              "id": "nqylz0p",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "btc909",
+              "body": "Short the card out, remove / damage the warranty sticker and hand it over.",
+              "id": "nqyt8qd",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "Rushguy",
+              "body": "20 years ago in my first 10 months at a company I won two super bowl tickets from a raffle at an industry national convention. I had already left to fly home but my colleagues heard the announcement at the closing dinner so I found out at work the next monday. My boss said -\"You should take your dad - what a great thing\" I said I couldn't afford the airfare, hotel and other expenses so I figured I would sell them. Next day boss said \"Expense everything - take your dad.\" So I did. We had a phenomenal weekend. In the airport heading home, my dad fell down the escalator and died. Just kidding about that last part - the story was too sweet so I had to f\\*ck it up. True store until the \"dad died\" part. He lives on and every super bowl we talk about it. Different world.",
+              "id": "nqz1uck",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "davik2001",
+              "body": "Most Fortune 500 companies have conflict of interest policies which include things like this.  I have won a few things like this at conferences but just left them at my hotel room when I went back home because I didn’t want the heat that occurs.",
+              "id": "nqz23yg",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            },
+            {
+              "author": "remembermemories",
+              "body": "NTA. That employer tried daylight robbery.",
+              "id": "nqz25jf",
+              "parent_id": "t3_1p7ftjc",
+              "replies": null
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127083547.0
+  }
+]

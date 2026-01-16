@@ -1,0 +1,17 @@
+{
+    "mcpServers": {
+        "weather-forecast-mcp-mevy": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@smithery/cli@latest",
+                "run",
+                "@myrve/weather-forecast-mcp-mevy",
+                "--key",
+                "f8d282b4-ce81-437f-971a-2abd78abc37a"
+            ],
+            "mcp_list_name": "Weather Forecast Server",
+            "mcp_list_description": "Provide accurate and up-to-date weather forecasts to your applications. Enable seamless integration of weather data through a standardized protocol. Enhance your agents with reliable environmental context for better decision-making."
+        }
+    }
+}

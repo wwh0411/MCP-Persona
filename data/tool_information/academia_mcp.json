@@ -1,0 +1,436 @@
+{
+  "academia_mcp:arxiv_search": {
+    "name": "arxiv_search",
+    "original_name": "arxiv_search",
+    "server": "academia_mcp",
+    "description": "\n    Search arXiv papers with field-specific queries.\n\n    Fields:\n        all: (all fields), ti: (title), au: (author),\n        abs: (abstract), cat: (category), id: (ID without version)\n\n    Operators:\n        AND, OR, ANDNOT\n\n    Please always specify the fields. Search should always be field-specific.\n    You can search for an exact match of an entire phrase by enclosing the phrase in double quotes.\n    If you do not need an exact match of a phrase, use single terms with OR/AND.\n    Boolean operators are strict. OR is better in most cases.\n    Do not include date constraints in the query: use \"start_date\" and \"end_date\" parameters instead.\n    Use Latin script for names. For example, search \"Ilya Gusev\" instead of \"Илья Гусев\".\n\n    Example queries:\n        all:\"machine learning\"\n        au:\"del maestro\"\n        au:vaswani AND abs:\"attention is all\"\n        all:role OR all:playing OR all:\"language model\"\n        (au:vaswani OR au:\"del maestro\") ANDNOT ti:attention\n\n    Args:\n        query: The search query, required.\n        offset: The offset to scroll search results. 10 items will be skipped if offset=10. 0 by default.\n        limit: The maximum number of items to return. limit=5 by default, limit=10 is the maximum.\n        sort_by: 3 options to sort by: relevance, lastUpdatedDate, submittedDate. relevance by default.\n        sort_order: 2 sort orders: ascending, descending. descending by default.\n        include_abstracts: include abstracts in the result or not. False by default.\n        start_date: Start date in %Y-%m-%d format. None by default.\n        end_date: End date in %Y-%m-%d format. None by default.\n    ",
+    "input_schema": {
+      "properties": {
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "offset": {
+          "default": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 5,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "sort_by": {
+          "default": "relevance",
+          "title": "Sort By",
+          "type": "string"
+        },
+        "sort_order": {
+          "default": "descending",
+          "title": "Sort Order",
+          "type": "string"
+        },
+        "include_abstracts": {
+          "default": false,
+          "title": "Include Abstracts",
+          "type": "boolean"
+        },
+        "start_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Date"
+        },
+        "end_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Date"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "arxiv_searchArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:arxiv_download": {
+    "name": "arxiv_download",
+    "original_name": "arxiv_download",
+    "server": "academia_mcp",
+    "description": "\n    Downloads a paper from Arxiv and converts it to text.\n    Use mode = \"html\" by default.\n    Fall back to mode = \"pdf\" if there are any problems with the HTML version.\n\n    Args:\n        paper_id: ID of the paper on Arxiv. For instance: 2409.06820v1\n        include_references: include \"references\" in the result or not. False by default.\n        mode: Which version of paper to use. Options: [\"html\", \"pdf\"]. \"html\" by default.\n    ",
+    "input_schema": {
+      "properties": {
+        "paper_id": {
+          "title": "Paper Id",
+          "type": "string"
+        },
+        "include_references": {
+          "default": false,
+          "title": "Include References",
+          "type": "boolean"
+        },
+        "mode": {
+          "default": "html",
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "paper_id"
+      ],
+      "title": "arxiv_downloadArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:visit_webpage": {
+    "name": "visit_webpage",
+    "original_name": "visit_webpage",
+    "server": "academia_mcp",
+    "description": "\n    Visit a webpage and return the content.\n    Try to use both \"tavily\" and \"basic\" providers. They might work differently for the same URL.\n\n    Args:\n        url: The URL of the webpage to visit.\n        provider: The provider to use. Available providers: \"tavily\" (default), \"exa\", or \"basic\".\n    ",
+    "input_schema": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "provider": {
+          "default": "basic",
+          "title": "Provider",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "visit_webpageArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:s2_get_citations": {
+    "name": "s2_get_citations",
+    "original_name": "s2_get_citations",
+    "server": "academia_mcp",
+    "description": "\n    Get all papers that cited a given arXiv paper based on Semantic Scholar info.\n\n    Args:\n        arxiv_id: The ID of a given arXiv paper.\n        offset: The offset to scroll through citations. 10 items will be skipped if offset=10. 0 by default.\n        limit: The maximum number of items to return. limit=50 by default.\n    ",
+    "input_schema": {
+      "properties": {
+        "arxiv_id": {
+          "title": "Arxiv Id",
+          "type": "string"
+        },
+        "offset": {
+          "default": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 50,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "arxiv_id"
+      ],
+      "title": "s2_get_citationsArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:s2_get_references": {
+    "name": "s2_get_references",
+    "original_name": "s2_get_references",
+    "server": "academia_mcp",
+    "description": "\n    Get all papers that were cited by a given arXiv paper (references) based on Semantic Scholar info.\n\n    Args:\n        arxiv_id: The ID of a given arXiv paper.\n        offset: The offset to scroll through citations. 10 items will be skipped if offset=10. 0 by default.\n        limit: The maximum number of items to return. limit=50 by default.\n    ",
+    "input_schema": {
+      "properties": {
+        "arxiv_id": {
+          "title": "Arxiv Id",
+          "type": "string"
+        },
+        "offset": {
+          "default": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 50,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "arxiv_id"
+      ],
+      "title": "s2_get_referencesArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:s2_get_info": {
+    "name": "s2_get_info",
+    "original_name": "s2_get_info",
+    "server": "academia_mcp",
+    "description": "\n    Get the S2 info for a given arXiv ID.\n\n    Args:\n        arxiv_id: The ID of a given arXiv paper.\n    ",
+    "input_schema": {
+      "properties": {
+        "arxiv_id": {
+          "title": "Arxiv Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "arxiv_id"
+      ],
+      "title": "s2_get_infoArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:s2_search": {
+    "name": "s2_search",
+    "original_name": "s2_search",
+    "server": "academia_mcp",
+    "description": "\n    Search the S2 corpus for a given query.\n\n    Args:\n        query: The query to search for.\n        offset: The offset to scroll through results. 10 items will be skipped if offset=10. 0 by default.\n        limit: The maximum number of items to return. limit=50 by default.\n        min_citation_count: The minimum citation count to return. 0 by default.\n        publication_date: Restricts results to the given range of publication dates or years (inclusive).\n            Accepts the format <startDate>:<endDate> with each date in YYYY-MM-DD format. None by default.\n    ",
+    "input_schema": {
+      "properties": {
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "offset": {
+          "default": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 5,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "min_citation_count": {
+          "default": 0,
+          "title": "Min Citation Count",
+          "type": "integer"
+        },
+        "publication_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publication Date"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "s2_searchArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:hf_datasets_search": {
+    "name": "hf_datasets_search",
+    "original_name": "hf_datasets_search",
+    "server": "academia_mcp",
+    "description": "\n    Search or filter HF datasets.\n\n    Examples:\n        List only the datasets in Russian for language modeling:\n        hf_datasets_search(filter=(language:ru\", \"task_ids:language-modeling\"))\n\n        List all recent datasets with \"text\" in their name\n        hf_datasets_search(query=\"text\", sort_by=\"last_modified\")\n\n    Args:\n        query: The search query for the exact match search.\n        search_filter: A list of string to filter datasets.\n        limit: The maximum number of items to return. limit=5 by default, limit=10 is the maximum.\n        sort_by:\n            The key with which to sort the resulting models.\n            Possible values are \"last_modified\", \"trending_score\", \"created_at\", \"downloads\" and \"likes\".\n            \"trending_score\" by default.\n        sort_order: 2 sort orders: ascending, descending. descending by default.\n    ",
+    "input_schema": {
+      "properties": {
+        "query": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Query"
+        },
+        "search_filter": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Search Filter"
+        },
+        "limit": {
+          "default": 5,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "sort_by": {
+          "default": "trending_score",
+          "title": "Sort By",
+          "type": "string"
+        },
+        "sort_order": {
+          "default": "descending",
+          "title": "Sort Order",
+          "type": "string"
+        }
+      },
+      "title": "hf_datasets_searchArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:anthology_search": {
+    "name": "anthology_search",
+    "original_name": "anthology_search",
+    "server": "academia_mcp",
+    "description": "\n    Search ACL Anthology papers with field-specific queries.\n\n    Fields:\n        all: (all fields), ti: (title), au: (author),\n        abs: (abstract), cat: (category), id: (ID without version)\n\n    Operators:\n        AND, OR, ANDNOT\n\n    Please always specify the fields. Search should always be field-specific.\n    You can search for an exact match of an entire phrase by enclosing the phrase in double quotes.\n    If you do not need an exact match of a phrase, use single terms with OR/AND.\n    Boolean operators are strict. In most cases, you need OR and not AND.\n    You can scroll all search results with the \"offset\" parameter.\n    Do not include date constraints in the query: use \"start_date\" and \"end_date\" parameters instead.\n    The names of authors should be in Latin script. For example, search \"Ilya Gusev\" instead of \"Илья Гусев\".\n\n    Example queries:\n        abs:\"machine learning\"\n        au:\"del maestro\"\n        au:vaswani AND ti:\"attention is all\"\n        all:role OR all:playing OR all:\"language model\"\n        (au:vaswani OR au:\"del maestro\") ANDNOT ti:attention\n\n    Args:\n        query: The search query, required.\n        offset: The offset in search results. If it is 10, the first 10 items will be skipped. 0 by default.\n        limit: The maximum number of items that will be returned. limit=5 by default, limit=10 is the maximum.\n        sort_by: 3 options to sort by: relevance, lastUpdatedDate, submittedDate. relevance by default.\n        sort_order: 2 sort orders: ascending, descending. descending by default.\n        include_abstracts: include abstracts in the result or not. False by default.\n        start_date: Start date in %Y-%m-%d format. None by default.\n        end_date: End date in %Y-%m-%d format. None by default.\n    ",
+    "input_schema": {
+      "properties": {
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "offset": {
+          "default": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 5,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "sort_by": {
+          "default": "relevance",
+          "title": "Sort By",
+          "type": "string"
+        },
+        "sort_order": {
+          "default": "descending",
+          "title": "Sort Order",
+          "type": "string"
+        },
+        "include_abstracts": {
+          "default": false,
+          "title": "Include Abstracts",
+          "type": "boolean"
+        },
+        "start_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Date"
+        },
+        "end_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Date"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "anthology_searchArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:get_latex_templates_list": {
+    "name": "get_latex_templates_list",
+    "original_name": "get_latex_templates_list",
+    "server": "academia_mcp",
+    "description": "\n    Get the list of available latex templates.\n    Always use one of the templates from the list.\n    ",
+    "input_schema": {
+      "properties": {},
+      "title": "get_latex_templates_listArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:get_latex_template": {
+    "name": "get_latex_template",
+    "original_name": "get_latex_template",
+    "server": "academia_mcp",
+    "description": "\n    Get the latex template by name.\n\n    Args:\n        template_name: The name of the latex template.\n    ",
+    "input_schema": {
+      "properties": {
+        "template_name": {
+          "title": "Template Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "template_name"
+      ],
+      "title": "get_latex_templateArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:show_image": {
+    "name": "show_image",
+    "original_name": "show_image",
+    "server": "academia_mcp",
+    "description": "\n    Reads an image from the specified URL or from the current work directory.\n    Always call this function at the end of the code block.\n    For instance:\n    ```python\n    show_image(\"https://example.com/image.png\")\n    ```\n    Do not print it ever, just return as the last expression.\n\n    Args:\n        path: Path to file inside current work directory or web URL\n    ",
+    "input_schema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "show_imageArguments",
+      "type": "object"
+    }
+  },
+  "academia_mcp:yt_transcript": {
+    "name": "yt_transcript",
+    "original_name": "yt_transcript",
+    "server": "academia_mcp",
+    "description": "\n    Tool to fetch the transcript of a YouTube video given its URL.\n\n    Returns a transcript of the video as a single string.\n\n    Args:\n        video_url (str): YouTube video URL.\n    ",
+    "input_schema": {
+      "properties": {
+        "video_url": {
+          "title": "Video Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "video_url"
+      ],
+      "title": "yt_transcriptArguments",
+      "type": "object"
+    }
+  }
+}

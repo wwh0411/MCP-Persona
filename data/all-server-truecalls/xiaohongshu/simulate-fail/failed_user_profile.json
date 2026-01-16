@@ -1,0 +1,137 @@
+[
+  {
+    "tool_name": "xiaohongshu:user_profile",
+    "original_name": "user_profile",
+    "server": "xiaohongshu",
+    "tool_description": "获取指定的小红书用户主页，返回用户基本信息，关注、粉丝、获赞量及其笔记内容",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "小红书用户ID，从Feed列表获取"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: required: missing properties: [\"user_id\" \"xsec_token\"]'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1781983.115811023
+  },
+  {
+    "tool_name": "xiaohongshu:user_profile",
+    "original_name": "user_profile",
+    "server": "xiaohongshu",
+    "tool_description": "获取指定的小红书用户主页，返回用户基本信息，关注、粉丝、获赞量及其笔记内容",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "小红书用户ID，从Feed列表获取"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "user_id": 123456,
+          "xsec_token": null
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "user_id": 123456,
+          "xsec_token": null
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: validating /properties/user_id: type: 123456 has type \"integer\", want \"string\"'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1781988.95126522
+  },
+  {
+    "tool_name": "xiaohongshu:user_profile",
+    "original_name": "user_profile",
+    "server": "xiaohongshu",
+    "tool_description": "获取指定的小红书用户主页，返回用户基本信息，关注、粉丝、获赞量及其笔记内容",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "小红书用户ID，从Feed列表获取"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "user_id": "5e997ca700000000010050df",
+          "xsec_token": 12345
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "user_id": "5e997ca700000000010050df",
+          "xsec_token": 12345
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: validating /properties/xsec_token: type: 12345 has type \"integer\", want \"string\"'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1781996.019796881
+  }
+]

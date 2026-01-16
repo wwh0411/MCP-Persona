@@ -1,0 +1,154 @@
+[
+  {
+    "tool_name": "obsidian:obsidian_list_files_in_vault",
+    "original_name": "obsidian_list_files_in_vault",
+    "server": "obsidian",
+    "tool_description": "Lists all files and directories in the root directory of your Obsidian vault.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  \"Hello.md\",\n  \"Untitled 1.base\",\n  \"Untitled.base\",\n  \"Welcome.md\"\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251208103013.0
+  },
+  {
+    "tool_name": "obsidian:obsidian_list_files_in_vault",
+    "original_name": "obsidian_list_files_in_vault",
+    "server": "obsidian",
+    "tool_description": "Lists all files and directories in the root directory of your Obsidian vault.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  \"Hello.md\",\n  \"Untitled 1.base\",\n  \"Untitled.base\",\n  \"Welcome.md\"\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251208103825.0
+  },
+  {
+    "tool_name": "obsidian:obsidian_list_files_in_vault",
+    "original_name": "obsidian_list_files_in_vault",
+    "server": "obsidian",
+    "tool_description": "Lists all files and directories in the root directory of your Obsidian vault.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  \"Hello.md\",\n  \"Untitled 1.base\",\n  \"Untitled.base\",\n  \"Welcome.md\"\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251208103845.0
+  },
+  {
+    "tool_name": "obsidian:obsidian_list_files_in_vault",
+    "original_name": "obsidian_list_files_in_vault",
+    "server": "obsidian",
+    "tool_description": "Lists all files and directories in the root directory of your Obsidian vault.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "filepath": "Welcome.md"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "filepath": "Welcome.md"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  \"Hello.md\",\n  \"Untitled 1.base\",\n  \"Untitled.base\",\n  \"Welcome.md\"\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251208104228.0
+  }
+]

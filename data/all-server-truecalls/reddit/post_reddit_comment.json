@@ -1,0 +1,63 @@
+[
+  {
+    "tool_name": "reddit:post_reddit_comment",
+    "original_name": "post_reddit_comment",
+    "server": "reddit",
+    "tool_description": "Posts a comment on Reddit, replying to an existing and accessible submission (post) or another comment.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The raw Markdown text of the comment to be submitted.\nExamples:\n  \"This is an insightful comment!\"\n  \"I agree completely.\""
+        },
+        "thing_id": {
+          "type": "string",
+          "description": "The ID of the parent post (link) or comment, prefixed with 't3_' for a post (e.g., 't3_10omtdx') or 't1_' for a comment (e.g., 't1_h2g9w8l').\nExamples:\n  \"t3_10omtdx\"\n  \"t1_h2g9w8l\""
+        }
+      },
+      "required": [
+        "text",
+        "thing_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "thing_id": "t3_1p7ajwr",
+          "text": "Interesting study! 11.7% is quite significant. I wonder how this will impact workforce development and education policies moving forward."
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "thing_id": "t3_1p7ajwr",
+          "text": "Interesting study! 11.7% is quite significant. I wonder how this will impact workforce development and education policies moving forward."
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"id\":\"t1_nqz417r\",\"parent_id\":\"t3_1p7ajwr\",\"text\":\"Interesting study! 11.7% is quite significant. I wonder how this will impact workforce development and education policies moving forward.\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "id": "t1_nqz417r",
+          "parent_id": "t3_1p7ajwr",
+          "text": "Interesting study! 11.7% is quite significant. I wonder how this will impact workforce development and education policies moving forward."
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127083648.0
+  }
+]

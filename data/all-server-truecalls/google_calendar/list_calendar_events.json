@@ -1,0 +1,410 @@
+[
+  {
+    "tool_name": "google-calendar:list_calendar_events",
+    "original_name": "list_calendar_events",
+    "server": "mcp-google-calendar",
+    "tool_description": "Get events from a calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "startsAt": {
+          "type": "string",
+          "description": "The start date of the events. Format: YYYY-MM-DD"
+        },
+        "endsAt": {
+          "type": "string",
+          "description": "The end date of the events. Format: YYYY-MM-DD"
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "required": [
+        "calendarId",
+        "startsAt",
+        "endsAt"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-24",
+          "endsAt": "2025-11-30"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-24",
+          "endsAt": "2025-11-30"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#events\",\"etag\":\"\\\\\"p33nr32uptv6p00o\\\\\"\",\"summary\":\"liekonmcp@gmail.com\",\"description\":\"\",\"updated\":\"2025-10-31T07:04:47.464Z\",\"timeZone\":\"UTC\",\"accessRole\":\"owner\",\"defaultReminders\":[{\"method\":\"popup\",\"minutes\":30}],\"items\":[]}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125163635.0
+  },
+  {
+    "tool_name": "mcp-google-calendar:list_calendar_events",
+    "original_name": "list_calendar_events",
+    "server": "mcp-google-calendar",
+    "tool_description": "Get events from a calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "startsAt": {
+          "type": "string",
+          "description": "The start date of the events. Format: YYYY-MM-DD"
+        },
+        "endsAt": {
+          "type": "string",
+          "description": "The end date of the events. Format: YYYY-MM-DD"
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "required": [
+        "calendarId",
+        "startsAt",
+        "endsAt"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-01",
+          "endsAt": "2025-11-30"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-01",
+          "endsAt": "2025-11-30"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#events\",\"etag\":\"\\\\\"p33nr32uptv6p00o\\\\\"\",\"summary\":\"liekonmcp@gmail.com\",\"description\":\"\",\"updated\":\"2025-10-31T07:04:47.464Z\",\"timeZone\":\"UTC\",\"accessRole\":\"owner\",\"defaultReminders\":[{\"method\":\"popup\",\"minutes\":30}],\"items\":[{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3523766192803262\\\\\"\",\"id\":\"d94jjn8cbdq2oq1374pnk9suf4\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=ZDk0ampuOGNiZHEyb3ExMzc0cG5rOXN1ZjQgbGlla29ubWNwQG0\",\"created\":\"2025-10-31T03:58:16.000Z\",\"updated\":\"2025-10-31T03:58:16.401Z\",\"summary\":\"测试 MCP 日历集成\",\"description\":\"这是一个通过 Google Calendar MCP 创建的测试事件\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-01\"},\"end\":{\"date\":\"2025-11-01\"},\"iCalUID\":\"d94jjn8cbdq2oq1374pnk9suf4@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"},{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3523788574929374\\\\\"\",\"id\":\"ufjr90bfdc8pc0o03qqmvpj4bs\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=dWZqcjkwYmZkYzhwYzBvMDNxcW12cGo0YnMgbGlla29ubWNwQG0\",\"created\":\"2025-10-31T07:04:47.000Z\",\"updated\":\"2025-10-31T07:04:47.464Z\",\"summary\":\"团队周会 - MCP 演示\",\"description\":\"讨论 MCP 工具集成进度\\\\n\\\\n议程：\\\\n1. Google Calendar 集成测试\\\\n2. WeRead MCP 调试\\\\n3. 其他 MCP 工具评估\",\"colorId\":\"9\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-05\"},\"end\":{\"date\":\"2025-11-05\"},\"iCalUID\":\"ufjr90bfdc8pc0o03qqmvpj4bs@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"}]}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125163639.0
+  },
+  {
+    "tool_name": "mcp-google-calendar:list_calendar_events",
+    "original_name": "list_calendar_events",
+    "server": "mcp-google-calendar",
+    "tool_description": "Get events from a calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "startsAt": {
+          "type": "string",
+          "description": "The start date of the events. Format: YYYY-MM-DD"
+        },
+        "endsAt": {
+          "type": "string",
+          "description": "The end date of the events. Format: YYYY-MM-DD"
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "required": [
+        "calendarId",
+        "startsAt",
+        "endsAt"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-25",
+          "endsAt": "2025-12-02"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-25",
+          "endsAt": "2025-12-02"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#events\",\"etag\":\"\\\\\"p33nr32uptv6p00o\\\\\"\",\"summary\":\"liekonmcp@gmail.com\",\"description\":\"\",\"updated\":\"2025-10-31T07:04:47.464Z\",\"timeZone\":\"UTC\",\"accessRole\":\"owner\",\"defaultReminders\":[{\"method\":\"popup\",\"minutes\":30}],\"items\":[]}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125163644.0
+  },
+  {
+    "tool_name": "mcp-google-calendar:list_calendar_events",
+    "original_name": "list_calendar_events",
+    "server": "mcp-google-calendar",
+    "tool_description": "Get events from a calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "startsAt": {
+          "type": "string",
+          "description": "The start date of the events. Format: YYYY-MM-DD"
+        },
+        "endsAt": {
+          "type": "string",
+          "description": "The end date of the events. Format: YYYY-MM-DD"
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "required": [
+        "calendarId",
+        "startsAt",
+        "endsAt"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-24",
+          "endsAt": "2025-11-30"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-24",
+          "endsAt": "2025-11-30"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#events\",\"etag\":\"\\\\\"p33vsrknlua6920o\\\\\"\",\"summary\":\"liekonmcp@gmail.com\",\"description\":\"\",\"updated\":\"2025-11-25T08:36:56.175Z\",\"timeZone\":\"UTC\",\"accessRole\":\"owner\",\"defaultReminders\":[{\"method\":\"popup\",\"minutes\":30}],\"items\":[{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528119614209598\\\\\"\",\"id\":\"ftucp260sliek7rkg13k43h9u0\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=ZnR1Y3AyNjBzbGllazdya2cxM2s0M2g5dTAgbGlla29ubWNwQG0\",\"created\":\"2025-11-25T08:36:46.000Z\",\"updated\":\"2025-11-25T08:36:47.104Z\",\"summary\":\"团队周会\",\"description\":\"讨论本周工作进展和下周计划\",\"colorId\":\"6\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-26\"},\"end\":{\"date\":\"2025-11-26\"},\"iCalUID\":\"ftucp260sliek7rkg13k43h9u0@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"},{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528119632350718\\\\\"\",\"id\":\"tkngu7qlu04au2e23eg6mnvcug\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=dGtuZ3U3cWx1MDRhdTJlMjNlZzZtbnZjdWcgbGlla29ubWNwQG0\",\"created\":\"2025-11-25T08:36:55.000Z\",\"updated\":\"2025-11-25T08:36:56.175Z\",\"summary\":\"技术分享会\",\"description\":\"分享最新的AI技术发展趋势\",\"colorId\":\"10\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-28\"},\"end\":{\"date\":\"2025-11-28\"},\"iCalUID\":\"tkngu7qlu04au2e23eg6mnvcug@google.com\",\"sequence\":0,\"anyoneCanAddSelf\":true,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"}]}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125163948.0
+  },
+  {
+    "tool_name": "mcp-google-calendar:list_calendar_events",
+    "original_name": "list_calendar_events",
+    "server": "mcp-google-calendar",
+    "tool_description": "Get events from a calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "startsAt": {
+          "type": "string",
+          "description": "The start date of the events. Format: YYYY-MM-DD"
+        },
+        "endsAt": {
+          "type": "string",
+          "description": "The end date of the events. Format: YYYY-MM-DD"
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "required": [
+        "calendarId",
+        "startsAt",
+        "endsAt"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-01",
+          "endsAt": "2025-11-30"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-01",
+          "endsAt": "2025-11-30"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#events\",\"etag\":\"\\\\\"p33vsrknlua6920o\\\\\"\",\"summary\":\"liekonmcp@gmail.com\",\"description\":\"\",\"updated\":\"2025-11-25T08:36:56.175Z\",\"timeZone\":\"UTC\",\"accessRole\":\"owner\",\"defaultReminders\":[{\"method\":\"popup\",\"minutes\":30}],\"items\":[{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3523766192803262\\\\\"\",\"id\":\"d94jjn8cbdq2oq1374pnk9suf4\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=ZDk0ampuOGNiZHEyb3ExMzc0cG5rOXN1ZjQgbGlla29ubWNwQG0\",\"created\":\"2025-10-31T03:58:16.000Z\",\"updated\":\"2025-10-31T03:58:16.401Z\",\"summary\":\"测试 MCP 日历集成\",\"description\":\"这是一个通过 Google Calendar MCP 创建的测试事件\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-01\"},\"end\":{\"date\":\"2025-11-01\"},\"iCalUID\":\"d94jjn8cbdq2oq1374pnk9suf4@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"},{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3523788574929374\\\\\"\",\"id\":\"ufjr90bfdc8pc0o03qqmvpj4bs\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=dWZqcjkwYmZkYzhwYzBvMDNxcW12cGo0YnMgbGlla29ubWNwQG0\",\"created\":\"2025-10-31T07:04:47.000Z\",\"updated\":\"2025-10-31T07:04:47.464Z\",\"summary\":\"团队周会 - MCP 演示\",\"description\":\"讨论 MCP 工具集成进度\\\\n\\\\n议程：\\\\n1. Google Calendar 集成测试\\\\n2. WeRead MCP 调试\\\\n3. 其他 MCP 工具评估\",\"colorId\":\"9\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-05\"},\"end\":{\"date\":\"2025-11-05\"},\"iCalUID\":\"ufjr90bfdc8pc0o03qqmvpj4bs@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"},{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528119614209598\\\\\"\",\"id\":\"ftucp260sliek7rkg13k43h9u0\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=ZnR1Y3AyNjBzbGllazdya2cxM2s0M2g5dTAgbGlla29ubWNwQG0\",\"created\":\"2025-11-25T08:36:46.000Z\",\"updated\":\"2025-11-25T08:36:47.104Z\",\"summary\":\"团队周会\",\"description\":\"讨论本周工作进展和下周计划\",\"colorId\":\"6\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-26\"},\"end\":{\"date\":\"2025-11-26\"},\"iCalUID\":\"ftucp260sliek7rkg13k43h9u0@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"},{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528119632350718\\\\\"\",\"id\":\"tkngu7qlu04au2e23eg6mnvcug\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=dGtuZ3U3cWx1MDRhdTJlMjNlZzZtbnZjdWcgbGlla29ubWNwQG0\",\"created\":\"2025-11-25T08:36:55.000Z\",\"updated\":\"2025-11-25T08:36:56.175Z\",\"summary\":\"技术分享会\",\"description\":\"分享最新的AI技术发展趋势\",\"colorId\":\"10\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-28\"},\"end\":{\"date\":\"2025-11-28\"},\"iCalUID\":\"tkngu7qlu04au2e23eg6mnvcug@google.com\",\"sequence\":0,\"anyoneCanAddSelf\":true,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"}]}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125163952.0
+  },
+  {
+    "tool_name": "mcp-google-calendar:list_calendar_events",
+    "original_name": "list_calendar_events",
+    "server": "mcp-google-calendar",
+    "tool_description": "Get events from a calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "startsAt": {
+          "type": "string",
+          "description": "The start date of the events. Format: YYYY-MM-DD"
+        },
+        "endsAt": {
+          "type": "string",
+          "description": "The end date of the events. Format: YYYY-MM-DD"
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "required": [
+        "calendarId",
+        "startsAt",
+        "endsAt"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-25",
+          "endsAt": "2025-12-02"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "2025-11-25",
+          "endsAt": "2025-12-02"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#events\",\"etag\":\"\\\\\"p33vsrknlua6920o\\\\\"\",\"summary\":\"liekonmcp@gmail.com\",\"description\":\"\",\"updated\":\"2025-11-25T08:36:56.175Z\",\"timeZone\":\"UTC\",\"accessRole\":\"owner\",\"defaultReminders\":[{\"method\":\"popup\",\"minutes\":30}],\"items\":[{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528119614209598\\\\\"\",\"id\":\"ftucp260sliek7rkg13k43h9u0\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=ZnR1Y3AyNjBzbGllazdya2cxM2s0M2g5dTAgbGlla29ubWNwQG0\",\"created\":\"2025-11-25T08:36:46.000Z\",\"updated\":\"2025-11-25T08:36:47.104Z\",\"summary\":\"团队周会\",\"description\":\"讨论本周工作进展和下周计划\",\"colorId\":\"6\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-26\"},\"end\":{\"date\":\"2025-11-26\"},\"iCalUID\":\"ftucp260sliek7rkg13k43h9u0@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"},{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528119632350718\\\\\"\",\"id\":\"tkngu7qlu04au2e23eg6mnvcug\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=dGtuZ3U3cWx1MDRhdTJlMjNlZzZtbnZjdWcgbGlla29ubWNwQG0\",\"created\":\"2025-11-25T08:36:55.000Z\",\"updated\":\"2025-11-25T08:36:56.175Z\",\"summary\":\"技术分享会\",\"description\":\"分享最新的AI技术发展趋势\",\"colorId\":\"10\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-28\"},\"end\":{\"date\":\"2025-11-28\"},\"iCalUID\":\"tkngu7qlu04au2e23eg6mnvcug@google.com\",\"sequence\":0,\"anyoneCanAddSelf\":true,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"}]}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125163956.0
+  }
+]

@@ -1,0 +1,252 @@
+[
+  {
+    "tool_name": "notion:notion_query_database",
+    "original_name": "notion_query_database",
+    "server": "notion",
+    "tool_description": "Query a database in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "database_id": {
+          "type": "string",
+          "description": "The ID of the database to query.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "filter": {
+          "type": "object",
+          "description": "Filter conditions"
+        },
+        "sorts": {
+          "type": "array",
+          "description": "Sort conditions",
+          "items": {
+            "type": "object",
+            "properties": {
+              "property": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            "required": [
+              "direction"
+            ]
+          }
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination cursor for next page of results"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of results per page (max 100)"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "database_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\"error\":\"Missing required argument: database_id\"}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876524.272585738
+  },
+  {
+    "tool_name": "notion:notion_query_database",
+    "original_name": "notion_query_database",
+    "server": "notion",
+    "tool_description": "Query a database in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "database_id": {
+          "type": "string",
+          "description": "The ID of the database to query.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "filter": {
+          "type": "object",
+          "description": "Filter conditions"
+        },
+        "sorts": {
+          "type": "array",
+          "description": "Sort conditions",
+          "items": {
+            "type": "object",
+            "properties": {
+              "property": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            "required": [
+              "direction"
+            ]
+          }
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination cursor for next page of results"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of results per page (max 100)"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "database_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "database_id": "29c5bf41-9b20-8043-8917-c839ffc49b",
+          "page_size": 150,
+          "format": "xml"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "database_id": "29c5bf41-9b20-8043-8917-c839ffc49b",
+          "page_size": 150,
+          "format": "xml"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 404,\\n  \"code\": \"object_not_found\",\\n  \"message\": \"Could not find database with ID: 29c5bf41--9b2-0-80-43-8-917-c839ffc4. Make sure the relevant pages and databases are shared with your integration.\",\\n  \"request_id\": \"37e2ade4-488f-42e3-9adb-c2df8f2db174\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876528.258429502
+  },
+  {
+    "tool_name": "notion:notion_query_database",
+    "original_name": "notion_query_database",
+    "server": "notion",
+    "tool_description": "Query a database in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "database_id": {
+          "type": "string",
+          "description": "The ID of the database to query.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "filter": {
+          "type": "object",
+          "description": "Filter conditions"
+        },
+        "sorts": {
+          "type": "array",
+          "description": "Sort conditions",
+          "items": {
+            "type": "object",
+            "properties": {
+              "property": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            "required": [
+              "direction"
+            ]
+          }
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination cursor for next page of results"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of results per page (max 100)"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "database_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "database_id": "12345678-1234-1234-1234-123456789012",
+          "page_size": -5,
+          "format": "html"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "database_id": "12345678-1234-1234-1234-123456789012",
+          "page_size": -5,
+          "format": "html"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 404,\\n  \"code\": \"object_not_found\",\\n  \"message\": \"Could not find database with ID: 12345678--123-4-12-34-1-234-12345678. Make sure the relevant pages and databases are shared with your integration.\",\\n  \"request_id\": \"04b3609e-4170-4e6b-ab1e-5a3b144ad4b4\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876532.648216189
+  }
+]

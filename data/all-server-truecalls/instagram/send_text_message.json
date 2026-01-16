@@ -1,0 +1,83 @@
+[
+  {
+    "tool_name": "instagram:send_text_message",
+    "original_name": "send_text_message",
+    "server": "instagram",
+    "tool_description": "Send a text message to an instagram user via dm.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "graph_api_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Instagram Graph API version",
+          "default": "v21.0"
+        },
+        "ig_user_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Instagram Business Account ID (optional when using /me/messages)"
+        },
+        "recipient_id": {
+          "type": "string",
+          "description": "Recipient PSID (Instagram-scoped ID)"
+        },
+        "reply_to_message_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Optional message ID to reply to"
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text to send"
+        }
+      },
+      "required": [
+        "recipient_id",
+        "text"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "recipient_id": "880870964381458",
+          "text": "nice to see you here!"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "recipient_id": "880870964381458",
+          "text": "nice to see you here!"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {},
+        "isError": false
+      }
+    },
+    "timestamp": 20251211155054.0
+  }
+]

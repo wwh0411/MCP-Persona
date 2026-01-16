@@ -1,0 +1,100 @@
+[
+  {
+    "tool_name": "xiaohongshu:get_login_qrcode",
+    "original_name": "get_login_qrcode",
+    "server": "xiaohongshu",
+    "tool_description": "获取登录二维码（返回 Base64 图片和超时时间）",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "你当前已处于登录状态"
+          }
+        ]
+      }
+    },
+    "timestamp": 1782113.542818393
+  },
+  {
+    "tool_name": "xiaohongshu:get_login_qrcode",
+    "original_name": "get_login_qrcode",
+    "server": "xiaohongshu",
+    "tool_description": "获取登录二维码（返回 Base64 图片和超时时间）",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "unexpected_param": "unexpected_value"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "unexpected_param": "unexpected_value"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "你当前已处于登录状态"
+          }
+        ]
+      }
+    },
+    "timestamp": 1782121.799807425
+  },
+  {
+    "tool_name": "xiaohongshu:get_login_qrcode",
+    "original_name": "get_login_qrcode",
+    "server": "xiaohongshu",
+    "tool_description": "获取登录二维码（返回 Base64 图片和超时时间）",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "timeout": -10
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "timeout": -10
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "你当前已处于登录状态"
+          }
+        ]
+      }
+    },
+    "timestamp": 1782129.59617809
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "ref-tools-mcp:ref_search_documentation": {
+    "name": "ref_search_documentation",
+    "original_name": "ref_search_documentation",
+    "server": "ref-tools-mcp",
+    "description": "Search for documentation on the web or github as well from private resources like repos and pdfs. Use Ref 'ref_read_url' to read the content of a url.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Query for documentation. Should include programming language and framework or library names. Searches public only docs by default, include ref_src=private to search a user's private docs."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  "ref-tools-mcp:ref_read_url": {
+    "name": "ref_read_url",
+    "original_name": "ref_read_url",
+    "server": "ref-tools-mcp",
+    "description": "Read the content of a url as markdown. The EXACT url from a 'ref_search_documentation' result should be passed to this tool.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "The URL of the webpage to read."
+        }
+      },
+      "required": [
+        "url"
+      ]
+    }
+  }
+}

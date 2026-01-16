@@ -1,0 +1,105 @@
+[
+  {
+    "tool_name": "instagram:get_post_comments",
+    "original_name": "get_post_comments",
+    "server": "instagram",
+    "tool_description": "Get comments on an instagram post.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "after": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Cursor for pagination - get comments after this cursor"
+        },
+        "graph_api_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Graph Api Version",
+          "default": "v21.0"
+        },
+        "ig_post_id": {
+          "type": "string",
+          "description": "Instagram Post ID"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Number of comments to return (max 100)",
+          "default": 25
+        }
+      },
+      "required": [
+        "ig_post_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "ig_post_id": "18092790118904458"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "ig_post_id": "18092790118904458"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"data\":[{\"from_user\":{\"id\":\"1540434833775304\",\"username\":\"garyzou_gy\"},\"hidden\":false,\"id\":\"18052851962352383\",\"like_count\":1,\"replies\":null,\"text\":\"Hello🔥🔥🔥\",\"timestamp\":\"2025-12-10T08:42:23+0000\",\"username\":null}],\"paging\":{\"cursors\":{\"after\":\"QVFIU0FFSTdKQTFiYnozWjBuRm5CR0FBWWR2eWtIMWF0WndGOTZAhcC1IUEdGVnVUSExDWDVJMEdncE1zZAFpqd3dTSnNzMnAzZAkYwdzJLSnVDTWJSNGF5Unpn\",\"before\":\"QVFIU0FFSTdKQTFiYnozWjBuRm5CR0FBWWR2eWtIMWF0WndGOTZAhcC1IUEdGVnVUSExDWDVJMEdncE1zZAFpqd3dTSnNzMnAzZAkYwdzJLSnVDTWJSNGF5Unpn\"}},\"summary\":null}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "data": [
+            {
+              "from_user": {
+                "id": "1540434833775304",
+                "username": "garyzou_gy"
+              },
+              "hidden": false,
+              "id": "18052851962352383",
+              "like_count": 1,
+              "replies": null,
+              "text": "Hello🔥🔥🔥",
+              "timestamp": "2025-12-10T08:42:23+0000",
+              "username": null
+            }
+          ],
+          "paging": {
+            "cursors": {
+              "after": "QVFIU0FFSTdKQTFiYnozWjBuRm5CR0FBWWR2eWtIMWF0WndGOTZAhcC1IUEdGVnVUSExDWDVJMEdncE1zZAFpqd3dTSnNzMnAzZAkYwdzJLSnVDTWJSNGF5Unpn",
+              "before": "QVFIU0FFSTdKQTFiYnozWjBuRm5CR0FBWWR2eWtIMWF0WndGOTZAhcC1IUEdGVnVUSExDWDVJMEdncE1zZAFpqd3dTSnNzMnAzZAkYwdzJLSnVDTWJSNGF5Unpn"
+            }
+          },
+          "summary": null
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251211152005.0
+  }
+]

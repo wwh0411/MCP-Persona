@@ -1,0 +1,176 @@
+[
+  {
+    "tool_name": "notion:notion_update_page_properties",
+    "original_name": "notion_update_page_properties",
+    "server": "notion",
+    "tool_description": "Update properties of a page or an item in a Notion database",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID of the page or database item to update.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "properties": {
+          "type": "object",
+          "description": "Properties to update. These correspond to the columns or fields in the database."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "page_id",
+        "properties"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\"error\":\"Missing required arguments: page_id and properties\"}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876658.963976661
+  },
+  {
+    "tool_name": "notion:notion_update_page_properties",
+    "original_name": "notion_update_page_properties",
+    "server": "notion",
+    "tool_description": "Update properties of a page or an item in a Notion database",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID of the page or database item to update.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "properties": {
+          "type": "object",
+          "description": "Properties to update. These correspond to the columns or fields in the database."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "page_id",
+        "properties"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "page_id": "invalid_uuid_format",
+          "properties": {
+            "title": {
+              "title": [
+                {
+                  "text": {
+                    "content": "Updated MCP Meeting"
+                  }
+                }
+              ]
+            }
+          },
+          "format": "invalid_format"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "page_id": "invalid_uuid_format",
+          "properties": {
+            "title": {
+              "title": [
+                {
+                  "text": {
+                    "content": "Updated MCP Meeting"
+                  }
+                }
+              ]
+            }
+          },
+          "format": "invalid_format"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 400,\\n  \"code\": \"validation_error\",\\n  \"message\": \"path failed validation: path.page_id should be a valid uuid, instead was `\\\\\"invalid_uuid_format\\\\\"`.\",\\n  \"request_id\": \"88bc3b7b-36be-4a07-be8c-fa0d732189ef\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876662.254138399
+  },
+  {
+    "tool_name": "notion:notion_update_page_properties",
+    "original_name": "notion_update_page_properties",
+    "server": "notion",
+    "tool_description": "Update properties of a page or an item in a Notion database",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID of the page or database item to update.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "properties": {
+          "type": "object",
+          "description": "Properties to update. These correspond to the columns or fields in the database."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "page_id",
+        "properties"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "page_id": "12345678-1234-1234-1234-123456789012",
+          "properties": "Not an object",
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "page_id": "12345678-1234-1234-1234-123456789012",
+          "properties": "Not an object",
+          "format": "json"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 400,\\n  \"code\": \"validation_error\",\\n  \"message\": \"path failed validation: path.page_id should be a valid uuid, instead was `\\\\\"12345678-1234-1234-1234-123456789012\\\\\"`.\",\\n  \"request_id\": \"47026b1a-e831-45f5-8e80-0aaa09ed936d\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876666.035848276
+  }
+]

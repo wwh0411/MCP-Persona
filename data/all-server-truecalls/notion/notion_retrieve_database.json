@@ -1,0 +1,61 @@
+[
+  {
+    "tool_name": "notion:notion_retrieve_database",
+    "original_name": "notion_retrieve_database",
+    "server": "notion",
+    "tool_description": "Retrieve a database in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "database_id": {
+          "type": "string",
+          "description": "The ID of the database to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "database_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "database_id": "29c5bf41-9b20-8043-8917-c839ffc49b87",
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "database_id": "29c5bf41-9b20-8043-8917-c839ffc49b87",
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"database\",\n  \"id\": \"29c5bf41-9b20-8043-8917-c839ffc49b87\",\n  \"cover\": null,\n  \"icon\": {\n    \"type\": \"external\",\n    \"external\": {\n      \"url\": \"https://www.notion.so/icons/iterate_blue.svg\"\n    }\n  },\n  \"created_time\": \"2025-10-30T06:04:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"last_edited_time\": \"2025-12-07T12:29:00.000Z\",\n  \"title\": [\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \"项目\",\n        \"link\": null\n      },\n      \"annotations\": {\n        \"bold\": false,\n        \"italic\": false,\n        \"strikethrough\": false,\n        \"underline\": false,\n        \"code\": false,\n        \"color\": \"default\"\n      },\n      \"plain_text\": \"项目\",\n      \"href\": null\n    }\n  ],\n  \"description\": [\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \"全程管理和执行项目。\",\n        \"link\": null\n      },\n      \"annotations\": {\n        \"bold\": false,\n        \"italic\": false,\n        \"strikethrough\": false,\n        \"underline\": false,\n        \"code\": false,\n        \"color\": \"default\"\n      },\n      \"plain_text\": \"全程管理和执行项目。\",\n      \"href\": null\n    }\n  ],\n  \"is_inline\": false,\n  \"properties\": {\n    \"附加文件\": {\n      \"id\": \"JB%7C%40\",\n      \"name\": \"附加文件\",\n      \"description\": null,\n      \"type\": \"files\",\n      \"files\": {}\n    },\n    \"团队\": {\n      \"id\": \"VDI%3F\",\n      \"name\": \"团队\",\n      \"description\": null,\n      \"type\": \"multi_select\",\n      \"multi_select\": {\n        \"options\": [\n          {\n            \"id\": \"311d2901-287e-48e6-8e50-d2510baf6bcc\",\n            \"name\": \"帐号管理\",\n            \"color\": \"default\",\n            \"description\": null\n          },\n          {\n            \"id\": \"f9b6fc2b-d535-425f-96e6-d7a34996a2be\",\n            \"name\": \"业务开发\",\n            \"color\": \"blue\",\n            \"description\": null\n          },\n          {\n            \"id\": \"1909dbb0-0777-48ce-908a-ea0f077f0084\",\n            \"name\": \"产品设计\",\n            \"color\": \"green\",\n            \"description\": null\n          },\n          {\n            \"id\": \"332e05ab-34e7-41c4-9962-1a4fe47a5261\",\n            \"name\": \"人力资源\",\n            \"color\": \"purple\",\n            \"description\": null\n          }\n        ]\n      }\n    },\n    \"负责人\": {\n      \"id\": \"%5B%3D%3CF\",\n      \"name\": \"负责人\",\n      \"description\": \"项目负责人是谁？\",\n      \"type\": \"people\",\n      \"people\": {}\n    },\n    \"优先级\": {\n      \"id\": \"%5CSH%7B\",\n      \"name\": \"优先级\",\n      \"description\": null,\n      \"type\": \"select\",\n      \"select\": {\n        \"options\": [\n          {\n            \"id\": \"31c883a7-33f8-470e-9176-8040a40106a4\",\n            \"name\": \"高\",\n            \"color\": \"red\",\n            \"description\": null\n          },\n          {\n            \"id\": \"56939683-8650-4d96-91e1-0a9d1d1f4a13\",\n            \"name\": \"中\",\n            \"color\": \"yellow\",\n            \"description\": null\n          },\n          {\n            \"id\": \"f16c66a7-64d9-4f1a-8eab-a965d86c01e6\",\n            \"name\": \"低\",\n            \"color\": \"green\",\n            \"description\": null\n          }\n        ]\n      }\n    },\n    \"开始日期\": {\n      \"id\": \"cMg%3D\",\n      \"name\": \"开始日期\",\n      \"description\": null,\n      \"type\": \"date\",\n      \"date\": {}\n    },\n    \"结束日期\": {\n      \"id\": \"me%5E%3A\",\n      \"name\": \"结束日期\",\n      \"description\": null,\n      \"type\": \"date\",\n      \"date\": {}\n    },\n    \"状态\": {\n      \"id\": \"xYPp\",\n      \"name\": \"状态\",\n      \"description\": null,\n      \"type\": \"status\",\n      \"status\": {\n        \"options\": [\n          {\n            \"id\": \"2882bc4e-da9f-4eb2-a695-c9b64a3c9899\",\n            \"name\": \"未开始\",\n            \"color\": \"default\",\n            \"description\": null\n          },\n          {\n            \"id\": \"59a26032-d447-44ed-9b17-7c9dec436fd3\",\n            \"name\": \"进行中\",\n            \"color\": \"blue\",\n            \"description\": null\n          },\n          {\n            \"id\": \"2150867b-0a8d-4a4e-9135-850e487ebad7\",\n            \"name\": \"已完成\",\n            \"color\": \"green\",\n            \"description\": null\n          }\n        ],\n        \"groups\": [\n          {\n            \"id\": \"94a7f3e8-9c67-4689-977b-266bad4c92d9\",\n            \"name\": \"To-do\",\n            \"color\": \"gray\",\n            \"option_ids\": [\n              \"2882bc4e-da9f-4eb2-a695-c9b64a3c9899\"\n            ]\n          },\n          {\n            \"id\": \"fd9de969-3830-4e5d-b4ca-51ec4d98a801\",\n            \"name\": \"In progress\",\n            \"color\": \"blue\",\n            \"option_ids\": [\n              \"59a26032-d447-44ed-9b17-7c9dec436fd3\"\n            ]\n          },\n          {\n            \"id\": \"bd5d4001-3eae-4fa0-bff3-b43b76e76557\",\n            \"name\": \"Complete\",\n            \"color\": \"green\",\n            \"option_ids\": [\n              \"2150867b-0a8d-4a4e-9135-850e487ebad7\"\n            ]\n          }\n        ]\n      }\n    },\n    \"项目名称\": {\n      \"id\": \"title\",\n      \"name\": \"项目名称\",\n      \"description\": null,\n      \"type\": \"title\",\n      \"title\": {}\n    }\n  },\n  \"parent\": {\n    \"type\": \"workspace\",\n    \"workspace\": true\n  },\n  \"url\": \"https://www.notion.so/29c5bf419b2080438917c839ffc49b87\",\n  \"public_url\": null,\n  \"archived\": false,\n  \"in_trash\": false,\n  \"request_id\": \"16d8c63b-72bb-405c-8f30-3ceffb52abbb\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251209143337.0
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "tool_name": "notion:notion_retrieve_block_children",
+    "original_name": "notion_retrieve_block_children",
+    "server": "notion",
+    "tool_description": "Retrieve the children of a block",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination cursor for next page of results"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of results per page (max 100)"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "page_size": 50,
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "page_size": 50,
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"list\",\n  \"results\": [\n    {\n      \"object\": \"block\",\n      \"id\": \"29c5bf41-9b20-80ce-97d3-fcbb38c33923\",\n      \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\n      },\n      \"created_time\": \"2025-10-30T06:04:00.000Z\",\n      \"last_edited_time\": \"2025-10-30T06:04:00.000Z\",\n      \"created_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"last_edited_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"has_children\": false,\n      \"archived\": false,\n      \"in_trash\": false,\n      \"type\": \"paragraph\",\n      \"paragraph\": {\n        \"rich_text\": [],\n        \"color\": \"default\"\n      }\n    },\n    {\n      \"object\": \"block\",\n      \"id\": \"29c5bf41-9b20-8022-9a64-e1a3489bd8b5\",\n      \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\n      },\n      \"created_time\": \"2025-10-30T06:04:00.000Z\",\n      \"last_edited_time\": \"2025-10-30T06:04:00.000Z\",\n      \"created_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"last_edited_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"has_children\": false,\n      \"archived\": false,\n      \"in_trash\": false,\n      \"type\": \"paragraph\",\n      \"paragraph\": {\n        \"rich_text\": [\n          {\n            \"type\": \"text\",\n            \"text\": {\n              \"content\": \"I love MCP\",\n              \"link\": null\n            },\n            \"annotations\": {\n              \"bold\": false,\n              \"italic\": false,\n              \"strikethrough\": false,\n              \"underline\": false,\n              \"code\": false,\n              \"color\": \"default\"\n            },\n            \"plain_text\": \"I love MCP\",\n            \"href\": null\n          }\n        ],\n        \"color\": \"default\"\n      }\n    },\n    {\n      \"object\": \"block\",\n      \"id\": \"2a05bf41-9b20-808b-af0d-efdd90324625\",\n      \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\n      },\n      \"created_time\": \"2025-11-03T02:49:00.000Z\",\n      \"last_edited_time\": \"2025-11-03T02:49:00.000Z\",\n      \"created_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"last_edited_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"has_children\": false,\n      \"archived\": false,\n      \"in_trash\": false,\n      \"type\": \"paragraph\",\n      \"paragraph\": {\n        \"rich_text\": [],\n        \"color\": \"default\"\n      }\n    },\n    {\n      \"object\": \"block\",\n      \"id\": \"2c25bf41-9b20-8070-ae1e-f5031955db0e\",\n      \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\n      },\n      \"created_time\": \"2025-12-07T12:07:00.000Z\",\n      \"last_edited_time\": \"2025-12-07T12:09:00.000Z\",\n      \"created_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"last_edited_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"has_children\": false,\n      \"archived\": false,\n      \"in_trash\": false,\n      \"type\": \"child_page\",\n      \"child_page\": {\n        \"title\": \"\"\n      }\n    }\n  ],\n  \"next_cursor\": null,\n  \"has_more\": false,\n  \"type\": \"block\",\n  \"block\": {},\n  \"request_id\": \"70a64bf1-caa5-4bdc-b109-b99380f420ca\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251209143227.0
+  },
+  {
+    "tool_name": "notion:notion_retrieve_block_children",
+    "original_name": "notion_retrieve_block_children",
+    "server": "notion",
+    "tool_description": "Retrieve the children of a block",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination cursor for next page of results"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of results per page (max 100)"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "2c25bf41-9b20-80a2-9d6d-e80d7f050432",
+          "page_size": 20,
+          "format": "markdown"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "2c25bf41-9b20-80a2-9d6d-e80d7f050432",
+          "page_size": 20,
+          "format": "markdown"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"list\",\n  \"results\": [\n    {\n      \"object\": \"block\",\n      \"id\": \"2c25bf41-9b20-8003-97b6-db678261d736\",\n      \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"2c25bf41-9b20-80a2-9d6d-e80d7f050432\"\n      },\n      \"created_time\": \"2025-12-07T12:29:00.000Z\",\n      \"last_edited_time\": \"2025-12-07T12:29:00.000Z\",\n      \"created_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"last_edited_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"has_children\": true,\n      \"archived\": false,\n      \"in_trash\": false,\n      \"type\": \"unsupported\",\n      \"unsupported\": {}\n    },\n    {\n      \"object\": \"block\",\n      \"id\": \"2c25bf41-9b20-80b1-b83a-e82838b92eca\",\n      \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"2c25bf41-9b20-80a2-9d6d-e80d7f050432\"\n      },\n      \"created_time\": \"2025-12-07T12:29:00.000Z\",\n      \"last_edited_time\": \"2025-12-07T12:29:00.000Z\",\n      \"created_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"last_edited_by\": {\n        \"object\": \"user\",\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n      },\n      \"has_children\": false,\n      \"archived\": false,\n      \"in_trash\": false,\n      \"type\": \"paragraph\",\n      \"paragraph\": {\n        \"rich_text\": [],\n        \"color\": \"default\"\n      }\n    },\n    {\n      \"object\": \"block\",\n      \"id\": \"2c45bf41-9b20-81f7-8956-c0d4a307bd0c\",\n      \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"2c25bf41-9b20-80a2-9d6d-e80d7f050432\"\n      },\n      \"created_time\": \"2025-12-09T06:41:00.000Z\",\n      \"last_edited_time\": \"2025-12-09T06:41:00.000Z\",\n      \"created_by\": {\n        \"object\": \"user\",\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\n      },\n      \"last_edited_by\": {\n        \"object\": \"user\",\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\n      },\n      \"has_children\": false,\n      \"archived\": false,\n      \"in_trash\": false,\n      \"type\": \"paragraph\",\n      \"paragraph\": {\n        \"rich_text\": [\n          {\n            \"type\": \"text\",\n            \"text\": {\n              \"content\": \"这是一个新添加的段落内容，包含重要信息。\",\n              \"link\": null\n            },\n            \"annotations\": {\n              \"bold\": false,\n              \"italic\": false,\n              \"strikethrough\": false,\n              \"underline\": false,\n              \"code\": false,\n              \"color\": \"default\"\n            },\n            \"plain_text\": \"这是一个新添加的段落内容，包含重要信息。\",\n            \"href\": null\n          }\n        ],\n        \"color\": \"default\"\n      }\n    },\n    {\n      \"object\": \"block\",\n      \"id\": \"2c45bf41-9b20-81c6-903b-e4274a469e17\",\n      \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"2c25bf41-9b20-80a2-9d6d-e80d7f050432\"\n      },\n      \"created_time\": \"2025-12-09T06:41:00.000Z\",\n      \"last_edited_time\": \"2025-12-09T06:41:00.000Z\",\n      \"created_by\": {\n        \"object\": \"user\",\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\n      },\n      \"last_edited_by\": {\n        \"object\": \"user\",\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\n      },\n      \"has_children\": false,\n      \"archived\": false,\n      \"in_trash\": false,\n      \"type\": \"heading_1\",\n      \"heading_1\": {\n        \"rich_text\": [\n          {\n            \"type\": \"text\",\n            \"text\": {\n              \"content\": \"标题1\",\n              \"link\": null\n            },\n            \"annotations\": {\n              \"bold\": false,\n              \"italic\": false,\n              \"strikethrough\": false,\n              \"underline\": false,\n              \"code\": false,\n              \"color\": \"default\"\n            },\n            \"plain_text\": \"标题1\",\n            \"href\": null\n          }\n        ],\n        \"is_toggleable\": false,\n        \"color\": \"default\"\n      }\n    }\n  ],\n  \"next_cursor\": null,\n  \"has_more\": false,\n  \"type\": \"block\",\n  \"block\": {},\n  \"request_id\": \"a11ec0d8-2fbb-4fb8-a4be-0216d3893757\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251209144817.0
+  }
+]

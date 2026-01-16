@@ -1,0 +1,14 @@
+{
+    "mcpServers": {
+        "deepseek": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "deepseek-mcp-server"
+            ],
+            "env": {
+                "DEEPSEEK_API_KEY": "sk-7818b98cc1684e8e932b3e6339c24879"
+            }
+        }
+    }
+}

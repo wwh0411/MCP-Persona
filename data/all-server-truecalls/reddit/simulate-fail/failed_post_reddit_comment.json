@@ -1,0 +1,170 @@
+[
+  {
+    "tool_name": "reddit:post_reddit_comment",
+    "original_name": "post_reddit_comment",
+    "server": "reddit",
+    "tool_description": "Posts a comment on Reddit, replying to an existing and accessible submission (post) or another comment.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The raw Markdown text of the comment to be submitted.\nExamples:\n  \"This is an insightful comment!\"\n  \"I agree completely.\""
+        },
+        "thing_id": {
+          "type": "string",
+          "description": "The ID of the parent post (link) or comment, prefixed with 't3_' for a post (e.g., 't3_10omtdx') or 't1_' for a comment (e.g., 't1_h2g9w8l').\nExamples:\n  \"t3_10omtdx\"\n  \"t1_h2g9w8l\""
+        }
+      },
+      "required": [
+        "text",
+        "thing_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool post_reddit_comment: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"text\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"thing_id\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933545.039651141
+  },
+  {
+    "tool_name": "reddit:post_reddit_comment",
+    "original_name": "post_reddit_comment",
+    "server": "reddit",
+    "tool_description": "Posts a comment on Reddit, replying to an existing and accessible submission (post) or another comment.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The raw Markdown text of the comment to be submitted.\nExamples:\n  \"This is an insightful comment!\"\n  \"I agree completely.\""
+        },
+        "thing_id": {
+          "type": "string",
+          "description": "The ID of the parent post (link) or comment, prefixed with 't3_' for a post (e.g., 't3_10omtdx') or 't1_' for a comment (e.g., 't1_h2g9w8l').\nExamples:\n  \"t3_10omtdx\"\n  \"t1_h2g9w8l\""
+        }
+      },
+      "required": [
+        "text",
+        "thing_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "thing_id": "invalid_id_123",
+          "text": 12345
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "thing_id": "invalid_id_123",
+          "text": 12345
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool post_reddit_comment: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"number\",\n    \"path\": [\n      \"text\"\n    ],\n    \"message\": \"Expected string, received number\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933554.827578013
+  },
+  {
+    "tool_name": "reddit:post_reddit_comment",
+    "original_name": "post_reddit_comment",
+    "server": "reddit",
+    "tool_description": "Posts a comment on Reddit, replying to an existing and accessible submission (post) or another comment.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The raw Markdown text of the comment to be submitted.\nExamples:\n  \"This is an insightful comment!\"\n  \"I agree completely.\""
+        },
+        "thing_id": {
+          "type": "string",
+          "description": "The ID of the parent post (link) or comment, prefixed with 't3_' for a post (e.g., 't3_10omtdx') or 't1_' for a comment (e.g., 't1_h2g9w8l').\nExamples:\n  \"t3_10omtdx\"\n  \"t1_h2g9w8l\""
+        }
+      },
+      "required": [
+        "text",
+        "thing_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "text": "",
+          "thing_id": "t3_"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "text": "",
+          "thing_id": "t3_"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"message\":\"{\\\"message\\\": \\\"Forbidden\\\", \\\"error\\\": 403}\",\"status_code\":403}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "message": "{\"message\": \"Forbidden\", \"error\": 403}",
+          "status_code": 403
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 933566.168855036
+  }
+]

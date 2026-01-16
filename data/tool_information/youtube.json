@@ -1,0 +1,394 @@
+{
+  "youtube:getVideoDetails": {
+    "name": "getVideoDetails",
+    "original_name": "getVideoDetails",
+    "server": "youtube",
+    "description": "Get detailed information about multiple YouTube videos. Returns comprehensive data including video metadata, statistics, and content details. Use this when you need complete information about specific videos.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "videoIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Array of YouTube video IDs to get details for"
+        },
+        "includeTags": {
+          "type": "boolean",
+          "default": false,
+          "description": "Specify 'true' to include the video's 'tags' array in the response, which is useful for extracting niche keywords. The 'tags' are omitted by default to conserve tokens."
+        },
+        "descriptionDetail": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "SNIPPET",
+            "LONG"
+          ],
+          "default": "NONE",
+          "description": "Controls video description detail to manage token cost. Options: 'NONE' (default, no text), 'SNIPPET' (a brief preview for broad scans), 'LONG' (a 500-char text for deep analysis of specific targets)."
+        }
+      },
+      "required": [
+        "videoIds"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "youtube:searchVideos": {
+    "name": "searchVideos",
+    "original_name": "searchVideos",
+    "server": "youtube",
+    "description": "Searches for videos based on a query string. Returns a list of videos matching the search criteria, including titles, descriptions, and metadata. Use this when you need to find videos related to specific topics or keywords.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Search query string to find videos"
+        },
+        "maxResults": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 10,
+          "description": "Maximum number of results to return (1-500, default: 10)"
+        },
+        "order": {
+          "type": "string",
+          "enum": [
+            "relevance",
+            "date",
+            "viewCount"
+          ],
+          "description": "Sort order for results (default: relevance)"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "video",
+            "channel"
+          ],
+          "description": "Type of content to search for (default: video)"
+        },
+        "channelId": {
+          "type": "string",
+          "description": "Restrict search to specific channel ID"
+        },
+        "videoDuration": {
+          "type": "string",
+          "enum": [
+            "any",
+            "short",
+            "medium",
+            "long"
+          ],
+          "description": "Filter by video duration. 'any' (default): no duration filter. 'short': videos less than 4 minutes. 'medium': videos 4 to 20 minutes. 'long': videos longer than 20 minutes."
+        },
+        "recency": {
+          "type": "string",
+          "enum": [
+            "any",
+            "pastHour",
+            "pastDay",
+            "pastWeek",
+            "pastMonth",
+            "pastQuarter",
+            "pastYear"
+          ],
+          "description": "Filter by recency. Possible values: 'any', 'pastHour', 'pastDay', 'pastWeek', 'pastMonth', 'pastQuarter', 'pastYear'."
+        },
+        "regionCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "description": "2-letter country code to restrict results"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "youtube:getTranscripts": {
+    "name": "getTranscripts",
+    "original_name": "getTranscripts",
+    "server": "youtube",
+    "description": "Retrieves specific, meaningful segments of a video's transcript. By default, it returns the intro 'hook' and the final 'outro' or call to action. It can also return the full transcript text. Use this to efficiently analyze a video's key messaging.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "videoIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Array of YouTube video IDs to get transcripts for"
+        },
+        "lang": {
+          "type": "string",
+          "default": "en",
+          "description": "Language code for transcripts (e.g., 'en', 'ko', 'es'). Defaults to environment setting or 'en'"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "full_text",
+            "key_segments"
+          ],
+          "default": "key_segments",
+          "description": "The desired transcript format. 'full_text': Returns the entire transcript as a single string. 'key_segments': (Default) Returns only the video's intro hook and final call to action."
+        }
+      },
+      "required": [
+        "videoIds"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "youtube:getVideoComments": {
+    "name": "getVideoComments",
+    "original_name": "getVideoComments",
+    "server": "youtube",
+    "description": "Retrieves comments for a YouTube video. Allows sorting, limiting results, and fetching a small number of replies per comment.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "videoId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The 11-character ID of the YouTube video."
+        },
+        "maxResults": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20,
+          "description": "Max number of top-level comments to return (1-100, default: 20)."
+        },
+        "order": {
+          "type": "string",
+          "enum": [
+            "relevance",
+            "time"
+          ],
+          "default": "relevance",
+          "description": "Sort order for comments. Use 'relevance' (default) for most helpful or 'time' for newest."
+        },
+        "maxReplies": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5,
+          "default": 0,
+          "description": "Max replies per comment to return (0-5, default: 0). Use 0 for best performance."
+        },
+        "commentDetail": {
+          "type": "string",
+          "enum": [
+            "SNIPPET",
+            "FULL"
+          ],
+          "default": "SNIPPET",
+          "description": "Detail level for comment text. 'SNIPPET' (default, 200 chars) or 'FULL' (entire text)."
+        }
+      },
+      "required": [
+        "videoId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "youtube:getChannelStatistics": {
+    "name": "getChannelStatistics",
+    "original_name": "getChannelStatistics",
+    "server": "youtube",
+    "description": "Retrieves statistics for multiple channels. Returns detailed metrics including subscriber count, view count, video count, and channel creation date for each channel. Use this when you need to analyze the performance and reach of multiple YouTube channels.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channelIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "description": "Array of YouTube channel IDs to get statistics for"
+        }
+      },
+      "required": [
+        "channelIds"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "youtube:getChannelTopVideos": {
+    "name": "getChannelTopVideos",
+    "original_name": "getChannelTopVideos",
+    "server": "youtube",
+    "description": "Retrieves the top videos from a specific channel. Returns a list of the most viewed or popular videos from the channel, based on view count. Use this when you want to identify the most successful content from a channel.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channelId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "YouTube channel ID to get top videos from"
+        },
+        "maxResults": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 10,
+          "description": "Maximum number of top videos to return (1-500, default: 10)"
+        },
+        "includeTags": {
+          "type": "boolean",
+          "default": false,
+          "description": "Specify 'true' to include the video's 'tags' array in the response, which is useful for extracting niche keywords. The 'tags' are omitted by default to conserve tokens."
+        },
+        "descriptionDetail": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "SNIPPET",
+            "LONG"
+          ],
+          "default": "NONE",
+          "description": "Controls video description detail to manage token cost. Options: 'NONE' (default, no text), 'SNIPPET' (a brief preview for broad scans), 'LONG' (a 500-char text for deep analysis of specific targets)."
+        }
+      },
+      "required": [
+        "channelId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "youtube:getTrendingVideos": {
+    "name": "getTrendingVideos",
+    "original_name": "getTrendingVideos",
+    "server": "youtube",
+    "description": "Retrieves trending videos based on region and category. Returns a list of videos that are currently popular in the specified region and category. Use this when you want to discover what's trending in specific areas or categories. To get available category IDs and their names, use the getVideoCategories tool first.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "regionCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "default": "US",
+          "description": "Two-letter country code (e.g., 'US', 'GB', 'JP'). Defaults to 'US'"
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "YouTube category ID to filter trending videos by category. Use getVideoCategories tool to get available category IDs."
+        },
+        "maxResults": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 10,
+          "description": "Maximum number of trending videos to return (1-500, default: 10)"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "youtube:getVideoCategories": {
+    "name": "getVideoCategories",
+    "original_name": "getVideoCategories",
+    "server": "youtube",
+    "description": "Retrieves available video categories for a specific region. Returns a list of YouTube video categories with their IDs and titles that can be used for filtering trending videos or other category-specific operations. Different regions may have different available categories.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "regionCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "default": "US",
+          "description": "Two-letter country code (e.g., 'US', 'GB', 'JP'). Defaults to 'US'"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "youtube:findConsistentOutlierChannels": {
+    "name": "findConsistentOutlierChannels",
+    "original_name": "findConsistentOutlierChannels",
+    "server": "youtube",
+    "description": "A powerful, high-cost discovery tool. It finds emerging channels that show consistent, high-performance relative to their size within a specific topic and timeframe.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Required. The core topic or niche to investigate (e.g., 'stoic philosophy', 'AI history explainers')."
+        },
+        "channelAge": {
+          "type": "string",
+          "enum": [
+            "NEW",
+            "ESTABLISHED"
+          ],
+          "default": "NEW",
+          "description": "Optional. Filters by channel age. Default: 'NEW'. 'NEW' = under 6 months (emerging), 'ESTABLISHED' = 6-24 months (proven)."
+        },
+        "consistencyLevel": {
+          "type": "string",
+          "enum": [
+            "MODERATE",
+            "HIGH"
+          ],
+          "default": "MODERATE",
+          "description": "Optional. Minimum required consistency. Default: 'MODERATE'. 'MODERATE' (~30%) for broad discovery. 'HIGH' (~50%) for exceptional channels."
+        },
+        "outlierMagnitude": {
+          "type": "string",
+          "enum": [
+            "STANDARD",
+            "STRONG"
+          ],
+          "default": "STANDARD",
+          "description": "Optional. Required 'viral factor' for videos. Default: 'STANDARD'. 'STANDARD' (views>subs) for regular content. 'STRONG' (views>3x subs) for viral channels."
+        },
+        "videoCategoryId": {
+          "type": "string",
+          "description": "Optional. YouTube video category ID to narrow search (e.g., '27' for Education). Improves relevance."
+        },
+        "regionCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "description": "Optional. ISO 2-letter country code (e.g., 'US', 'DE') to target a regional audience."
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 10,
+          "description": "Optional. Max number of channels to return. Default: 10."
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  }
+}

@@ -1,0 +1,159 @@
+[
+  {
+    "tool_name": "wecome:send_news",
+    "original_name": "send_news",
+    "server": "wecome",
+    "tool_description": "Send a news message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "Description of the news article",
+          "type": "string"
+        },
+        "picurl": {
+          "description": "Picture URL of the news article",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the news article",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the news article",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "url"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1870428.537341439
+  },
+  {
+    "tool_name": "wecome:send_news",
+    "original_name": "send_news",
+    "server": "wecome",
+    "tool_description": "Send a news message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "Description of the news article",
+          "type": "string"
+        },
+        "picurl": {
+          "description": "Picture URL of the news article",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the news article",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the news article",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "url"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "title": 12345,
+          "url": "https://www.example.com"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "title": 12345,
+          "url": "https://www.example.com"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1870430.9627827
+  },
+  {
+    "tool_name": "wecome:send_news",
+    "original_name": "send_news",
+    "server": "wecome",
+    "tool_description": "Send a news message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "Description of the news article",
+          "type": "string"
+        },
+        "picurl": {
+          "description": "Picture URL of the news article",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the news article",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the news article",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "url"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "title": "Valid Title",
+          "url": "invalid_url_format",
+          "description": "This description is valid.",
+          "picurl": "https://www.example.com/picture.jpg"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "title": "Valid Title",
+          "url": "invalid_url_format",
+          "description": "This description is valid.",
+          "picurl": "https://www.example.com/picture.jpg"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='News message sent successfully', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1870434.249887132
+  }
+]

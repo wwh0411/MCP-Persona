@@ -1,0 +1,103 @@
+[
+  {
+    "tool_name": "slack:find_channels",
+    "original_name": "find_channels",
+    "server": "slack",
+    "tool_description": "Find channels in a Slack workspace by any criteria - name, topic, purpose, or description.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "exact_match": {
+          "type": "boolean",
+          "description": "Use exact matching instead of partial matching. Defaults to false.\nExamples:\n  true\n  false",
+          "default": false
+        },
+        "exclude_archived": {
+          "type": "boolean",
+          "description": "Exclude archived channels from search results. Defaults to true.\nExamples:\n  true\n  false",
+          "default": true
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of channels to return (1 to 200). Defaults to 50.\nExamples:\n  10\n  25\n  100",
+          "default": 50
+        },
+        "member_only": {
+          "type": "boolean",
+          "description": "Only return channels the user is a member of. Defaults to false.\nExamples:\n  true\n  false",
+          "default": false
+        },
+        "search_query": {
+          "type": "string",
+          "description": "Search query to find channels. Searches across channel name, topic, purpose, and description (case-insensitive partial matching).\nExamples:\n  \"general\"\n  \"marketing\"\n  \"dev\"\n  \"announcements\"\n  \"project\""
+        },
+        "types": {
+          "type": "string",
+          "description": "Comma-separated list of channel types to include: `public_channel`, `private_channel`, `mpim` (multi-person direct message), `im` (direct message). Defaults to public and private channels.\nExamples:\n  \"public_channel\"\n  \"private_channel\"\n  \"public_channel,private_channel\"",
+          "default": "public_channel,private_channel"
+        }
+      },
+      "required": [
+        "search_query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "search_query": "#所有-mcp-flow",
+          "exact_match": false,
+          "types": "public_channel,private_channel",
+          "exclude_archived": true,
+          "member_only": false,
+          "limit": 20
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "search_query": "#所有-mcp-flow",
+          "exact_match": false,
+          "types": "public_channel,private_channel",
+          "exclude_archived": true,
+          "member_only": false,
+          "limit": 20
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"data\":{\"channels\":[{\"channel_id\":\"C09UWR06D55\",\"channel_name\":\"所有-mcp-flow\",\"description\":\"分享有关公司新闻、即将举行的活动或值得表扬的队友的公告和更新。⭐\",\"is_member\":true,\"number_of_members\":2}],\"ok\":true,\"response_metadata\":{\"total_found\":1}}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "data": {
+            "channels": [
+              {
+                "channel_id": "C09UWR06D55",
+                "channel_name": "所有-mcp-flow",
+                "description": "分享有关公司新闻、即将举行的活动或值得表扬的队友的公告和更新。⭐",
+                "is_member": true,
+                "number_of_members": 2
+              }
+            ],
+            "ok": true,
+            "response_metadata": {
+              "total_found": 1
+            }
+          }
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127091740.0
+  }
+]

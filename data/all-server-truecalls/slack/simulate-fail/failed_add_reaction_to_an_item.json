@@ -1,0 +1,195 @@
+[
+  {
+    "tool_name": "slack:add_reaction_to_an_item",
+    "original_name": "add_reaction_to_an_item",
+    "server": "slack",
+    "tool_description": "Adds a specified emoji reaction to an existing message in a Slack channel, identified by its timestamp; does not remove or retrieve reactions.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "ID of the channel where the message to add the reaction to was posted.\nExamples:\n  \"C1234567890\"\n  \"G0987654321\""
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the emoji to add as a reaction (e.g., 'thumbsup'). This is the emoji name without colons. For emojis with skin tone modifiers, append '::skin-tone-X' where X is a number from 2 to 6 (e.g., 'wave::skin-tone-3').\nExamples:\n  \"thumbsup\"\n  \"grinning\"\n  \"robot_face\"\n  \"wave::skin-tone-3\""
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Timestamp of the message to which the reaction will be added. This is a unique identifier for the message, typically a string representing a float value like '1234567890.123456'.\nExamples:\n  \"1234567890.123456\"\n  \"1609459200.000200\""
+        }
+      },
+      "required": [
+        "channel",
+        "name",
+        "timestamp"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool add_reaction_to_an_item: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"channel\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"timestamp\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 1797103.764123963
+  },
+  {
+    "tool_name": "slack:add_reaction_to_an_item",
+    "original_name": "add_reaction_to_an_item",
+    "server": "slack",
+    "tool_description": "Adds a specified emoji reaction to an existing message in a Slack channel, identified by its timestamp; does not remove or retrieve reactions.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "ID of the channel where the message to add the reaction to was posted.\nExamples:\n  \"C1234567890\"\n  \"G0987654321\""
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the emoji to add as a reaction (e.g., 'thumbsup'). This is the emoji name without colons. For emojis with skin tone modifiers, append '::skin-tone-X' where X is a number from 2 to 6 (e.g., 'wave::skin-tone-3').\nExamples:\n  \"thumbsup\"\n  \"grinning\"\n  \"robot_face\"\n  \"wave::skin-tone-3\""
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Timestamp of the message to which the reaction will be added. This is a unique identifier for the message, typically a string representing a float value like '1234567890.123456'.\nExamples:\n  \"1234567890.123456\"\n  \"1609459200.000200\""
+        }
+      },
+      "required": [
+        "channel",
+        "name",
+        "timestamp"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "channel": "C1234567890",
+          "name": null,
+          "timestamp": "1234567890.123456"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "channel": "C1234567890",
+          "name": null,
+          "timestamp": "1234567890.123456"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool add_reaction_to_an_item: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"null\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Expected string, received null\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 1797112.301352008
+  },
+  {
+    "tool_name": "slack:add_reaction_to_an_item",
+    "original_name": "add_reaction_to_an_item",
+    "server": "slack",
+    "tool_description": "Adds a specified emoji reaction to an existing message in a Slack channel, identified by its timestamp; does not remove or retrieve reactions.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "ID of the channel where the message to add the reaction to was posted.\nExamples:\n  \"C1234567890\"\n  \"G0987654321\""
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the emoji to add as a reaction (e.g., 'thumbsup'). This is the emoji name without colons. For emojis with skin tone modifiers, append '::skin-tone-X' where X is a number from 2 to 6 (e.g., 'wave::skin-tone-3').\nExamples:\n  \"thumbsup\"\n  \"grinning\"\n  \"robot_face\"\n  \"wave::skin-tone-3\""
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Timestamp of the message to which the reaction will be added. This is a unique identifier for the message, typically a string representing a float value like '1234567890.123456'.\nExamples:\n  \"1234567890.123456\"\n  \"1609459200.000200\""
+        }
+      },
+      "required": [
+        "channel",
+        "name",
+        "timestamp"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "channel": "C1234567890",
+          "name": "thumbsup",
+          "timestamp": "invalid_timestamp"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "channel": "C1234567890",
+          "name": "thumbsup",
+          "timestamp": "invalid_timestamp"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"error\":\"channel_not_found\",\"ok\":false,\"response_metadata\":{\"warnings\":[\"missing_charset\"]},\"warning\":\"missing_charset\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "error": "channel_not_found",
+          "ok": false,
+          "response_metadata": {
+            "warnings": [
+              "missing_charset"
+            ]
+          },
+          "warning": "missing_charset"
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 1797121.483472291
+  }
+]

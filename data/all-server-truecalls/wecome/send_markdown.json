@@ -1,0 +1,50 @@
+[
+  {
+    "tool_name": "wecome:send_markdown",
+    "original_name": "send_markdown",
+    "server": "mcp-wecombot-server",
+    "tool_description": "Send a markdown message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "description": "Markdown content to send",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "content": "### test"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "content": "### test"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Markdown message sent successfully",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125184606.0
+  }
+]

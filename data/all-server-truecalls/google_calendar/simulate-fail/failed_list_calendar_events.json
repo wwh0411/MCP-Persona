@@ -1,0 +1,171 @@
+[
+  {
+    "tool_name": "google-calendar:list_calendar_events",
+    "original_name": "list_calendar_events",
+    "server": "mcp-google-calendar",
+    "tool_description": "Get events from a calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "startsAt": {
+          "type": "string",
+          "description": "The start date of the events. Format: YYYY-MM-DD"
+        },
+        "endsAt": {
+          "type": "string",
+          "description": "The end date of the events. Format: YYYY-MM-DD"
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "required": [
+        "calendarId",
+        "startsAt",
+        "endsAt"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604442.862035078
+  },
+  {
+    "tool_name": "google-calendar:list_calendar_events",
+    "original_name": "list_calendar_events",
+    "server": "mcp-google-calendar",
+    "tool_description": "Get events from a calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "startsAt": {
+          "type": "string",
+          "description": "The start date of the events. Format: YYYY-MM-DD"
+        },
+        "endsAt": {
+          "type": "string",
+          "description": "The end date of the events. Format: YYYY-MM-DD"
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "required": [
+        "calendarId",
+        "startsAt",
+        "endsAt"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "invalid_email_format",
+          "startsAt": "2025-11-01",
+          "endsAt": "2025-11-30"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "invalid_email_format",
+          "startsAt": "2025-11-01",
+          "endsAt": "2025-11-30"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604447.813634864
+  },
+  {
+    "tool_name": "google-calendar:list_calendar_events",
+    "original_name": "list_calendar_events",
+    "server": "mcp-google-calendar",
+    "tool_description": "Get events from a calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "startsAt": {
+          "type": "string",
+          "description": "The start date of the events. Format: YYYY-MM-DD"
+        },
+        "endsAt": {
+          "type": "string",
+          "description": "The end date of the events. Format: YYYY-MM-DD"
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "required": [
+        "calendarId",
+        "startsAt",
+        "endsAt"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "24-11-2025",
+          "endsAt": "30-11-2025"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "startsAt": "24-11-2025",
+          "endsAt": "30-11-2025"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604452.417375024
+  }
+]

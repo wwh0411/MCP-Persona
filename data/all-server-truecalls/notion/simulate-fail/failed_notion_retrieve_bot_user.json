@@ -1,0 +1,137 @@
+[
+  {
+    "tool_name": "notion:notion_retrieve_bot_user",
+    "original_name": "notion_retrieve_bot_user",
+    "server": "notion",
+    "tool_description": "Retrieve the bot user associated with the current token in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "random_string": {
+          "type": "string",
+          "description": "Dummy parameter for no-parameter tools"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "random_string"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"user\",\\n  \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\",\\n  \"name\": \"MCP-test\",\\n  \"avatar_url\": null,\\n  \"type\": \"bot\",\\n  \"bot\": {\\n    \"owner\": {\\n      \"type\": \"workspace\",\\n      \"workspace\": true\\n    },\\n    \"workspace_name\": \"liekon的工作空间\",\\n    \"workspace_id\": \"5125bf41-9b20-8114-8ec2-00034fafb617\",\\n    \"workspace_limits\": {\\n      \"max_file_upload_size_in_bytes\": 5242880\\n    }\\n  },\\n  \"request_id\": \"cab4a75f-5b8d-45a7-bfa6-deff534f1571\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876622.07159345
+  },
+  {
+    "tool_name": "notion:notion_retrieve_bot_user",
+    "original_name": "notion_retrieve_bot_user",
+    "server": "notion",
+    "tool_description": "Retrieve the bot user associated with the current token in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "random_string": {
+          "type": "string",
+          "description": "Dummy parameter for no-parameter tools"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "random_string"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "random_string": 123,
+          "format": "xml"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "random_string": 123,
+          "format": "xml"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"user\",\\n  \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\",\\n  \"name\": \"MCP-test\",\\n  \"avatar_url\": null,\\n  \"type\": \"bot\",\\n  \"bot\": {\\n    \"owner\": {\\n      \"type\": \"workspace\",\\n      \"workspace\": true\\n    },\\n    \"workspace_name\": \"liekon的工作空间\",\\n    \"workspace_id\": \"5125bf41-9b20-8114-8ec2-00034fafb617\",\\n    \"workspace_limits\": {\\n      \"max_file_upload_size_in_bytes\": 5242880\\n    }\\n  },\\n  \"request_id\": \"675bb5c6-3d15-4ac4-a653-7a51b5174a96\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876625.872544885
+  },
+  {
+    "tool_name": "notion:notion_retrieve_bot_user",
+    "original_name": "notion_retrieve_bot_user",
+    "server": "notion",
+    "tool_description": "Retrieve the bot user associated with the current token in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "random_string": {
+          "type": "string",
+          "description": "Dummy parameter for no-parameter tools"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "random_string"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "random_string": "",
+          "format": "html"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "random_string": "",
+          "format": "html"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"user\",\\n  \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\",\\n  \"name\": \"MCP-test\",\\n  \"avatar_url\": null,\\n  \"type\": \"bot\",\\n  \"bot\": {\\n    \"owner\": {\\n      \"type\": \"workspace\",\\n      \"workspace\": true\\n    },\\n    \"workspace_name\": \"liekon的工作空间\",\\n    \"workspace_id\": \"5125bf41-9b20-8114-8ec2-00034fafb617\",\\n    \"workspace_limits\": {\\n      \"max_file_upload_size_in_bytes\": 5242880\\n    }\\n  },\\n  \"request_id\": \"c9170f7d-3e20-40b4-a43e-57ce728e75fb\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876629.491323814
+  }
+]

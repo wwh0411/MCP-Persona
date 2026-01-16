@@ -1,0 +1,256 @@
+[
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendar_list",
+    "original_name": "calendar_v4_calendar_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Calendar management-Query the calendar list-Call this interface to page through and query the calendar list of the current identity (application or user)",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "page_size": {
+              "type": "number",
+              "description": "The maximum number of calendars to be returned for one request. The actual number of calendars returned may be less than this value, or it may be empty, and you can determine if there are more calendars based on the has_more field in the response body"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "sync_token": {
+              "type": "string",
+              "description": "Incremental synchronization mark, no need to fill in for the first request. When the page query ends (the returned value of page_token is empty), the interface will return the sync_token field. The next call can use this sync_token to incrementally obtain calendar change data"
+            }
+          },
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "params": {
+          "page_size": 50
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "params": {
+          "page_size": 50
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"calendar_list\":[{\"calendar_id\":\"feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn\",\"color\":-11034625,\"description\":\"\",\"permissions\":\"private\",\"role\":\"owner\",\"summary\":\"MCP-1\",\"summary_alias\":\"\",\"type\":\"primary\"}],\"has_more\":false,\"page_token\":\"\",\"sync_token\":\"ListCalendarsSyncToken_MgAGQ1yFzZoBAAAAAAAAAABpE_CwmK3AAQ==\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 1260.477243502
+  },
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendar_list",
+    "original_name": "calendar_v4_calendar_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Calendar management-Query the calendar list-Call this interface to page through and query the calendar list of the current identity (application or user)",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "page_size": {
+              "type": "number",
+              "description": "The maximum number of calendars to be returned for one request. The actual number of calendars returned may be less than this value, or it may be empty, and you can determine if there are more calendars based on the has_more field in the response body"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "sync_token": {
+              "type": "string",
+              "description": "Incremental synchronization mark, no need to fill in for the first request. When the page query ends (the returned value of page_token is empty), the interface will return the sync_token field. The next call can use this sync_token to incrementally obtain calendar change data"
+            }
+          },
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "params": {
+          "page_size": 500
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "params": {
+          "page_size": 500
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"calendar_list\":[{\"calendar_id\":\"feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn\",\"color\":-11034625,\"description\":\"\",\"permissions\":\"private\",\"role\":\"owner\",\"summary\":\"MCP-1\",\"summary_alias\":\"\",\"type\":\"primary\"}],\"has_more\":false,\"page_token\":\"\",\"sync_token\":\"ListCalendarsSyncToken_MgAGQ1yFzZoBAAAAAAAAAABpE_CwmK3AAQ==\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 2862.770919328
+  },
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendar_list",
+    "original_name": "calendar_v4_calendar_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Calendar management-Query the calendar list-Call this interface to page through and query the calendar list of the current identity (application or user)",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "page_size": {
+              "type": "number",
+              "description": "The maximum number of calendars to be returned for one request. The actual number of calendars returned may be less than this value, or it may be empty, and you can determine if there are more calendars based on the has_more field in the response body"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "sync_token": {
+              "type": "string",
+              "description": "Incremental synchronization mark, no need to fill in for the first request. When the page query ends (the returned value of page_token is empty), the interface will return the sync_token field. The next call can use this sync_token to incrementally obtain calendar change data"
+            }
+          },
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {}
+    },
+    "tool_call": {
+      "parameters_used": {},
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"calendar_list\":[{\"calendar_id\":\"feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn\",\"color\":-11034625,\"description\":\"\",\"permissions\":\"private\",\"role\":\"owner\",\"summary\":\"MCP-1\",\"summary_alias\":\"\",\"type\":\"primary\"}],\"has_more\":false,\"page_token\":\"\",\"sync_token\":\"ListCalendarsSyncToken_MgAGQ1yFzZoBAAAAAAAAAABpE_CwmK3AAQ==\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 2964.921288202
+  },
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendar_list",
+    "original_name": "calendar_v4_calendar_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Calendar management-Query the calendar list-Call this interface to page through and query the calendar list of the current identity (application or user)",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "page_size": {
+              "type": "number",
+              "description": "The maximum number of calendars to be returned for one request. The actual number of calendars returned may be less than this value, or it may be empty, and you can determine if there are more calendars based on the has_more field in the response body"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "sync_token": {
+              "type": "string",
+              "description": "Incremental synchronization mark, no need to fill in for the first request. When the page query ends (the returned value of page_token is empty), the interface will return the sync_token field. The next call can use this sync_token to incrementally obtain calendar change data"
+            }
+          },
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "params": {
+          "page_size": 500,
+          "sync_token": "ListCalendarsSyncToken_MgAGQ1yFzZoBAAAAAAAAAABpE_CwmK3AAQ=="
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "params": {
+          "page_size": 500,
+          "sync_token": "ListCalendarsSyncToken_MgAGQ1yFzZoBAAAAAAAAAABpE_CwmK3AAQ=="
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"page_token\":\"\",\"sync_token\":\"ListCalendarsSyncToken_MgAGQ1yFzZoBAAAAAAAAAABpE_CwmK3AAQ==\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 2980.769570931
+  }
+]

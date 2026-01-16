@@ -1,0 +1,169 @@
+[
+  {
+    "tool_name": "universal-email:setup_email_account",
+    "original_name": "setup_email_account",
+    "server": "universal-email",
+    "tool_description": "设置邮箱账号（自动识别邮箱类型并配置服务器）",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "邮箱地址（如 user@qq.com）"
+        },
+        "password": {
+          "type": "string",
+          "description": "邮箱密码或授权码"
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "qq",
+            "163",
+            "gmail",
+            "outlook",
+            "exmail",
+            "aliyun",
+            "sina",
+            "sohu"
+          ],
+          "description": "邮箱提供商（可选，不填写则自动识别）"
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text=\"❌ 邮箱设置失败: Cannot read properties of undefined (reading 'split')\", annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 939603.021269697
+  },
+  {
+    "tool_name": "universal-email:setup_email_account",
+    "original_name": "setup_email_account",
+    "server": "universal-email",
+    "tool_description": "设置邮箱账号（自动识别邮箱类型并配置服务器）",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "邮箱地址（如 user@qq.com）"
+        },
+        "password": {
+          "type": "string",
+          "description": "邮箱密码或授权码"
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "qq",
+            "163",
+            "gmail",
+            "outlook",
+            "exmail",
+            "aliyun",
+            "sina",
+            "sohu"
+          ],
+          "description": "邮箱提供商（可选，不填写则自动识别）"
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "email": "invalid-email-format",
+          "password": null
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "email": "invalid-email-format",
+          "password": null
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='❌ 无法识别邮箱类型: invalid-email-format\\n\\n支持的邮箱类型请使用 list_supported_providers 查看，或手动指定 provider 参数。', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 939657.766863197
+  },
+  {
+    "tool_name": "universal-email:setup_email_account",
+    "original_name": "setup_email_account",
+    "server": "universal-email",
+    "tool_description": "设置邮箱账号（自动识别邮箱类型并配置服务器）",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "邮箱地址（如 user@qq.com）"
+        },
+        "password": {
+          "type": "string",
+          "description": "邮箱密码或授权码"
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "qq",
+            "163",
+            "gmail",
+            "outlook",
+            "exmail",
+            "aliyun",
+            "sina",
+            "sohu"
+          ],
+          "description": "邮箱提供商（可选，不填写则自动识别）"
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "email": "user@example.com",
+          "password": "password123",
+          "provider": "yahoo"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "email": "user@example.com",
+          "password": "password123",
+          "provider": "yahoo"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='❌ 邮箱设置失败: 不支持的邮箱类型: yahoo', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 939660.34505355
+  }
+]

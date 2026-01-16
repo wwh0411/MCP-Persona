@@ -1,0 +1,17 @@
+{
+    "mcpServers": {
+        "weather360": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@smithery/cli@latest",
+                "run",
+                "@musabz360/weather360",
+                "--key",
+                "f8d282b4-ce81-437f-971a-2abd78abc37a"
+            ],
+            "mcp_list_name": "Weather360 Server",
+            "mcp_list_description": "Provide real-time weather data and forecasts through a simple API interface. Enable applications to access comprehensive weather information seamlessly. Enhance user experience with accurate and timely weather updates."
+        }
+    }
+}

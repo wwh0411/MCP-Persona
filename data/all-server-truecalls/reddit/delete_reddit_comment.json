@@ -1,0 +1,54 @@
+[
+  {
+    "tool_name": "reddit:delete_reddit_comment",
+    "original_name": "delete_reddit_comment",
+    "server": "reddit",
+    "tool_description": "Deletes a Reddit comment, identified by its fullname ID, if it was authored by the authenticated user.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The full 'thing ID' (fullname, e.g., 't1_c0s4w1c') of the comment to delete; typically starts with 't1_'.\nExample: \"t1_c0s4w1c\""
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "id": "t1_nqz417r"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "id": "t1_nqz417r"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127085302.0
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "tool_name": "notion:notion_retrieve_block",
+    "original_name": "notion_retrieve_block",
+    "server": "notion",
+    "tool_description": "Retrieve a block from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\"error\":\"Missing required argument: block_id\"}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876548.902873972
+  },
+  {
+    "tool_name": "notion:notion_retrieve_block",
+    "original_name": "notion_retrieve_block",
+    "server": "notion",
+    "tool_description": "Retrieve a block from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "invalid-uuid-format",
+          "format": "xml"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "invalid-uuid-format",
+          "format": "xml"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 400,\\n  \"code\": \"validation_error\",\\n  \"message\": \"path failed validation: path.block_id should be a valid uuid, instead was `\\\\\"invalid-uuid-format\\\\\"`.\",\\n  \"request_id\": \"0514dbf6-33c1-4eb7-8e29-07f143efe7cc\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876552.341268668
+  },
+  {
+    "tool_name": "notion:notion_retrieve_block",
+    "original_name": "notion_retrieve_block",
+    "server": "notion",
+    "tool_description": "Retrieve a block from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "12345678-1234-1234-1234-1234567890ab",
+          "format": "xml"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "12345678-1234-1234-1234-1234567890ab",
+          "format": "xml"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 400,\\n  \"code\": \"validation_error\",\\n  \"message\": \"path failed validation: path.block_id should be a valid uuid, instead was `\\\\\"12345678-1234-1234-1234-1234567890ab\\\\\"`.\",\\n  \"request_id\": \"48c9a51f-06d2-4da7-9a9b-45044ad571a0\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876557.351731408
+  }
+]

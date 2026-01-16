@@ -1,0 +1,281 @@
+[
+  {
+    "tool_name": "google-calendar:edit_calendar_event",
+    "original_name": "edit_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Edit a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604480.811014366
+  },
+  {
+    "tool_name": "google-calendar:edit_calendar_event",
+    "original_name": "edit_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Edit a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "eventId": "invalid-uuid",
+          "event": {
+            "summary": "Event with Invalid Dates",
+            "description": "This event has an invalid date range.",
+            "start": "2025-11-05",
+            "end": "2025-11-04",
+            "colorId": "5"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "eventId": "invalid-uuid",
+          "event": {
+            "summary": "Event with Invalid Dates",
+            "description": "This event has an invalid date range.",
+            "start": "2025-11-05",
+            "end": "2025-11-04",
+            "colorId": "5"
+          }
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604487.055093789
+  },
+  {
+    "tool_name": "google-calendar:edit_calendar_event",
+    "original_name": "edit_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Edit a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "eventId": "d94jjn8cbdq2oq1374pnk9suf4",
+          "event": {
+            "summary": 12345,
+            "description": "This is a valid description",
+            "start": "2025-11-01",
+            "end": "2025-11-01",
+            "anyoneCanAddSelf": "yes",
+            "colorId": "blue"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "eventId": "d94jjn8cbdq2oq1374pnk9suf4",
+          "event": {
+            "summary": 12345,
+            "description": "This is a valid description",
+            "start": "2025-11-01",
+            "end": "2025-11-01",
+            "anyoneCanAddSelf": "yes",
+            "colorId": "blue"
+          }
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604492.925870909
+  }
+]

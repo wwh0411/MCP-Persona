@@ -1,0 +1,127 @@
+[
+  {
+    "tool_name": "instagram:list_all_messages",
+    "original_name": "list_all_messages",
+    "server": "instagram",
+    "tool_description": "List all messages from a specific instagram dm conversation.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "after": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Cursor for pagination"
+        },
+        "conversation_id": {
+          "type": "string",
+          "description": "Conversation ID"
+        },
+        "graph_api_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Graph Api Version",
+          "default": "v21.0"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Limit",
+          "default": 25
+        }
+      },
+      "required": [
+        "conversation_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "conversation_id": "aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3NDAyMDc3NzQxMDk3"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "conversation_id": "aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3NDAyMDc3NzQxMDk3"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"data\":[{\"attachments\":null,\"created_time\":\"2025-12-10T11:58:41+0000\",\"from_\":{\"id\":\"880870964381458\",\"username\":\"mcp_persona2\"},\"id\":\"aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDc5NjIzNjEzNTc3OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI3NjAxNzQwMjA3Nzc0MTA5NzozMjU2NTI5MDI1MjU2Mzg3OTkyODg4MTUyMzk1NTA3MzAyNAZDZD\",\"message\":\"Hi\",\"to\":{\"data\":[{\"id\":\"17841479623613577\",\"username\":\"mcpliekon\"}]}},{\"attachments\":null,\"created_time\":\"2025-12-10T11:58:34+0000\",\"from_\":{\"id\":\"17841479623613577\",\"username\":\"mcpliekon\"},\"id\":\"aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDc5NjIzNjEzNTc3OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI3NjAxNzQwMjA3Nzc0MTA5NzozMjU2NTI5MDExNzM0NzE2MTM4NjUxMDE4MTQzMDQ2MDQxNgZDZD\",\"message\":\"hi\",\"to\":{\"data\":[{\"id\":\"880870964381458\",\"username\":\"mcp_persona2\"}]}}],\"paging\":{\"cursors\":{\"after\":\"ZAXlKamRYSnpiM0lpT2lJek1qVTJOVEk1TURFeE56TTBOekUyTVRNNE5qVXhNREU0TVRRek1EUTJNRFF4TmlKOQZDZD\"},\"next\":\"https://graph.instagram.com/v21.0/aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3NDAyMDc3NzQxMDk3/messages?fields=id%2Cfrom%2Cto%2Cmessage%2Ccreated_time%2Cattachments&access_token=IGAANIBn24qVBBZAFlXeFAwWGRGdll5NFF6YzF1VXFmVXlfRjk3NzhBc2ZA0MVRWUWoxWktRVlBQblBieHE1TDNEQzByb1pibllyeEtuSEg2c0F4VlVSOFJ6VEktbnByMnQwZAHlaQmp3UGw5QWJqOFREV3NB&limit=25&after=ZAXlKamRYSnpiM0lpT2lJek1qVTJOVEk1TURFeE56TTBOekUyTVRNNE5qVXhNREU0TVRRek1EUTJNRFF4TmlKOQZDZD\"}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "data": [
+            {
+              "attachments": null,
+              "created_time": "2025-12-10T11:58:41+0000",
+              "from_": {
+                "id": "880870964381458",
+                "username": "mcp_persona2"
+              },
+              "id": "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDc5NjIzNjEzNTc3OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI3NjAxNzQwMjA3Nzc0MTA5NzozMjU2NTI5MDI1MjU2Mzg3OTkyODg4MTUyMzk1NTA3MzAyNAZDZD",
+              "message": "Hi",
+              "to": {
+                "data": [
+                  {
+                    "id": "17841479623613577",
+                    "username": "mcpliekon"
+                  }
+                ]
+              }
+            },
+            {
+              "attachments": null,
+              "created_time": "2025-12-10T11:58:34+0000",
+              "from_": {
+                "id": "17841479623613577",
+                "username": "mcpliekon"
+              },
+              "id": "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDc5NjIzNjEzNTc3OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI3NjAxNzQwMjA3Nzc0MTA5NzozMjU2NTI5MDExNzM0NzE2MTM4NjUxMDE4MTQzMDQ2MDQxNgZDZD",
+              "message": "hi",
+              "to": {
+                "data": [
+                  {
+                    "id": "880870964381458",
+                    "username": "mcp_persona2"
+                  }
+                ]
+              }
+            }
+          ],
+          "paging": {
+            "cursors": {
+              "after": "ZAXlKamRYSnpiM0lpT2lJek1qVTJOVEk1TURFeE56TTBOekUyTVRNNE5qVXhNREU0TVRRek1EUTJNRFF4TmlKOQZDZD"
+            },
+            "next": "https://graph.instagram.com/v21.0/aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3NDAyMDc3NzQxMDk3/messages?fields=id%2Cfrom%2Cto%2Cmessage%2Ccreated_time%2Cattachments&access_token=IGAANIBn24qVBBZAFlXeFAwWGRGdll5NFF6YzF1VXFmVXlfRjk3NzhBc2ZA0MVRWUWoxWktRVlBQblBieHE1TDNEQzByb1pibllyeEtuSEg2c0F4VlVSOFJ6VEktbnByMnQwZAHlaQmp3UGw5QWJqOFREV3NB&limit=25&after=ZAXlKamRYSnpiM0lpT2lJek1qVTJOVEk1TURFeE56TTBOekUyTVRNNE5qVXhNREU0TVRRek1EUTJNRFF4TmlKOQZDZD"
+          }
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251211144559.0
+  }
+]

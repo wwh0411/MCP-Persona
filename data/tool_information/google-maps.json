@@ -1,0 +1,220 @@
+{
+  "google-maps:maps_geocode": {
+    "name": "maps_geocode",
+    "original_name": "maps_geocode",
+    "server": "google-maps",
+    "description": "Convert an address into geographic coordinates",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The address to geocode"
+        }
+      },
+      "required": [
+        "address"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "google-maps:maps_reverse_geocode": {
+    "name": "maps_reverse_geocode",
+    "original_name": "maps_reverse_geocode",
+    "server": "google-maps",
+    "description": "Convert coordinates into an address",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number",
+          "description": "Latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude coordinate"
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "google-maps:maps_search_places": {
+    "name": "maps_search_places",
+    "original_name": "maps_search_places",
+    "server": "google-maps",
+    "description": "Search for places using Google Places API",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Search query"
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "latitude",
+            "longitude"
+          ],
+          "additionalProperties": false,
+          "description": "Optional center point for the search"
+        },
+        "radius": {
+          "type": "number",
+          "description": "Search radius in meters (max 50000)"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "google-maps:maps_place_details": {
+    "name": "maps_place_details",
+    "original_name": "maps_place_details",
+    "server": "google-maps",
+    "description": "Get detailed information about a specific place",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "place_id": {
+          "type": "string",
+          "description": "The place ID to get details for"
+        }
+      },
+      "required": [
+        "place_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "google-maps:maps_distance_matrix": {
+    "name": "maps_distance_matrix",
+    "original_name": "maps_distance_matrix",
+    "server": "google-maps",
+    "description": "Calculate travel distance and time for multiple origins and destinations",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "origins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Array of origin addresses or coordinates"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Array of destination addresses or coordinates"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "driving",
+            "walking",
+            "bicycling",
+            "transit"
+          ],
+          "description": "Travel mode"
+        }
+      },
+      "required": [
+        "origins",
+        "destinations"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "google-maps:maps_elevation": {
+    "name": "maps_elevation",
+    "original_name": "maps_elevation",
+    "server": "google-maps",
+    "description": "Get elevation data for locations on the earth",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "latitude",
+              "longitude"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Array of locations to get elevation for"
+        }
+      },
+      "required": [
+        "locations"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "google-maps:maps_directions": {
+    "name": "maps_directions",
+    "original_name": "maps_directions",
+    "server": "google-maps",
+    "description": "Get directions between two points",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "description": "Starting point address or coordinates"
+        },
+        "destination": {
+          "type": "string",
+          "description": "Ending point address or coordinates"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "driving",
+            "walking",
+            "bicycling",
+            "transit"
+          ],
+          "description": "Travel mode"
+        }
+      },
+      "required": [
+        "origin",
+        "destination"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  }
+}

@@ -1,0 +1,156 @@
+[
+  {
+    "tool_name": "xiaohongshu:post_comment_to_feed",
+    "original_name": "post_comment_to_feed",
+    "server": "xiaohongshu",
+    "tool_description": "发表评论到小红书笔记",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token",
+        "content"
+      ],
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "评论内容"
+        },
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: required: missing properties: [\"feed_id\" \"xsec_token\" \"content\"]'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782130.655730532
+  },
+  {
+    "tool_name": "xiaohongshu:post_comment_to_feed",
+    "original_name": "post_comment_to_feed",
+    "server": "xiaohongshu",
+    "tool_description": "发表评论到小红书笔记",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token",
+        "content"
+      ],
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "评论内容"
+        },
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": "",
+          "xsec_token": "invalid_token_format",
+          "content": 12345
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": "",
+          "xsec_token": "invalid_token_format",
+          "content": 12345
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: validating /properties/content: type: 12345 has type \"integer\", want \"string\"'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782133.609515886
+  },
+  {
+    "tool_name": "xiaohongshu:post_comment_to_feed",
+    "original_name": "post_comment_to_feed",
+    "server": "xiaohongshu",
+    "tool_description": "发表评论到小红书笔记",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token",
+        "content"
+      ],
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "评论内容"
+        },
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": "invalid_feed_id_format",
+          "xsec_token": null,
+          "content": ""
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": "invalid_feed_id_format",
+          "xsec_token": null,
+          "content": ""
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: validating /properties/xsec_token: type: <invalid reflect.Value> has type \"null\", want \"string\"'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782136.063603102
+  }
+]

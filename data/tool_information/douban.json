@@ -1,0 +1,141 @@
+{
+  "douban-mcp:search-book": {
+    "name": "search-book",
+    "original_name": "search-book",
+    "server": "douban-mcp",
+    "description": "Search books from Douban, either by ISBN or by query string. Returns book details including title, author, rating, and publication information.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "Query string to search for books, e.g. \"python\""
+        },
+        "isbn": {
+          "type": "string",
+          "description": "ISBN number to look up a specific book, e.g. \"9787501524044\""
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "douban-mcp:search-movie": {
+    "name": "search-movie",
+    "original_name": "search-movie",
+    "server": "douban-mcp",
+    "description": "Search movies from Douban by query string. Returns movie details including title, rating, and popularity metrics.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "Query string to search for movies, e.g. \"Inception\""
+        }
+      },
+      "required": [
+        "q"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "douban-mcp:get-movie-reviews": {
+    "name": "get-movie-reviews",
+    "original_name": "get-movie-reviews",
+    "server": "douban-mcp",
+    "description": "Get reviews for a specific movie from Douban. Returns a list of user reviews with ratings and comments.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Douban movie ID, e.g. \"1234567890\""
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "douban-mcp:browse": {
+    "name": "browse",
+    "original_name": "browse",
+    "server": "douban-mcp",
+    "description": "Open Douban book/movie detail page in your default browser. Opens a new browser window to view the complete information.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Douban item ID, e.g. \"1234567890\""
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "book",
+            "movie"
+          ],
+          "default": "book",
+          "description": "Item type: book or movie"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "douban-mcp:list-group-topics": {
+    "name": "list-group-topics",
+    "original_name": "list-group-topics",
+    "server": "douban-mcp",
+    "description": "List Douban group topics with optional filtering by tags and date. Returns a table of topics with dates, tags, and titles.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "default": "732764",
+          "description": "Douban group ID, default: 732764 (Douban movie discussion group)"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Filter topics by tags, e.g. [\"python\"]"
+        },
+        "from_date": {
+          "type": "string",
+          "description": "Filter topics from this date onward, e.g. \"2024-01-01\""
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "douban-mcp:get-group-topic-detail": {
+    "name": "get-group-topic-detail",
+    "original_name": "get-group-topic-detail",
+    "server": "douban-mcp",
+    "description": "Get detailed information about a specific Douban group topic. Returns the topic content, title, and metadata.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Douban group topic ID, e.g. \"1234567890\""
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  }
+}

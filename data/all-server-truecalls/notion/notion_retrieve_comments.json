@@ -1,0 +1,71 @@
+[
+  {
+    "tool_name": "notion:notion_retrieve_comments",
+    "original_name": "notion_retrieve_comments",
+    "server": "notion",
+    "tool_description": "Retrieve a list of unresolved comments from a Notion page or block. Requires the integration to have 'read comment' capabilities.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block or page whose comments you want to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "If supplied, returns a page of results starting after the cursor."
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of comments to retrieve (max 100)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "page_size": 50,
+          "format": "markdown"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "page_size": 50,
+          "format": "markdown"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"list\",\n  \"results\": [\n    {\n      \"object\": \"comment\",\n      \"id\": \"2c25bf41-9b20-814e-9050-001df04792e5\",\n      \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\n      },\n      \"discussion_id\": \"2c25bf41-9b20-8133-b401-001c8a7b64a8\",\n      \"created_time\": \"2025-12-07T12:41:00.000Z\",\n      \"last_edited_time\": \"2025-12-07T12:41:00.000Z\",\n      \"created_by\": {\n        \"object\": \"user\",\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\n      },\n      \"rich_text\": [\n        {\n          \"type\": \"text\",\n          \"text\": {\n            \"content\": \"你好！@\",\n            \"link\": null\n          },\n          \"annotations\": {\n            \"bold\": false,\n            \"italic\": false,\n            \"strikethrough\": false,\n            \"underline\": false,\n            \"code\": false,\n            \"color\": \"default\"\n          },\n          \"plain_text\": \"你好！@\",\n          \"href\": null\n        },\n        {\n          \"type\": \"mention\",\n          \"mention\": {\n            \"type\": \"user\",\n            \"user\": {\n              \"object\": \"user\",\n              \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\",\n              \"name\": \" liekon\",\n              \"avatar_url\": \"https://lh3.googleusercontent.com/a/ACg8ocILCkT_jmxpIdxDqER3YtoUrln1u-s-WSzHR4TQyJXjAv0V4g=s100\",\n              \"type\": \"person\",\n              \"person\": {\n                \"email\": \"liekonmcp@gmail.com\"\n              }\n            }\n          },\n          \"annotations\": {\n            \"bold\": false,\n            \"italic\": false,\n            \"strikethrough\": false,\n            \"underline\": false,\n            \"code\": false,\n            \"color\": \"default\"\n          },\n          \"plain_text\": \"@ liekon\",\n          \"href\": null\n        },\n        {\n          \"type\": \"text\",\n          \"text\": {\n            \"content\": \" 我对这个项目很感兴趣！\",\n            \"link\": null\n          },\n          \"annotations\": {\n            \"bold\": false,\n            \"italic\": false,\n            \"strikethrough\": false,\n            \"underline\": false,\n            \"code\": false,\n            \"color\": \"default\"\n          },\n          \"plain_text\": \" 我对这个项目很感兴趣！\",\n          \"href\": null\n        }\n      ],\n      \"display_name\": {\n        \"type\": \"integration\",\n        \"resolved_name\": \"MCP-test\"\n      }\n    }\n  ],\n  \"next_cursor\": null,\n  \"has_more\": false,\n  \"type\": \"comment\",\n  \"comment\": {},\n  \"request_id\": \"5a61d2ef-0980-4112-9616-17c1e35656ce\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251207204316.0
+  }
+]

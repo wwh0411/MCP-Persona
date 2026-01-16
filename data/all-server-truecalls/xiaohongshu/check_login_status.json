@@ -1,0 +1,212 @@
+[
+  {
+    "tool_name": "xiaohongshu:check_login_status",
+    "original_name": "check_login_status",
+    "server": "xiaohongshu",
+    "tool_description": "检查小红书登录状态",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "✅ 已登录\n用户名: xiaohongshu-mcp\n\n你可以使用其他功能了。"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123195241.0
+  },
+  {
+    "tool_name": "xiaohongshu:check_login_status",
+    "original_name": "check_login_status",
+    "server": "xiaohongshu",
+    "tool_description": "检查小红书登录状态",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "✅ 已登录\n用户名: xiaohongshu-mcp\n\n你可以使用其他功能了。"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123201031.0
+  },
+  {
+    "tool_name": "xiaohongshu:check_login_status",
+    "original_name": "check_login_status",
+    "server": "xiaohongshu",
+    "tool_description": "检查小红书登录状态",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "✅ 已登录\n用户名: xiaohongshu-mcp\n\n你可以使用其他功能了。"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123201038.0
+  },
+  {
+    "tool_name": "xiaohongshu:check_login_status",
+    "original_name": "check_login_status",
+    "server": "xiaohongshu",
+    "tool_description": "检查小红书登录状态",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "✅ 已登录\n用户名: xiaohongshu-mcp\n\n你可以使用其他功能了。"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123201044.0
+  },
+  {
+    "tool_name": "xiaohongshu:check_login_status",
+    "original_name": "check_login_status",
+    "server": "xiaohongshu",
+    "tool_description": "检查小红书登录状态",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "✅ 已登录\n用户名: xiaohongshu-mcp\n\n你可以使用其他功能了。"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123210258.0
+  },
+  {
+    "tool_name": "xiaohongshu:check_login_status",
+    "original_name": "check_login_status",
+    "server": "xiaohongshu",
+    "tool_description": "检查小红书登录状态",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "✅ 已登录\n用户名: xiaohongshu-mcp\n\n你可以使用其他功能了。"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123210307.0
+  },
+  {
+    "tool_name": "xiaohongshu:check_login_status",
+    "original_name": "check_login_status",
+    "server": "xiaohongshu",
+    "tool_description": "检查小红书登录状态",
+    "input_schema": {
+      "type": "object"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "✅ 已登录\n用户名: xiaohongshu-mcp\n\n你可以使用其他功能了。"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123210314.0
+  }
+]

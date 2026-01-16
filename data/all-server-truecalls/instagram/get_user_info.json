@@ -1,0 +1,67 @@
+[
+  {
+    "tool_name": "instagram:get_user_info",
+    "original_name": "get_user_info",
+    "server": "instagram",
+    "tool_description": "Get instagram user info including profile details and statistics.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "graph_api_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Graph Api Version",
+          "default": "v21.0"
+        },
+        "ig_user_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Instagram Business Account ID (optional, defaults to current user)"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"account_type\":\"BUSINESS\",\"biography\":null,\"followers_count\":2,\"follows_count\":2,\"id\":\"26379602498295365\",\"media_count\":2,\"profile_picture_url\":\"https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/590409878_17842373988654121_4322796424492061532_n.jpg?stp=dst-jpg_s206x206_tt6&_nc_cat=107&ccb=7-5&_nc_sid=bf7eb4&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy44MTAuQzMifQ%3D%3D&_nc_ohc=LMnsy8_jpR0Q7kNvwFNvAl5&_nc_oc=AdkU_j8TtrokEm3ceppMaaTG1MSvRdnA1t8q3tgh_RpdS6YU293qcdHUggE5OwK1sdM&_nc_zt=24&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AP4hL3IEAAAA&_nc_gid=l3HzhjhzQWeF7439Wh-n5A&_nc_tpa=Q5bMBQEdhXv67d3G4JvnMuC3IL6OVU9mJfeSXQ40M4IQS-gxxZoirUKIba9yoIAbQUTNio_k4OxNjge1&oh=00_AfnlOJl_yE06wZGWzsw1hEgz-DdFT5vUxtdhUYhi9ySrDA&oe=694031BA\",\"username\":\"mcpliekon\",\"website\":null}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "account_type": "BUSINESS",
+          "biography": null,
+          "followers_count": 2,
+          "follows_count": 2,
+          "id": "26379602498295365",
+          "media_count": 2,
+          "profile_picture_url": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/590409878_17842373988654121_4322796424492061532_n.jpg?stp=dst-jpg_s206x206_tt6&_nc_cat=107&ccb=7-5&_nc_sid=bf7eb4&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy44MTAuQzMifQ%3D%3D&_nc_ohc=LMnsy8_jpR0Q7kNvwFNvAl5&_nc_oc=AdkU_j8TtrokEm3ceppMaaTG1MSvRdnA1t8q3tgh_RpdS6YU293qcdHUggE5OwK1sdM&_nc_zt=24&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AP4hL3IEAAAA&_nc_gid=l3HzhjhzQWeF7439Wh-n5A&_nc_tpa=Q5bMBQEdhXv67d3G4JvnMuC3IL6OVU9mJfeSXQ40M4IQS-gxxZoirUKIba9yoIAbQUTNio_k4OxNjge1&oh=00_AfnlOJl_yE06wZGWzsw1hEgz-DdFT5vUxtdhUYhi9ySrDA&oe=694031BA",
+          "username": "mcpliekon",
+          "website": null
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251211150808.0
+  }
+]

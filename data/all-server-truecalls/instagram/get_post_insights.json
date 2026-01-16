@@ -1,0 +1,74 @@
+[
+  {
+    "tool_name": "instagram:get_post_insights",
+    "original_name": "get_post_insights",
+    "server": "instagram",
+    "tool_description": "Get instagram post insights/analytics (impressions, reach, engagement, etc.).",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "graph_api_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Graph Api Version",
+          "default": "v21.0"
+        },
+        "ig_post_id": {
+          "type": "string",
+          "description": "Instagram Post ID"
+        },
+        "metric": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Metrics to retrieve for the media"
+        }
+      },
+      "required": [
+        "ig_post_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "ig_post_id": "18092790118904458"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "ig_post_id": "18092790118904458"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {},
+        "isError": false
+      }
+    },
+    "timestamp": 20251211155839.0
+  }
+]

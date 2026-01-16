@@ -1,0 +1,211 @@
+{
+  "financial-research-mcp-server:get_stock_summary": {
+    "name": "get_stock_summary",
+    "original_name": "get_stock_summary",
+    "server": "financial-research-mcp-server",
+    "description": "Get a basic stock summary using Yahoo Finance.",
+    "input_schema": {
+      "properties": {
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "title": "get_stock_summaryArguments",
+      "type": "object"
+    }
+  },
+  "financial-research-mcp-server:get_sec_filings": {
+    "name": "get_sec_filings",
+    "original_name": "get_sec_filings",
+    "server": "financial-research-mcp-server",
+    "description": "Get recent SEC filings for a ticker.",
+    "input_schema": {
+      "properties": {
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "title": "get_sec_filingsArguments",
+      "type": "object"
+    }
+  },
+  "financial-research-mcp-server:get_analyst_targets": {
+    "name": "get_analyst_targets",
+    "original_name": "get_analyst_targets",
+    "server": "financial-research-mcp-server",
+    "description": "Get analyst price targets for a ticker.",
+    "input_schema": {
+      "properties": {
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "title": "get_analyst_targetsArguments",
+      "type": "object"
+    }
+  },
+  "financial-research-mcp-server:get_recommendations": {
+    "name": "get_recommendations",
+    "original_name": "get_recommendations",
+    "server": "financial-research-mcp-server",
+    "description": "Get analyst recommendations for a ticker.",
+    "input_schema": {
+      "properties": {
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "title": "get_recommendationsArguments",
+      "type": "object"
+    }
+  },
+  "financial-research-mcp-server:get_dividends": {
+    "name": "get_dividends",
+    "original_name": "get_dividends",
+    "server": "financial-research-mcp-server",
+    "description": "Get dividend history for a ticker.",
+    "input_schema": {
+      "properties": {
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "title": "get_dividendsArguments",
+      "type": "object"
+    }
+  },
+  "financial-research-mcp-server:get_splits": {
+    "name": "get_splits",
+    "original_name": "get_splits",
+    "server": "financial-research-mcp-server",
+    "description": "Get stock split history for a ticker.",
+    "input_schema": {
+      "properties": {
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "title": "get_splitsArguments",
+      "type": "object"
+    }
+  },
+  "financial-research-mcp-server:get_institutional_holders": {
+    "name": "get_institutional_holders",
+    "original_name": "get_institutional_holders",
+    "server": "financial-research-mcp-server",
+    "description": "Get institutional holders for a ticker.",
+    "input_schema": {
+      "properties": {
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "title": "get_institutional_holdersArguments",
+      "type": "object"
+    }
+  },
+  "financial-research-mcp-server:get_insider_transactions": {
+    "name": "get_insider_transactions",
+    "original_name": "get_insider_transactions",
+    "server": "financial-research-mcp-server",
+    "description": "Get insider transactions for a ticker.",
+    "input_schema": {
+      "properties": {
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "title": "get_insider_transactionsArguments",
+      "type": "object"
+    }
+  },
+  "financial-research-mcp-server:get_sector_info": {
+    "name": "get_sector_info",
+    "original_name": "get_sector_info",
+    "server": "financial-research-mcp-server",
+    "description": "Get sector and industry information for a ticker.",
+    "input_schema": {
+      "properties": {
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "title": "get_sector_infoArguments",
+      "type": "object"
+    }
+  },
+  "financial-research-mcp-server:get_financial_statements": {
+    "name": "get_financial_statements",
+    "original_name": "get_financial_statements",
+    "server": "financial-research-mcp-server",
+    "description": "Get balance sheet, income statement, and cashflow for a ticker.",
+    "input_schema": {
+      "properties": {
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "title": "get_financial_statementsArguments",
+      "type": "object"
+    }
+  },
+  "financial-research-mcp-server:summarize_filing": {
+    "name": "summarize_filing",
+    "original_name": "summarize_filing",
+    "server": "financial-research-mcp-server",
+    "description": "Fetches an SEC filing from a URL, extracts main content using BSHTMLLoader, and summarizes the key points.",
+    "input_schema": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "summarize_filingArguments",
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+    "mcpServers": {
+      "google-maps": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@smithery/cli@latest",
+          "run",
+          "@smithery-ai/google-maps",
+          "--key",
+          "651f3bdb-e2bd-4e98-847b-0631f0bb9159",
+          "--profile",
+          "healthy-damselfly-p0wQCt"
+        ],
+        "HTTP_PROXY": "http://127.0.0.1:7890",
+        "HTTPS_PROXY": "http://127.0.0.1:7890"
+      }
+    }
+}

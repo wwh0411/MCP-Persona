@@ -1,0 +1,149 @@
+[
+  {
+    "tool_name": "xiaohongshu:favorite_feed",
+    "original_name": "favorite_feed",
+    "server": "xiaohongshu",
+    "tool_description": "收藏指定笔记或取消收藏（如已收藏将跳过收藏，如未收藏将跳过取消收藏）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "unfavorite": {
+          "type": "boolean",
+          "description": "是否取消收藏，true为取消收藏，false或未设置则为收藏"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: required: missing properties: [\"feed_id\" \"xsec_token\"]'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782137.076883897
+  },
+  {
+    "tool_name": "xiaohongshu:favorite_feed",
+    "original_name": "favorite_feed",
+    "server": "xiaohongshu",
+    "tool_description": "收藏指定笔记或取消收藏（如已收藏将跳过收藏，如未收藏将跳过取消收藏）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "unfavorite": {
+          "type": "boolean",
+          "description": "是否取消收藏，true为取消收藏，false或未设置则为收藏"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": 123456,
+          "xsec_token": "invalid_token"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": 123456,
+          "xsec_token": "invalid_token"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: validating /properties/feed_id: type: 123456 has type \"integer\", want \"string\"'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782139.412830988
+  },
+  {
+    "tool_name": "xiaohongshu:favorite_feed",
+    "original_name": "favorite_feed",
+    "server": "xiaohongshu",
+    "tool_description": "收藏指定笔记或取消收藏（如已收藏将跳过收藏，如未收藏将跳过取消收藏）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "unfavorite": {
+          "type": "boolean",
+          "description": "是否取消收藏，true为取消收藏，false或未设置则为收藏"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": "invalid-feed-id-format",
+          "xsec_token": "ABh1ohuXMlyGeTdddW50cBXMWv_navbx0EK-xLO4sBHa8="
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": "invalid-feed-id-format",
+          "xsec_token": "ABh1ohuXMlyGeTdddW50cBXMWv_navbx0EK-xLO4sBHa8="
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "",
+        "isError": true
+      }
+    },
+    "timestamp": 1782172.495320022
+  }
+]

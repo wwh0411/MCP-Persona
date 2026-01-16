@@ -1,0 +1,165 @@
+[
+  {
+    "tool_name": "notion:notion_retrieve_comments",
+    "original_name": "notion_retrieve_comments",
+    "server": "notion",
+    "tool_description": "Retrieve a list of unresolved comments from a Notion page or block. Requires the integration to have 'read comment' capabilities.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block or page whose comments you want to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "If supplied, returns a page of results starting after the cursor."
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of comments to retrieve (max 100)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\"error\":\"Missing required argument: block_id\"}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876610.146956577
+  },
+  {
+    "tool_name": "notion:notion_retrieve_comments",
+    "original_name": "notion_retrieve_comments",
+    "server": "notion",
+    "tool_description": "Retrieve a list of unresolved comments from a Notion page or block. Requires the integration to have 'read comment' capabilities.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block or page whose comments you want to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "If supplied, returns a page of results starting after the cursor."
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of comments to retrieve (max 100)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "invalid-uuid-format",
+          "page_size": -1,
+          "format": "xml"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "invalid-uuid-format",
+          "page_size": -1,
+          "format": "xml"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 400,\\n  \"code\": \"validation_error\",\\n  \"message\": \"query failed validation: query.block_id should be a valid uuid, instead was `\\\\\"invalid-uuid-format\\\\\"`.\",\\n  \"request_id\": \"7af51543-dc85-4fe7-b5ef-769b9f8786fa\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876613.616581624
+  },
+  {
+    "tool_name": "notion:notion_retrieve_comments",
+    "original_name": "notion_retrieve_comments",
+    "server": "notion",
+    "tool_description": "Retrieve a list of unresolved comments from a Notion page or block. Requires the integration to have 'read comment' capabilities.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block or page whose comments you want to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "If supplied, returns a page of results starting after the cursor."
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of comments to retrieve (max 100)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "page_size": 101,
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "page_size": 101,
+          "format": "json"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 400,\\n  \"code\": \"validation_error\",\\n  \"message\": \"query failed validation: query.page_size should be ≤ `100` or `undefined`, instead was `101`.\",\\n  \"request_id\": \"d8ae0471-5fbe-4e74-986a-117c6a26ff6a\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876619.578873456
+  }
+]

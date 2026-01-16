@@ -1,0 +1,112 @@
+[
+  {
+    "tool_name": "wecome:upload_file",
+    "original_name": "upload_file",
+    "server": "wecome",
+    "tool_description": "Upload a file to wecome server",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "Path to the file to upload"
+        }
+      },
+      "required": [
+        "file_path"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1870413.901678362
+  },
+  {
+    "tool_name": "wecome:upload_file",
+    "original_name": "upload_file",
+    "server": "wecome",
+    "tool_description": "Upload a file to wecome server",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "Path to the file to upload"
+        }
+      },
+      "required": [
+        "file_path"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "file_path": 12345
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "file_path": 12345
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1870417.265455222
+  },
+  {
+    "tool_name": "wecome:upload_file",
+    "original_name": "upload_file",
+    "server": "wecome",
+    "tool_description": "Upload a file to wecome server",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "Path to the file to upload"
+        }
+      },
+      "required": [
+        "file_path"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "file_path": ""
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "file_path": ""
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='Failed to upload file: open : no such file or directory', annotations=None, meta=None)] structuredContent=None isError=True"
+    },
+    "timestamp": 1870419.630033891
+  }
+]

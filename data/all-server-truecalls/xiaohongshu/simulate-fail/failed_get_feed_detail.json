@@ -1,0 +1,142 @@
+[
+  {
+    "tool_name": "xiaohongshu:get_feed_detail",
+    "original_name": "get_feed_detail",
+    "server": "xiaohongshu",
+    "tool_description": "获取小红书笔记详情，返回笔记内容、图片、作者信息、互动数据（点赞/收藏/分享数）及评论列表",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: required: missing properties: [\"feed_id\" \"xsec_token\"]'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782093.90518529
+  },
+  {
+    "tool_name": "xiaohongshu:get_feed_detail",
+    "original_name": "get_feed_detail",
+    "server": "xiaohongshu",
+    "tool_description": "获取小红书笔记详情，返回笔记内容、图片、作者信息、互动数据（点赞/收藏/分享数）及评论列表",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": 123456789,
+          "xsec_token": null
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": 123456789,
+          "xsec_token": null
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: validating /properties/feed_id: type: 1.23456789e+08 has type \"integer\", want \"string\"'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782097.814091868
+  },
+  {
+    "tool_name": "xiaohongshu:get_feed_detail",
+    "original_name": "get_feed_detail",
+    "server": "xiaohongshu",
+    "tool_description": "获取小红书笔记详情，返回笔记内容、图片、作者信息、互动数据（点赞/收藏/分享数）及评论列表",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": "691eed47000000001e016ce8",
+          "xsec_token": "invalid_token_format"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": "691eed47000000001e016ce8",
+          "xsec_token": "invalid_token_format"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "获取Feed详情失败: 没有捕获到 feed 详情数据"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "timestamp": 1782106.428267858
+  }
+]

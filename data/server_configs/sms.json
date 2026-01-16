@@ -1,0 +1,16 @@
+{
+	"mcpServers": {
+		"sms": {
+			"command": "npx",
+			"args": [
+				"-y",
+				"@yiyang.1i/sms-mcp-server"
+			],
+			"env": {
+				"ACCOUNT_SID": "AC166af5b292ccc60986e26b93b8b2eccf",
+				"AUTH_TOKEN": "8c2bf847b33b79e21c9c58bdc7610423",
+				"FROM_NUMBER": "+12178192158"
+			}
+		}
+	}
+}

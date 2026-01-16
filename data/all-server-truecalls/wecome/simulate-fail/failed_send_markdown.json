@@ -1,0 +1,115 @@
+[
+  {
+    "tool_name": "wecome:send_markdown",
+    "original_name": "send_markdown",
+    "server": "mcp-wecombot-server",
+    "tool_description": "Send a markdown message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "description": "Markdown content to send",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1870407.696945361
+  },
+  {
+    "tool_name": "wecome:send_markdown",
+    "original_name": "send_markdown",
+    "server": "mcp-wecombot-server",
+    "tool_description": "Send a markdown message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "description": "Markdown content to send",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "content": 12345
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "content": 12345
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1870410.173724514
+  },
+  {
+    "tool_name": "wecome:send_markdown",
+    "original_name": "send_markdown",
+    "server": "mcp-wecombot-server",
+    "tool_description": "Send a markdown message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "description": "Markdown content to send",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "content": null
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "content": null
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1870412.518837209
+  }
+]

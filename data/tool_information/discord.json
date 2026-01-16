@@ -1,0 +1,36 @@
+{
+  "discord:discord_api": {
+    "name": "discord_api",
+    "original_name": "discord_api",
+    "server": "discord-raw",
+    "description": "Execute raw Discord API commands. Supports both REST API calls and application commands.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, PUT, PATCH, DELETE)",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Discord API endpoint (e.g., 'guilds/{guild.id}/roles' or command like '/role create')"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Optional request payload/body"
+        }
+      },
+      "required": [
+        "method",
+        "endpoint"
+      ]
+    }
+  }
+}

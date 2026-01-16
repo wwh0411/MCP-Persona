@@ -1,0 +1,72 @@
+[
+  {
+    "tool_name": "instagram:get_conversation",
+    "original_name": "get_conversation",
+    "server": "instagram",
+    "tool_description": "Get details about a specific instagram dm conversation (participants, etc).",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "conversation_id": {
+          "type": "string",
+          "description": "Conversation ID"
+        },
+        "graph_api_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Graph Api Version",
+          "default": "v21.0"
+        }
+      },
+      "required": [
+        "conversation_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "conversation_id": "aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3NDAyMDc3NzQxMDk3"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "conversation_id": "aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3NDAyMDc3NzQxMDk3"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"id\":\"aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3NDAyMDc3NzQxMDk3\",\"participants\":[{\"id\":\"17841479623613577\",\"name\":null},{\"id\":\"880870964381458\",\"name\":null}]}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "id": "aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3NDAyMDc3NzQxMDk3",
+          "participants": [
+            {
+              "id": "17841479623613577",
+              "name": null
+            },
+            {
+              "id": "880870964381458",
+              "name": null
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251211144659.0
+  }
+]

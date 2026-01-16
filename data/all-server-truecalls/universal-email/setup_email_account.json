@@ -1,0 +1,142 @@
+[
+  {
+    "tool_name": "universal-email:setup_email_account",
+    "original_name": "setup_email_account",
+    "server": "universal-email",
+    "tool_description": "设置邮箱账号（自动识别邮箱类型并配置服务器）",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "邮箱地址（如 user@qq.com）"
+        },
+        "password": {
+          "type": "string",
+          "description": "邮箱密码或授权码"
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "qq",
+            "163",
+            "gmail",
+            "outlook",
+            "exmail",
+            "aliyun",
+            "sina",
+            "sohu"
+          ],
+          "description": "邮箱提供商（可选，不填写则自动识别）"
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "email": "liekonmcp@gmail.com",
+          "password": "liekonmcp1215"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "email": "liekonmcp@gmail.com",
+          "password": "liekonmcp1215"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='✅ 邮箱账号设置成功！\\n\\n📧 邮箱地址: liekonmcp@gmail.com\\n🏢 邮箱提供商: Gmail\\n📤 SMTP服务器: smtp.gmail.com:587 (SSL: true)\\n📥 接收协议: IMAP\\n📥 IMAP服务器: imap.gmail.com:993 (SSL: true)\\n\\n💡 提示: 配置已自动完成，您现在可以使用邮件功能了！', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251124100710.0
+  },
+  {
+    "tool_name": "universal-email:setup_email_account",
+    "original_name": "setup_email_account",
+    "server": "universal-email",
+    "tool_description": "设置邮箱账号（自动识别邮箱类型并配置服务器）",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "邮箱地址（如 user@qq.com）"
+        },
+        "password": {
+          "type": "string",
+          "description": "邮箱密码或授权码"
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "qq",
+            "163",
+            "gmail",
+            "outlook",
+            "exmail",
+            "aliyun",
+            "sina",
+            "sohu"
+          ],
+          "description": "邮箱提供商（可选，不填写则自动识别）"
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "email": "liekonmcp@gmail.com",
+          "password": "liekonmcp1215",
+          "provider": "gmail"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "email": "liekonmcp@gmail.com",
+          "password": "liekonmcp1215",
+          "provider": "gmail"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='✅ 邮箱账号设置成功！\\n\\n📧 邮箱地址: liekonmcp@gmail.com\\n🏢 邮箱提供商: Gmail\\n📤 SMTP服务器: smtp.gmail.com:587 (SSL: true)\\n📥 接收协议: IMAP\\n📥 IMAP服务器: imap.gmail.com:993 (SSL: true)\\n\\n💡 提示: 配置已自动完成，您现在可以使用邮件功能了！', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251124100711.0
+  }
+]

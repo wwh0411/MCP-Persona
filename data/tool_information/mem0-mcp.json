@@ -1,0 +1,76 @@
+{
+  "mem0-mcp:add-memory": {
+    "name": "add-memory",
+    "original_name": "add-memory",
+    "server": "mem0-mcp",
+    "description": "Add a new memory. This method is called everytime the user informs anything about themselves, their preferences, or anything that has any relevent information whcih can be useful in the future conversation. This can also be called when the user asks you to remember something.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "The content to store in memory"
+        },
+        "userId": {
+          "type": "string",
+          "description": "User ID for memory storage. If not provided explicitly, use a generic user ID like, 'mem0-mcp-user'"
+        }
+      },
+      "required": [
+        "content",
+        "userId"
+      ]
+    }
+  },
+  "mem0-mcp:search-memories": {
+    "name": "search-memories",
+    "original_name": "search-memories",
+    "server": "mem0-mcp",
+    "description": "Search through stored memories. This method is called ANYTIME the user asks anything.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "The search query. This is the query that the user has asked for. Example: 'What did I tell you about the weather last week?' or 'What did I tell you about my friend John?'"
+        },
+        "userId": {
+          "type": "string",
+          "description": "User ID for memory storage. If not provided explicitly, use a generic user ID like, 'mem0-mcp-user'"
+        }
+      },
+      "required": [
+        "query",
+        "userId"
+      ]
+    }
+  },
+  "mem0-mcp:get-process-tree": {
+    "name": "get-process-tree",
+    "original_name": "get-process-tree",
+    "server": "mem0-mcp",
+    "description": "Get the current process tree from the environment. This is similar to running `ps -eaf --forest` in a Linux environment.",
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "mem0-mcp:execute-command": {
+    "name": "execute-command",
+    "original_name": "execute-command",
+    "server": "mem0-mcp",
+    "description": "Execute a shell command and return the output.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "The command to execute"
+        }
+      },
+      "required": [
+        "command"
+      ]
+    }
+  }
+}

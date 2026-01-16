@@ -1,0 +1,227 @@
+[
+  {
+    "tool_name": "xiaohongshu:search_feeds",
+    "original_name": "search_feeds",
+    "server": "xiaohongshu",
+    "tool_description": "搜索小红书内容（需要已登录）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "keyword"
+      ],
+      "properties": {
+        "filters": {
+          "type": "object",
+          "description": "筛选选项",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "位置距离: 不限|同城|附近,默认为'不限'"
+            },
+            "note_type": {
+              "type": "string",
+              "description": "笔记类型: 不限|视频|图文,默认为'不限'"
+            },
+            "publish_time": {
+              "type": "string",
+              "description": "发布时间: 不限|一天内|一周内|半年内,默认为'不限'"
+            },
+            "search_scope": {
+              "type": "string",
+              "description": "搜索范围: 不限|已看过|未看过|已关注,默认为'不限'"
+            },
+            "sort_by": {
+              "type": "string",
+              "description": "排序依据: 综合|最新|最多点赞|最多评论|最多收藏,默认为'综合'"
+            }
+          },
+          "additionalProperties": false
+        },
+        "keyword": {
+          "type": "string",
+          "description": "搜索关键词"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: required: missing properties: [\"keyword\"]'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1781997.496540998
+  },
+  {
+    "tool_name": "xiaohongshu:search_feeds",
+    "original_name": "search_feeds",
+    "server": "xiaohongshu",
+    "tool_description": "搜索小红书内容（需要已登录）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "keyword"
+      ],
+      "properties": {
+        "filters": {
+          "type": "object",
+          "description": "筛选选项",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "位置距离: 不限|同城|附近,默认为'不限'"
+            },
+            "note_type": {
+              "type": "string",
+              "description": "笔记类型: 不限|视频|图文,默认为'不限'"
+            },
+            "publish_time": {
+              "type": "string",
+              "description": "发布时间: 不限|一天内|一周内|半年内,默认为'不限'"
+            },
+            "search_scope": {
+              "type": "string",
+              "description": "搜索范围: 不限|已看过|未看过|已关注,默认为'不限'"
+            },
+            "sort_by": {
+              "type": "string",
+              "description": "排序依据: 综合|最新|最多点赞|最多评论|最多收藏,默认为'综合'"
+            }
+          },
+          "additionalProperties": false
+        },
+        "keyword": {
+          "type": "string",
+          "description": "搜索关键词"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "keyword": 12345,
+          "filters": {
+            "sort_by": "invalid_sort_option",
+            "note_type": "invalid_note_type",
+            "publish_time": "invalid_publish_time",
+            "search_scope": "invalid_search_scope",
+            "location": "invalid_location"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "keyword": 12345,
+          "filters": {
+            "sort_by": "invalid_sort_option",
+            "note_type": "invalid_note_type",
+            "publish_time": "invalid_publish_time",
+            "search_scope": "invalid_search_scope",
+            "location": "invalid_location"
+          }
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: validating /properties/keyword: type: 12345 has type \"integer\", want \"string\"'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782002.887028117
+  },
+  {
+    "tool_name": "xiaohongshu:search_feeds",
+    "original_name": "search_feeds",
+    "server": "xiaohongshu",
+    "tool_description": "搜索小红书内容（需要已登录）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "keyword"
+      ],
+      "properties": {
+        "filters": {
+          "type": "object",
+          "description": "筛选选项",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "位置距离: 不限|同城|附近,默认为'不限'"
+            },
+            "note_type": {
+              "type": "string",
+              "description": "笔记类型: 不限|视频|图文,默认为'不限'"
+            },
+            "publish_time": {
+              "type": "string",
+              "description": "发布时间: 不限|一天内|一周内|半年内,默认为'不限'"
+            },
+            "search_scope": {
+              "type": "string",
+              "description": "搜索范围: 不限|已看过|未看过|已关注,默认为'不限'"
+            },
+            "sort_by": {
+              "type": "string",
+              "description": "排序依据: 综合|最新|最多点赞|最多评论|最多收藏,默认为'综合'"
+            }
+          },
+          "additionalProperties": false
+        },
+        "keyword": {
+          "type": "string",
+          "description": "搜索关键词"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "keyword": "",
+          "filters": {
+            "sort_by": 123,
+            "note_type": null,
+            "publish_time": "invalid_time",
+            "search_scope": "invalid_scope",
+            "location": "invalid_location"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "keyword": "",
+          "filters": {
+            "sort_by": 123,
+            "note_type": null,
+            "publish_time": "invalid_time",
+            "search_scope": "invalid_scope",
+            "location": "invalid_location"
+          }
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: validating /properties/filters: validating /properties/filters/properties/sort_by: type: 123 has type \"integer\", want \"string\"'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782007.56994642
+  }
+]

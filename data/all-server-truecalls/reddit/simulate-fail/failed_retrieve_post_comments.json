@@ -1,0 +1,151 @@
+[
+  {
+    "tool_name": "reddit:retrieve_post_comments",
+    "original_name": "retrieve_post_comments",
+    "server": "reddit",
+    "tool_description": "Retrieves all comments for a Reddit post given its article ID (which must be for an existing, public post); nested replies within comments are returned as raw dictionaries requiring parsing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "article": {
+          "type": "string",
+          "description": "Base-36 ID of the Reddit post (e.g., 'q5u7q5'), typically found in the post's URL and not including the 't3_' prefix.\nExamples:\n  \"q5u7q5\"\n  \"13a9zao\""
+        }
+      },
+      "required": [
+        "article"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool retrieve_post_comments: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"article\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933224.996126569
+  },
+  {
+    "tool_name": "reddit:retrieve_post_comments",
+    "original_name": "retrieve_post_comments",
+    "server": "reddit",
+    "tool_description": "Retrieves all comments for a Reddit post given its article ID (which must be for an existing, public post); nested replies within comments are returned as raw dictionaries requiring parsing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "article": {
+          "type": "string",
+          "description": "Base-36 ID of the Reddit post (e.g., 'q5u7q5'), typically found in the post's URL and not including the 't3_' prefix.\nExamples:\n  \"q5u7q5\"\n  \"13a9zao\""
+        }
+      },
+      "required": [
+        "article"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "article": 12345
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "article": 12345
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool retrieve_post_comments: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"number\",\n    \"path\": [\n      \"article\"\n    ],\n    \"message\": \"Expected string, received number\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933237.901731036
+  },
+  {
+    "tool_name": "reddit:retrieve_post_comments",
+    "original_name": "retrieve_post_comments",
+    "server": "reddit",
+    "tool_description": "Retrieves all comments for a Reddit post given its article ID (which must be for an existing, public post); nested replies within comments are returned as raw dictionaries requiring parsing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "article": {
+          "type": "string",
+          "description": "Base-36 ID of the Reddit post (e.g., 'q5u7q5'), typically found in the post's URL and not including the 't3_' prefix.\nExamples:\n  \"q5u7q5\"\n  \"13a9zao\""
+        }
+      },
+      "required": [
+        "article"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "article": "invalid_article_id!"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "article": "invalid_article_id!"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"message\":\"{\\\"message\\\": \\\"Not Found\\\", \\\"error\\\": 404}\",\"status_code\":404}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "message": "{\"message\": \"Not Found\", \"error\": 404}",
+          "status_code": 404
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 933257.410643132
+  }
+]

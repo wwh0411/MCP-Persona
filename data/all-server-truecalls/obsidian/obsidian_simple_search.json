@@ -1,0 +1,50 @@
+{
+  "tool_name": "obsidian_simple_search",
+  "server": "obsidian",
+  "call_history": [
+    {
+      "timestamp": "20251208_104353",
+      "call_time": "2025-12-08 10:43:53",
+      "call_params": {
+        "query": "Hello",
+        "context_length": 50
+      },
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "timestamp": "20251208_104409",
+      "call_time": "2025-12-08 10:44:09",
+      "call_params": {
+        "query": "Welcome",
+        "context_length": 100
+      },
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "total_calls": 2,
+  "last_updated": "2025-12-08 10:44:09"
+}

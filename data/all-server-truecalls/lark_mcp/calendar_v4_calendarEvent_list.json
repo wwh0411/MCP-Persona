@@ -1,0 +1,554 @@
+[
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendarEvent_list",
+    "original_name": "calendar_v4_calendarEvent_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Event management-Get Event List-Call this interface with the current identity (app or user) to obtain the event list under a specified calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "page_size": {
+              "type": "number",
+              "description": "The maximum number of entries to be returned for one request. The actual number of returned entries may be less than this value, or it may be empty, and you can determine if there are more entries based on the has_more field in the response body"
+            },
+            "anchor_time": {
+              "type": "string",
+              "description": "A time anchor represented by a Unix timestamp (in seconds). It is used to set a specific point in time for pulling events, thereby avoiding the need to pull all events. You can use page_token or sync_token for pagination or incremental retrieval of all events after the specified anchor_time.**Instructions**:- For single events, you will receive event information where **the end time of the event is >= anchor_time**.- For recurring events, after setting the anchor_time, all recurring events will be retrieved including those with past occurrences before the anchor_time.- For exceptional events, you will receive event information where **the original_time is >= anchor_time** as well as **the end time of the event is >= anchor_time**. The original_time is extracted from the exceptional event ID, which is structured as `{uid}_{original_time}`.**Notice**: It can not be used together with start_time and end_time.**Default**: empty"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "sync_token": {
+              "type": "string",
+              "description": "Incremental synchronization mark, not filled in for the first request. When the paging query ends (page_token return value is empty), the interface will return the sync_token field, and the sync_token can be used to incrementally obtain calendar change data in the next call.**Default**: empty"
+            },
+            "start_time": {
+              "type": "string",
+              "description": "start_time is the start point of a time range, represented by a Unix timestamp (in seconds). It is used in conjunction with end_time to pull events within a specified time range.**Notice**:- This method can only return data once and cannot be paginated. The size of the data returned in a single request is limited by page_size, and any data exceeding this limit will be truncated.- When using start_time and end_time, they cannot be used together with page_token or sync_token.- When using start_time and end_time, it cannot be used with anchor_time.**Default**: empty"
+            },
+            "end_time": {
+              "type": "string",
+              "description": "end_time is the end point of a time range, represented by a Unix timestamp (in seconds). It is used in conjunction with start_time to pull events within a specified time range.**Notice**:- This method can only return data once and cannot be paginated. The size of the data returned in a single request is limited by page_size, and any data exceeding this limit will be truncated.- When using start_time and end_time, they cannot be used together with page_token or sync_token.- When using start_time and end_time, it cannot be used with anchor_time.**Default**: empty"
+            },
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "calendar_id": {
+              "type": "string",
+              "description": "Calendar ID. For details, see [Calendar-related IDs]"
+            }
+          },
+          "required": [
+            "calendar_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn"
+        },
+        "params": {
+          "anchor_time": "1750000000",
+          "page_size": 50
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn"
+        },
+        "params": {
+          "anchor_time": "1750000000",
+          "page_size": 50
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[{\"app_link\":\"https://applink.feishu.cn/client/calendar/event/detail?calendarId=7571660039806369793&key=a2f898ef-1122-4492-a370-5eacb029aed0&originalTime=0&startTime=1772859036\",\"attendee_ability\":\"none\",\"color\":-1,\"create_time\":\"1762914606\",\"description\":\"Discuss project progress\",\"end_time\":{\"timestamp\":\"1772862636\",\"timezone\":\"Asia/Shanghai\"},\"event_id\":\"a2f898ef-1122-4492-a370-5eacb029aed0_0\",\"free_busy_status\":\"busy\",\"is_exception\":false,\"organizer_calendar_id\":\"feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn\",\"recurrence\":\"\",\"start_time\":{\"timestamp\":\"1772859036\",\"timezone\":\"Asia/Shanghai\"},\"status\":\"confirmed\",\"summary\":\"Video Conference Meeting\",\"vchat\":{\"meeting_url\":\"https://vc.feishu.cn/j/376557579\",\"vc_type\":\"vc\"},\"visibility\":\"default\"},{\"app_link\":\"https://applink.feishu.cn/client/calendar/event/detail?calendarId=7571660039806369793&key=ec7f38a5-e554-427d-85b3-9f2bad78b511&originalTime=0&startTime=1764547200\",\"attendee_ability\":\"can_see_others\",\"color\":-1,\"create_time\":\"1763084219\",\"description\":\"\",\"end_time\":{\"date\":\"2025-12-03\",\"timezone\":\"UTC\"},\"event_id\":\"ec7f38a5-e554-427d-85b3-9f2bad78b511_0\",\"free_busy_status\":\"busy\",\"is_exception\":false,\"organizer_calendar_id\":\"feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn\",\"recurrence\":\"\",\"start_time\":{\"date\":\"2025-12-01\",\"timezone\":\"UTC\"},\"status\":\"confirmed\",\"summary\":\"teammeet\",\"vchat\":{\"meeting_url\":\"https://vc.feishu.cn/j/716744041\",\"vc_type\":\"vc\"},\"visibility\":\"public\"},{\"app_link\":\"https://applink.feishu.cn/client/calendar/event/detail?calendarId=7571660039806369793&key=f70cadae-1179-40b9-bcfe-7efa71630457&originalTime=0&startTime=1764547200\",\"attendee_ability\":\"can_see_others\",\"color\":-1,\"create_time\":\"1763084260\",\"description\":\"\",\"end_time\":{\"date\":\"2025-12-03\",\"timezone\":\"UTC\"},\"event_id\":\"f70cadae-1179-40b9-bcfe-7efa71630457_0\",\"free_busy_status\":\"free\",\"is_exception\":false,\"organizer_calendar_id\":\"feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn\",\"recurrence\":\"\",\"start_time\":{\"date\":\"2025-12-01\",\"timezone\":\"UTC\"},\"status\":\"confirmed\",\"summary\":\"teammeet\",\"vchat\":{\"meeting_url\":\"https://vc.feishu.cn/j/344959558\",\"vc_type\":\"vc\"},\"visibility\":\"private\"}],\"page_token\":\"\",\"sync_token\":\"ListCalendarsSyncToken_1763084260283205\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 4294.649986415
+  },
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendarEvent_list",
+    "original_name": "calendar_v4_calendarEvent_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Event management-Get Event List-Call this interface with the current identity (app or user) to obtain the event list under a specified calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "page_size": {
+              "type": "number",
+              "description": "The maximum number of entries to be returned for one request. The actual number of returned entries may be less than this value, or it may be empty, and you can determine if there are more entries based on the has_more field in the response body"
+            },
+            "anchor_time": {
+              "type": "string",
+              "description": "A time anchor represented by a Unix timestamp (in seconds). It is used to set a specific point in time for pulling events, thereby avoiding the need to pull all events. You can use page_token or sync_token for pagination or incremental retrieval of all events after the specified anchor_time.**Instructions**:- For single events, you will receive event information where **the end time of the event is >= anchor_time**.- For recurring events, after setting the anchor_time, all recurring events will be retrieved including those with past occurrences before the anchor_time.- For exceptional events, you will receive event information where **the original_time is >= anchor_time** as well as **the end time of the event is >= anchor_time**. The original_time is extracted from the exceptional event ID, which is structured as `{uid}_{original_time}`.**Notice**: It can not be used together with start_time and end_time.**Default**: empty"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "sync_token": {
+              "type": "string",
+              "description": "Incremental synchronization mark, not filled in for the first request. When the paging query ends (page_token return value is empty), the interface will return the sync_token field, and the sync_token can be used to incrementally obtain calendar change data in the next call.**Default**: empty"
+            },
+            "start_time": {
+              "type": "string",
+              "description": "start_time is the start point of a time range, represented by a Unix timestamp (in seconds). It is used in conjunction with end_time to pull events within a specified time range.**Notice**:- This method can only return data once and cannot be paginated. The size of the data returned in a single request is limited by page_size, and any data exceeding this limit will be truncated.- When using start_time and end_time, they cannot be used together with page_token or sync_token.- When using start_time and end_time, it cannot be used with anchor_time.**Default**: empty"
+            },
+            "end_time": {
+              "type": "string",
+              "description": "end_time is the end point of a time range, represented by a Unix timestamp (in seconds). It is used in conjunction with start_time to pull events within a specified time range.**Notice**:- This method can only return data once and cannot be paginated. The size of the data returned in a single request is limited by page_size, and any data exceeding this limit will be truncated.- When using start_time and end_time, they cannot be used together with page_token or sync_token.- When using start_time and end_time, it cannot be used with anchor_time.**Default**: empty"
+            },
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "calendar_id": {
+              "type": "string",
+              "description": "Calendar ID. For details, see [Calendar-related IDs]"
+            }
+          },
+          "required": [
+            "calendar_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn"
+        },
+        "params": {
+          "start_time": "1750000000",
+          "end_time": "1750300000",
+          "page_size": 50
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn"
+        },
+        "params": {
+          "start_time": "1750000000",
+          "end_time": "1750300000",
+          "page_size": 50
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[],\"page_token\":\"\",\"sync_token\":\"ListCalendarsSyncToken_0\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 4316.234675761
+  },
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendarEvent_list",
+    "original_name": "calendar_v4_calendarEvent_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Event management-Get Event List-Call this interface with the current identity (app or user) to obtain the event list under a specified calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "page_size": {
+              "type": "number",
+              "description": "The maximum number of entries to be returned for one request. The actual number of returned entries may be less than this value, or it may be empty, and you can determine if there are more entries based on the has_more field in the response body"
+            },
+            "anchor_time": {
+              "type": "string",
+              "description": "A time anchor represented by a Unix timestamp (in seconds). It is used to set a specific point in time for pulling events, thereby avoiding the need to pull all events. You can use page_token or sync_token for pagination or incremental retrieval of all events after the specified anchor_time.**Instructions**:- For single events, you will receive event information where **the end time of the event is >= anchor_time**.- For recurring events, after setting the anchor_time, all recurring events will be retrieved including those with past occurrences before the anchor_time.- For exceptional events, you will receive event information where **the original_time is >= anchor_time** as well as **the end time of the event is >= anchor_time**. The original_time is extracted from the exceptional event ID, which is structured as `{uid}_{original_time}`.**Notice**: It can not be used together with start_time and end_time.**Default**: empty"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "sync_token": {
+              "type": "string",
+              "description": "Incremental synchronization mark, not filled in for the first request. When the paging query ends (page_token return value is empty), the interface will return the sync_token field, and the sync_token can be used to incrementally obtain calendar change data in the next call.**Default**: empty"
+            },
+            "start_time": {
+              "type": "string",
+              "description": "start_time is the start point of a time range, represented by a Unix timestamp (in seconds). It is used in conjunction with end_time to pull events within a specified time range.**Notice**:- This method can only return data once and cannot be paginated. The size of the data returned in a single request is limited by page_size, and any data exceeding this limit will be truncated.- When using start_time and end_time, they cannot be used together with page_token or sync_token.- When using start_time and end_time, it cannot be used with anchor_time.**Default**: empty"
+            },
+            "end_time": {
+              "type": "string",
+              "description": "end_time is the end point of a time range, represented by a Unix timestamp (in seconds). It is used in conjunction with start_time to pull events within a specified time range.**Notice**:- This method can only return data once and cannot be paginated. The size of the data returned in a single request is limited by page_size, and any data exceeding this limit will be truncated.- When using start_time and end_time, they cannot be used together with page_token or sync_token.- When using start_time and end_time, it cannot be used with anchor_time.**Default**: empty"
+            },
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "calendar_id": {
+              "type": "string",
+              "description": "Calendar ID. For details, see [Calendar-related IDs]"
+            }
+          },
+          "required": [
+            "calendar_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn"
+        },
+        "params": {
+          "page_size": 5
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn"
+        },
+        "params": {
+          "page_size": 5
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"code\":99992402,\"msg\":\"field validation failed\",\"error\":{\"troubleshooter\":\"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=2025111409435135DE4F39D837EAAED66A&code=99992402&method_id=6950965311417368604\",\"field_violations\":[{\"field\":\"page_size\",\"value\":\"5\",\"description\":\"the min value is 50\"}],\"log_id\":\"2025111409435135DE4F39D837EAAED66A\"}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 4345.634935056
+  },
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendarEvent_list",
+    "original_name": "calendar_v4_calendarEvent_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Event management-Get Event List-Call this interface with the current identity (app or user) to obtain the event list under a specified calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "page_size": {
+              "type": "number",
+              "description": "The maximum number of entries to be returned for one request. The actual number of returned entries may be less than this value, or it may be empty, and you can determine if there are more entries based on the has_more field in the response body"
+            },
+            "anchor_time": {
+              "type": "string",
+              "description": "A time anchor represented by a Unix timestamp (in seconds). It is used to set a specific point in time for pulling events, thereby avoiding the need to pull all events. You can use page_token or sync_token for pagination or incremental retrieval of all events after the specified anchor_time.**Instructions**:- For single events, you will receive event information where **the end time of the event is >= anchor_time**.- For recurring events, after setting the anchor_time, all recurring events will be retrieved including those with past occurrences before the anchor_time.- For exceptional events, you will receive event information where **the original_time is >= anchor_time** as well as **the end time of the event is >= anchor_time**. The original_time is extracted from the exceptional event ID, which is structured as `{uid}_{original_time}`.**Notice**: It can not be used together with start_time and end_time.**Default**: empty"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "sync_token": {
+              "type": "string",
+              "description": "Incremental synchronization mark, not filled in for the first request. When the paging query ends (page_token return value is empty), the interface will return the sync_token field, and the sync_token can be used to incrementally obtain calendar change data in the next call.**Default**: empty"
+            },
+            "start_time": {
+              "type": "string",
+              "description": "start_time is the start point of a time range, represented by a Unix timestamp (in seconds). It is used in conjunction with end_time to pull events within a specified time range.**Notice**:- This method can only return data once and cannot be paginated. The size of the data returned in a single request is limited by page_size, and any data exceeding this limit will be truncated.- When using start_time and end_time, they cannot be used together with page_token or sync_token.- When using start_time and end_time, it cannot be used with anchor_time.**Default**: empty"
+            },
+            "end_time": {
+              "type": "string",
+              "description": "end_time is the end point of a time range, represented by a Unix timestamp (in seconds). It is used in conjunction with start_time to pull events within a specified time range.**Notice**:- This method can only return data once and cannot be paginated. The size of the data returned in a single request is limited by page_size, and any data exceeding this limit will be truncated.- When using start_time and end_time, they cannot be used together with page_token or sync_token.- When using start_time and end_time, it cannot be used with anchor_time.**Default**: empty"
+            },
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "calendar_id": {
+              "type": "string",
+              "description": "Calendar ID. For details, see [Calendar-related IDs]"
+            }
+          },
+          "required": [
+            "calendar_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "calendar_id": "feishu_calendar_id"
+        },
+        "params": {
+          "anchor_time": "1750000000",
+          "page_size": 50
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "calendar_id": "feishu_calendar_id"
+        },
+        "params": {
+          "anchor_time": "1750000000",
+          "page_size": 50
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"code\":191001,\"msg\":\"invalid calendar_id\",\"error\":{\"log_id\":\"2025111409442097B65A1C5F9C388CE06E\",\"troubleshooter\":\"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=2025111409442097B65A1C5F9C388CE06E&code=191001&method_id=6950965311417368604\"}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 4374.646132895
+  },
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendarEvent_list",
+    "original_name": "calendar_v4_calendarEvent_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Event management-Get Event List-Call this interface with the current identity (app or user) to obtain the event list under a specified calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "page_size": {
+              "type": "number",
+              "description": "The maximum number of entries to be returned for one request. The actual number of returned entries may be less than this value, or it may be empty, and you can determine if there are more entries based on the has_more field in the response body"
+            },
+            "anchor_time": {
+              "type": "string",
+              "description": "A time anchor represented by a Unix timestamp (in seconds). It is used to set a specific point in time for pulling events, thereby avoiding the need to pull all events. You can use page_token or sync_token for pagination or incremental retrieval of all events after the specified anchor_time.**Instructions**:- For single events, you will receive event information where **the end time of the event is >= anchor_time**.- For recurring events, after setting the anchor_time, all recurring events will be retrieved including those with past occurrences before the anchor_time.- For exceptional events, you will receive event information where **the original_time is >= anchor_time** as well as **the end time of the event is >= anchor_time**. The original_time is extracted from the exceptional event ID, which is structured as `{uid}_{original_time}`.**Notice**: It can not be used together with start_time and end_time.**Default**: empty"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "sync_token": {
+              "type": "string",
+              "description": "Incremental synchronization mark, not filled in for the first request. When the paging query ends (page_token return value is empty), the interface will return the sync_token field, and the sync_token can be used to incrementally obtain calendar change data in the next call.**Default**: empty"
+            },
+            "start_time": {
+              "type": "string",
+              "description": "start_time is the start point of a time range, represented by a Unix timestamp (in seconds). It is used in conjunction with end_time to pull events within a specified time range.**Notice**:- This method can only return data once and cannot be paginated. The size of the data returned in a single request is limited by page_size, and any data exceeding this limit will be truncated.- When using start_time and end_time, they cannot be used together with page_token or sync_token.- When using start_time and end_time, it cannot be used with anchor_time.**Default**: empty"
+            },
+            "end_time": {
+              "type": "string",
+              "description": "end_time is the end point of a time range, represented by a Unix timestamp (in seconds). It is used in conjunction with start_time to pull events within a specified time range.**Notice**:- This method can only return data once and cannot be paginated. The size of the data returned in a single request is limited by page_size, and any data exceeding this limit will be truncated.- When using start_time and end_time, they cannot be used together with page_token or sync_token.- When using start_time and end_time, it cannot be used with anchor_time.**Default**: empty"
+            },
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "calendar_id": {
+              "type": "string",
+              "description": "Calendar ID. For details, see [Calendar-related IDs]"
+            }
+          },
+          "required": [
+            "calendar_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "calendar_id": "feishu_calendar_id"
+        },
+        "params": {
+          "start_time": "1750000000",
+          "end_time": "1750300000",
+          "page_size": 50
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "calendar_id": "feishu_calendar_id"
+        },
+        "params": {
+          "start_time": "1750000000",
+          "end_time": "1750300000",
+          "page_size": 50
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"code\":191001,\"msg\":\"invalid calendar_id\",\"error\":{\"log_id\":\"202512261446205FFB23D5EF2ADEC70A2A\",\"troubleshooter\":\"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=202512261446205FFB23D5EF2ADEC70A2A&code=191001&method_id=6950965311417368604\"}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 4406.283169128
+  }
+]

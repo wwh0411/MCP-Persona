@@ -1,0 +1,45 @@
+[
+  {
+    "tool_name": "google-calendar:list_calendars",
+    "original_name": "list_calendars",
+    "server": "mcp-google-calendar",
+    "tool_description": "List all calendars",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"kind\":\"calendar#calendarList\",\"etag\":\"\\\"p33nr32uptv6p00o\\\"\",\"nextSyncToken\":\"CO-xi9nvzZADEhNsaWVrb25tY3BAZ21haWwuY29t\",\"items\":[{\"kind\":\"calendar#calendarListEntry\",\"etag\":\"\\\"1761883044893114\\\"\",\"id\":\"liekonmcp@gmail.com\",\"summary\":\"liekonmcp@gmail.com\",\"timeZone\":\"UTC\",\"colorId\":\"14\",\"backgroundColor\":\"#9fe1e7\",\"foregroundColor\":\"#000000\",\"selected\":true,\"accessRole\":\"owner\",\"defaultReminders\":[{\"method\":\"popup\",\"minutes\":30}],\"notificationSettings\":{\"notifications\":[{\"type\":\"eventCreation\",\"method\":\"email\"},{\"type\":\"eventChange\",\"method\":\"email\"},{\"type\":\"eventCancellation\",\"method\":\"email\"},{\"type\":\"eventResponse\",\"method\":\"email\"}]},\"primary\":true,\"conferenceProperties\":{\"allowedConferenceSolutionTypes\":[\"hangoutsMeet\"]}}]}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125155047.0
+  }
+]

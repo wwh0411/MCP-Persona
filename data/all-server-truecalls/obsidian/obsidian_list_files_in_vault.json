@@ -1,0 +1,82 @@
+{
+  "tool_name": "obsidian_list_files_in_vault",
+  "server": "obsidian",
+  "call_history": [
+    {
+      "timestamp": "20251208_103013",
+      "call_time": "2025-12-08 10:30:13",
+      "call_params": {},
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  \"Hello.md\",\n  \"Untitled 1.base\",\n  \"Untitled.base\",\n  \"Welcome.md\"\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "timestamp": "20251208_103825",
+      "call_time": "2025-12-08 10:38:25",
+      "call_params": {},
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  \"Hello.md\",\n  \"Untitled 1.base\",\n  \"Untitled.base\",\n  \"Welcome.md\"\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "timestamp": "20251208_103845",
+      "call_time": "2025-12-08 10:38:45",
+      "call_params": {},
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  \"Hello.md\",\n  \"Untitled 1.base\",\n  \"Untitled.base\",\n  \"Welcome.md\"\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "timestamp": "20251208_104228",
+      "call_time": "2025-12-08 10:42:28",
+      "call_params": {
+        "filepath": "Welcome.md"
+      },
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  \"Hello.md\",\n  \"Untitled 1.base\",\n  \"Untitled.base\",\n  \"Welcome.md\"\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "total_calls": 4,
+  "last_updated": "2025-12-08 10:42:28"
+}

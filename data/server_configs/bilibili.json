@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "bilibili": {
+      "args": [
+        "bilibili-video-info-mcp"
+      ],
+      "command": "uvx",
+      "env": {
+        "SESSDATA": "8528b35c%2C1776308399%2C24c71%2Aa2CjASE1lYRFvO1OFxR0_BT7ugimRi4l74Iq1JLClx-SAsa1KzetePpnPSG6LFpKaNMPUSVmFZendtYmVOY2JTQ2FoNk9uUHJTYzdGQlFkSWJmNXROaS1IV0pQNVpPRjUwQWtqREtSb1M3dkp5RDVxUjBlcVJIOXc0b3F3OUJTNEl4dlZCQ1BYV0pRIIEC"
+      }
+    }
+  }
+}

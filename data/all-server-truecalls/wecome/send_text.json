@@ -1,0 +1,58 @@
+[
+  {
+    "tool_name": "wecome:send_text",
+    "original_name": "send_text",
+    "server": "mcp-wecombot-server",
+    "tool_description": "Send a text message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "description": "Text content to send",
+          "type": "string"
+        },
+        "mentioned_list": {
+          "description": "List of user IDs to mention,Multiple people use commas to separate, such as @xiaoyang, @wike.",
+          "type": "string"
+        },
+        "mentioned_mobile_list": {
+          "description": "List of mobile numbers to mention,Multiple people use commas to separate, such as @xiaoyang, @wike.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "content": "111"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "content": "111"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Text message sent successfully",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125184510.0
+  }
+]

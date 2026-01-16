@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "ref": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@ref-tools/ref-tools-mcp",
+        "--key",
+        "651f3bdb-e2bd-4e98-847b-0631f0bb9159",
+        "--profile",
+        "healthy-damselfly-p0wQCt"
+      ]
+    }
+  }
+}

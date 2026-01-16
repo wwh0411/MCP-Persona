@@ -1,0 +1,240 @@
+[
+  {
+    "tool_name": "notion:notion_retrieve_block",
+    "original_name": "notion_retrieve_block",
+    "server": "notion",
+    "tool_description": "Retrieve a block from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"block\",\n  \"id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\",\n  \"parent\": {\n    \"type\": \"workspace\",\n    \"workspace\": true\n  },\n  \"created_time\": \"2025-10-30T06:04:00.000Z\",\n  \"last_edited_time\": \"2025-12-07T12:09:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"has_children\": true,\n  \"archived\": false,\n  \"in_trash\": false,\n  \"type\": \"child_page\",\n  \"child_page\": {\n    \"title\": \"Hello\"\n  },\n  \"request_id\": \"b20355f6-6571-49cb-8420-dcbdf25b8f92\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251209143143.0
+  },
+  {
+    "tool_name": "notion:notion_retrieve_block",
+    "original_name": "notion_retrieve_block",
+    "server": "notion",
+    "tool_description": "Retrieve a block from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "page_size": 50,
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "page_size": 50,
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"block\",\n  \"id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\",\n  \"parent\": {\n    \"type\": \"workspace\",\n    \"workspace\": true\n  },\n  \"created_time\": \"2025-10-30T06:04:00.000Z\",\n  \"last_edited_time\": \"2025-12-07T12:09:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"has_children\": true,\n  \"archived\": false,\n  \"in_trash\": false,\n  \"type\": \"child_page\",\n  \"child_page\": {\n    \"title\": \"Hello\"\n  },\n  \"request_id\": \"e2a2a071-d968-4a25-81e6-b04b482dcb49\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251209143158.0
+  },
+  {
+    "tool_name": "notion:notion_retrieve_block",
+    "original_name": "notion_retrieve_block",
+    "server": "notion",
+    "tool_description": "Retrieve a block from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "2c25bf41-9b20-803a-a257-ce90f2adf892",
+          "format": "markdown"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "2c25bf41-9b20-803a-a257-ce90f2adf892",
+          "format": "markdown"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"block\",\n  \"id\": \"2c25bf41-9b20-803a-a257-ce90f2adf892\",\n  \"parent\": {\n    \"type\": \"database_id\",\n    \"database_id\": \"2c25bf41-9b20-80e8-b3fe-f8b5c735d98b\"\n  },\n  \"created_time\": \"2025-12-07T12:06:00.000Z\",\n  \"last_edited_time\": \"2025-12-07T12:29:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"has_children\": false,\n  \"archived\": false,\n  \"in_trash\": false,\n  \"type\": \"child_page\",\n  \"child_page\": {\n    \"title\": \"MCPflow\"\n  },\n  \"request_id\": \"8b3c7d3e-51d5-407d-8dae-6354874036cd\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251209144748.0
+  },
+  {
+    "tool_name": "notion:notion_retrieve_block",
+    "original_name": "notion_retrieve_block",
+    "server": "notion",
+    "tool_description": "Retrieve a block from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string",
+          "description": "The ID of the block to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "block_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "block_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"block\",\n  \"id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\",\n  \"parent\": {\n    \"type\": \"workspace\",\n    \"workspace\": true\n  },\n  \"created_time\": \"2025-10-30T06:04:00.000Z\",\n  \"last_edited_time\": \"2025-12-09T06:44:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\n  },\n  \"has_children\": true,\n  \"archived\": false,\n  \"in_trash\": false,\n  \"type\": \"child_page\",\n  \"child_page\": {\n    \"title\": \"Hello\"\n  },\n  \"request_id\": \"1b254ef9-4fd4-40d8-a3c2-ea531f6bb4b9\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251209144801.0
+  }
+]

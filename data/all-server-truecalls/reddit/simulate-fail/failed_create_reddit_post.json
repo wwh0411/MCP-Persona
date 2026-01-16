@@ -1,0 +1,238 @@
+[
+  {
+    "tool_name": "reddit:create_reddit_post",
+    "original_name": "create_reddit_post",
+    "server": "reddit",
+    "tool_description": "Creates a new text or link post on a specified, existing Reddit subreddit, optionally applying a flair.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "flair_id": {
+          "type": "string",
+          "description": "Optional ID of the flair to apply to the post. Use the 'REDDIT_GET_USER_FLAIR' action to find available flair IDs for the specified subreddit. Omit this field entirely if no flair is needed.\nExample: \"a1b2c3d4-e5f6-7890-1234-567890abcdef\""
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "link",
+            "self"
+          ],
+          "description": "The type of the post. Use 'self' for a text-based post or 'link' for a post that links to an external URL.\nExamples:\n  \"self\"\n  \"link\""
+        },
+        "subreddit": {
+          "type": "string",
+          "description": "The name of the subreddit (without the 'r/' prefix) where the post will be submitted.\nExamples:\n  \"learnpython\"\n  \"AskReddit\""
+        },
+        "text": {
+          "type": "string",
+          "description": "The markdown-formatted text content for a 'self' post. Required if `kind` is 'self'.\nExample: \"This is the body of my text post. It can include **markdown** formatting.\""
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the post. Must be 300 characters or less.\nExamples:\n  \"My New Project!\"\n  \"Interesting Article I Found\""
+        },
+        "url": {
+          "type": "string",
+          "description": "The URL for a 'link' post. Required if `kind` is 'link'.\nExample: \"https://www.example.com/news/article.html\""
+        }
+      },
+      "required": [
+        "kind",
+        "subreddit",
+        "title"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool create_reddit_post: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"flair_id\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"expected\": \"'link' | 'self'\",\n    \"received\": \"undefined\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"kind\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"subreddit\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"title\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933064.522005853
+  },
+  {
+    "tool_name": "reddit:create_reddit_post",
+    "original_name": "create_reddit_post",
+    "server": "reddit",
+    "tool_description": "Creates a new text or link post on a specified, existing Reddit subreddit, optionally applying a flair.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "flair_id": {
+          "type": "string",
+          "description": "Optional ID of the flair to apply to the post. Use the 'REDDIT_GET_USER_FLAIR' action to find available flair IDs for the specified subreddit. Omit this field entirely if no flair is needed.\nExample: \"a1b2c3d4-e5f6-7890-1234-567890abcdef\""
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "link",
+            "self"
+          ],
+          "description": "The type of the post. Use 'self' for a text-based post or 'link' for a post that links to an external URL.\nExamples:\n  \"self\"\n  \"link\""
+        },
+        "subreddit": {
+          "type": "string",
+          "description": "The name of the subreddit (without the 'r/' prefix) where the post will be submitted.\nExamples:\n  \"learnpython\"\n  \"AskReddit\""
+        },
+        "text": {
+          "type": "string",
+          "description": "The markdown-formatted text content for a 'self' post. Required if `kind` is 'self'.\nExample: \"This is the body of my text post. It can include **markdown** formatting.\""
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the post. Must be 300 characters or less.\nExamples:\n  \"My New Project!\"\n  \"Interesting Article I Found\""
+        },
+        "url": {
+          "type": "string",
+          "description": "The URL for a 'link' post. Required if `kind` is 'link'.\nExample: \"https://www.example.com/news/article.html\""
+        }
+      },
+      "required": [
+        "kind",
+        "subreddit",
+        "title"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "kind": "post",
+          "subreddit": "technology",
+          "title": "Invalid kind type should cause failure",
+          "text": "This text is required for self post but kind is invalid."
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "kind": "post",
+          "subreddit": "technology",
+          "title": "Invalid kind type should cause failure",
+          "text": "This text is required for self post but kind is invalid."
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool create_reddit_post: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"flair_id\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"received\": \"post\",\n    \"code\": \"invalid_enum_value\",\n    \"options\": [\n      \"link\",\n      \"self\"\n    ],\n    \"path\": [\n      \"kind\"\n    ],\n    \"message\": \"Invalid enum value. Expected 'link' | 'self', received 'post'\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933095.795763121
+  },
+  {
+    "tool_name": "reddit:create_reddit_post",
+    "original_name": "create_reddit_post",
+    "server": "reddit",
+    "tool_description": "Creates a new text or link post on a specified, existing Reddit subreddit, optionally applying a flair.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "flair_id": {
+          "type": "string",
+          "description": "Optional ID of the flair to apply to the post. Use the 'REDDIT_GET_USER_FLAIR' action to find available flair IDs for the specified subreddit. Omit this field entirely if no flair is needed.\nExample: \"a1b2c3d4-e5f6-7890-1234-567890abcdef\""
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "link",
+            "self"
+          ],
+          "description": "The type of the post. Use 'self' for a text-based post or 'link' for a post that links to an external URL.\nExamples:\n  \"self\"\n  \"link\""
+        },
+        "subreddit": {
+          "type": "string",
+          "description": "The name of the subreddit (without the 'r/' prefix) where the post will be submitted.\nExamples:\n  \"learnpython\"\n  \"AskReddit\""
+        },
+        "text": {
+          "type": "string",
+          "description": "The markdown-formatted text content for a 'self' post. Required if `kind` is 'self'.\nExample: \"This is the body of my text post. It can include **markdown** formatting.\""
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the post. Must be 300 characters or less.\nExamples:\n  \"My New Project!\"\n  \"Interesting Article I Found\""
+        },
+        "url": {
+          "type": "string",
+          "description": "The URL for a 'link' post. Required if `kind` is 'link'.\nExample: \"https://www.example.com/news/article.html\""
+        }
+      },
+      "required": [
+        "kind",
+        "subreddit",
+        "title"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "kind": "self",
+          "subreddit": "technology",
+          "title": "",
+          "text": "This text post has an empty title, which should cause failure."
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "kind": "self",
+          "subreddit": "technology",
+          "title": "",
+          "text": "This text post has an empty title, which should cause failure."
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool create_reddit_post: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"flair_id\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933122.412199637
+  }
+]

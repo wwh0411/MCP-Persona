@@ -1,0 +1,110 @@
+[
+  {
+    "tool_name": "instagram:get_user_media",
+    "original_name": "get_user_media",
+    "server": "instagram",
+    "tool_description": "Get instagram user's media (posts, photos, videos).",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "after": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Cursor for pagination - get media after this cursor"
+        },
+        "graph_api_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Graph Api Version",
+          "default": "v21.0"
+        },
+        "ig_user_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Instagram Business Account ID (optional, defaults to current user)"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Number of media items to return (max 100)",
+          "default": 25
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"data\":[{\"caption\":\"artwork\",\"comments_count\":1,\"id\":\"18065554202631558\",\"like_count\":0,\"media_type\":\"IMAGE\",\"media_url\":\"https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/590419219_17842472187654121_6455459596856429091_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=QbGjNjT73wEQ7kNvwGXQoBE&_nc_oc=AdmGzyDca99qVnpxDnLzal4gvBJ8MrRqtfxy8VB7KgDZzGxOcsYjHaBzET3SIN5eo4E&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=pnvNZ7IgrCnegFy0cWi7DQ&oh=00_AflyyLOf6D7S_NvL7NWtnQ9Fvm6ir52yALxG5NiJcISo4Q&oe=69402D87\",\"permalink\":\"https://www.instagram.com/p/DSHSq-vEUCz/\",\"thumbnail_url\":null,\"timestamp\":\"2025-12-11T06:57:38+0000\"},{\"caption\":\"Hello from MCP-Persona!\",\"comments_count\":1,\"id\":\"18092790118904458\",\"like_count\":0,\"media_type\":\"IMAGE\",\"media_url\":\"https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/590420191_17842374093654121_4600703295519840777_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=3CceOfHzcE0Q7kNvwF3YVFe&_nc_oc=AdlZLgBfusrTiJ1ZteHM9QaMc32AwJcEDMRew2C0mfmefjUF7Rr10MP5tbMdUHgykCs&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=pnvNZ7IgrCnegFy0cWi7DQ&oh=00_Afk24w-PF8p2qKEX3tOXHdXkXgNuKfqO813NM3oPlemJFQ&oe=69402CE0\",\"permalink\":\"https://www.instagram.com/p/DSE5cqskVy8/\",\"thumbnail_url\":null,\"timestamp\":\"2025-12-10T08:38:44+0000\"}],\"paging\":{\"cursors\":{\"after\":\"QVFIU2RyaGVLRXhfczZApVmx4TXBxZAktlVWotaXdOWE42UVgtT2hmSXZA5Tmlyc2tISEI0TGY4VG5lR29Wc3RUNUxDdFFTSG51VWtxN2NJSzlHNkp0ZAmh1ME5R\",\"before\":\"QVFIU2FQNjhLVEVKYVREZAXlRNXJfbzZAPRGg2MXVxel9zbXpGWEVmQnBFbUt1dktKak9QbUZATNmJyOTN5czR1Y2ltNmFUWlVtbVFzd3BJN190cWlhM180WndR\"}}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "data": [
+            {
+              "caption": "artwork",
+              "comments_count": 1,
+              "id": "18065554202631558",
+              "like_count": 0,
+              "media_type": "IMAGE",
+              "media_url": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/590419219_17842472187654121_6455459596856429091_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=QbGjNjT73wEQ7kNvwGXQoBE&_nc_oc=AdmGzyDca99qVnpxDnLzal4gvBJ8MrRqtfxy8VB7KgDZzGxOcsYjHaBzET3SIN5eo4E&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=pnvNZ7IgrCnegFy0cWi7DQ&oh=00_AflyyLOf6D7S_NvL7NWtnQ9Fvm6ir52yALxG5NiJcISo4Q&oe=69402D87",
+              "permalink": "https://www.instagram.com/p/DSHSq-vEUCz/",
+              "thumbnail_url": null,
+              "timestamp": "2025-12-11T06:57:38+0000"
+            },
+            {
+              "caption": "Hello from MCP-Persona!",
+              "comments_count": 1,
+              "id": "18092790118904458",
+              "like_count": 0,
+              "media_type": "IMAGE",
+              "media_url": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/590420191_17842374093654121_4600703295519840777_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=3CceOfHzcE0Q7kNvwF3YVFe&_nc_oc=AdlZLgBfusrTiJ1ZteHM9QaMc32AwJcEDMRew2C0mfmefjUF7Rr10MP5tbMdUHgykCs&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=pnvNZ7IgrCnegFy0cWi7DQ&oh=00_Afk24w-PF8p2qKEX3tOXHdXkXgNuKfqO813NM3oPlemJFQ&oe=69402CE0",
+              "permalink": "https://www.instagram.com/p/DSE5cqskVy8/",
+              "thumbnail_url": null,
+              "timestamp": "2025-12-10T08:38:44+0000"
+            }
+          ],
+          "paging": {
+            "cursors": {
+              "after": "QVFIU2RyaGVLRXhfczZApVmx4TXBxZAktlVWotaXdOWE42UVgtT2hmSXZA5Tmlyc2tISEI0TGY4VG5lR29Wc3RUNUxDdFFTSG51VWtxN2NJSzlHNkp0ZAmh1ME5R",
+              "before": "QVFIU2FQNjhLVEVKYVREZAXlRNXJfbzZAPRGg2MXVxel9zbXpGWEVmQnBFbUt1dktKak9QbUZATNmJyOTN5czR1Y2ltNmFUWlVtbVFzd3BJN190cWlhM180WndR"
+            }
+          }
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251211151647.0
+  }
+]

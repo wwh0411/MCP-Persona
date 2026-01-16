@@ -1,0 +1,509 @@
+[
+  {
+    "tool_name": "google-calendar:create_calendar_event",
+    "original_name": "create_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Create a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "团队周会",
+            "description": "讨论本周工作进展和下周计划",
+            "start": "2025-11-26",
+            "end": "2025-11-26",
+            "colorId": "6"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "团队周会",
+            "description": "讨论本周工作进展和下周计划",
+            "start": "2025-11-26",
+            "end": "2025-11-26",
+            "colorId": "6"
+          }
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528119614209598\\\\\"\",\"id\":\"ftucp260sliek7rkg13k43h9u0\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=ZnR1Y3AyNjBzbGllazdya2cxM2s0M2g5dTAgbGlla29ubWNwQG0\",\"created\":\"2025-11-25T08:36:46.000Z\",\"updated\":\"2025-11-25T08:36:47.104Z\",\"summary\":\"团队周会\",\"description\":\"讨论本周工作进展和下周计划\",\"colorId\":\"6\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-26\"},\"end\":{\"date\":\"2025-11-26\"},\"iCalUID\":\"ftucp260sliek7rkg13k43h9u0@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125163647.0
+  },
+  {
+    "tool_name": "mcp-google-calendar:create_calendar_event",
+    "original_name": "create_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Create a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "项目截止日期",
+            "description": "Q4项目交付截止日期",
+            "start": "2025-12-15",
+            "end": "2025-12-15",
+            "colorId": "11"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "项目截止日期",
+            "description": "Q4项目交付截止日期",
+            "start": "2025-12-15",
+            "end": "2025-12-15",
+            "colorId": "11"
+          }
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528119623927390\\\\\"\",\"id\":\"6cf6prqbnurhe6uj1nktdnfomk\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=NmNmNnBycWJudXJoZTZ1ajFua3RkbmZvbWsgbGlla29ubWNwQG0\",\"created\":\"2025-11-25T08:36:51.000Z\",\"updated\":\"2025-11-25T08:36:51.963Z\",\"summary\":\"项目截止日期\",\"description\":\"Q4项目交付截止日期\",\"colorId\":\"11\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-12-15\"},\"end\":{\"date\":\"2025-12-15\"},\"iCalUID\":\"6cf6prqbnurhe6uj1nktdnfomk@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125163652.0
+  },
+  {
+    "tool_name": "mcp-google-calendar:create_calendar_event",
+    "original_name": "create_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Create a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "技术分享会",
+            "description": "分享最新的AI技术发展趋势",
+            "start": "2025-11-28",
+            "end": "2025-11-28",
+            "anyoneCanAddSelf": true,
+            "colorId": "10"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "技术分享会",
+            "description": "分享最新的AI技术发展趋势",
+            "start": "2025-11-28",
+            "end": "2025-11-28",
+            "anyoneCanAddSelf": true,
+            "colorId": "10"
+          }
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528119632350718\\\\\"\",\"id\":\"tkngu7qlu04au2e23eg6mnvcug\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=dGtuZ3U3cWx1MDRhdTJlMjNlZzZtbnZjdWcgbGlla29ubWNwQG0\",\"created\":\"2025-11-25T08:36:55.000Z\",\"updated\":\"2025-11-25T08:36:56.175Z\",\"summary\":\"技术分享会\",\"description\":\"分享最新的AI技术发展趋势\",\"colorId\":\"10\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-28\"},\"end\":{\"date\":\"2025-11-28\"},\"iCalUID\":\"tkngu7qlu04au2e23eg6mnvcug@google.com\",\"sequence\":0,\"anyoneCanAddSelf\":true,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125163656.0
+  },
+  {
+    "tool_name": "mcp-google-calendar:create_calendar_event",
+    "original_name": "create_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Create a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "团队周会",
+            "description": "讨论本周工作进展和下周计划",
+            "start": "2025-11-26",
+            "end": "2025-11-26",
+            "colorId": "6"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "团队周会",
+            "description": "讨论本周工作进展和下周计划",
+            "start": "2025-11-26",
+            "end": "2025-11-26",
+            "colorId": "6"
+          }
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528120000559902\\\\\"\",\"id\":\"m82sjin9eflksl8o0v24vq2m8o\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=bTgyc2ppbjllZmxrc2w4bzB2MjR2cTJtOG8gbGlla29ubWNwQG0\",\"created\":\"2025-11-25T08:40:00.000Z\",\"updated\":\"2025-11-25T08:40:00.279Z\",\"summary\":\"团队周会\",\"description\":\"讨论本周工作进展和下周计划\",\"colorId\":\"6\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-11-26\"},\"end\":{\"date\":\"2025-11-26\"},\"iCalUID\":\"m82sjin9eflksl8o0v24vq2m8o@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125164000.0
+  },
+  {
+    "tool_name": "mcp-google-calendar:create_calendar_event",
+    "original_name": "create_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Create a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "项目截止日期",
+            "description": "Q4项目交付截止日期",
+            "start": "2025-12-15",
+            "end": "2025-12-15",
+            "colorId": "11"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "项目截止日期",
+            "description": "Q4项目交付截止日期",
+            "start": "2025-12-15",
+            "end": "2025-12-15",
+            "colorId": "11"
+          }
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "extContent(type='text', text='{\"kind\":\"calendar#event\",\"etag\":\"\\\\\"3528120010099934\\\\\"\",\"id\":\"adevh4abnip8hdor9lurajgmh4\",\"status\":\"confirmed\",\"htmlLink\":\"https://www.google.com/calendar/event?eid=YWRldmg0YWJuaXA4aGRvcjlsdXJhamdtaDQgbGlla29ubWNwQG0\",\"created\":\"2025-11-25T08:40:04.000Z\",\"updated\":\"2025-11-25T08:40:05.049Z\",\"summary\":\"项目截止日期\",\"description\":\"Q4项目交付截止日期\",\"colorId\":\"11\",\"creator\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"organizer\":{\"email\":\"liekonmcp@gmail.com\",\"self\":true},\"start\":{\"date\":\"2025-12-15\"},\"end\":{\"date\":\"2025-12-15\"},\"iCalUID\":\"adevh4abnip8hdor9lurajgmh4@google.com\",\"sequence\":0,\"reminders\":{\"useDefault\":false,\"overrides\":[{\"method\":\"popup\",\"minutes\":30}]},\"eventType\":\"default\"}', annotations=None, meta=None)] structure",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251125164005.0
+  }
+]

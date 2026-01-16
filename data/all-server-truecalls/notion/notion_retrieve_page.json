@@ -1,0 +1,179 @@
+[
+  {
+    "tool_name": "notion:notion_retrieve_page",
+    "original_name": "notion_retrieve_page",
+    "server": "notion",
+    "tool_description": "Retrieve a page from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID of the page to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "page_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "page_id": "2c25bf41-9b20-80a2-9d6d-e80d7f050432",
+          "format": "markdown"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "page_id": "2c25bf41-9b20-80a2-9d6d-e80d7f050432",
+          "format": "markdown"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"page\",\n  \"id\": \"2c25bf41-9b20-80a2-9d6d-e80d7f050432\",\n  \"created_time\": \"2025-12-07T12:29:00.000Z\",\n  \"last_edited_time\": \"2025-12-07T12:35:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"cover\": null,\n  \"icon\": null,\n  \"parent\": {\n    \"type\": \"workspace\",\n    \"workspace\": true\n  },\n  \"archived\": false,\n  \"in_trash\": false,\n  \"is_locked\": false,\n  \"properties\": {\n    \"title\": {\n      \"id\": \"title\",\n      \"type\": \"title\",\n      \"title\": [\n        {\n          \"type\": \"text\",\n          \"text\": {\n            \"content\": \"mcp meeting\",\n            \"link\": null\n          },\n          \"annotations\": {\n            \"bold\": false,\n            \"italic\": false,\n            \"strikethrough\": false,\n            \"underline\": false,\n            \"code\": false,\n            \"color\": \"default\"\n          },\n          \"plain_text\": \"mcp meeting\",\n          \"href\": null\n        }\n      ]\n    }\n  },\n  \"url\": \"https://www.notion.so/mcp-meeting-2c25bf419b2080a29d6de80d7f050432\",\n  \"public_url\": null,\n  \"request_id\": \"0fe26b05-663a-4c80-a291-13a6e316b596\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251207203931.0
+  },
+  {
+    "tool_name": "notion:notion_retrieve_page",
+    "original_name": "notion_retrieve_page",
+    "server": "notion",
+    "tool_description": "Retrieve a page from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID of the page to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "page_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "page_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "page_id": "29c5bf41-9b20-8070-b271-fb3bcc083310",
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"page\",\n  \"id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\",\n  \"created_time\": \"2025-10-30T06:04:00.000Z\",\n  \"last_edited_time\": \"2025-12-07T12:09:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"cover\": null,\n  \"icon\": null,\n  \"parent\": {\n    \"type\": \"workspace\",\n    \"workspace\": true\n  },\n  \"archived\": false,\n  \"in_trash\": false,\n  \"is_locked\": false,\n  \"properties\": {\n    \"title\": {\n      \"id\": \"title\",\n      \"type\": \"title\",\n      \"title\": [\n        {\n          \"type\": \"text\",\n          \"text\": {\n            \"content\": \"Hello\",\n            \"link\": null\n          },\n          \"annotations\": {\n            \"bold\": false,\n            \"italic\": false,\n            \"strikethrough\": false,\n            \"underline\": false,\n            \"code\": false,\n            \"color\": \"default\"\n          },\n          \"plain_text\": \"Hello\",\n          \"href\": null\n        }\n      ]\n    }\n  },\n  \"url\": \"https://www.notion.so/Hello-29c5bf419b208070b271fb3bcc083310\",\n  \"public_url\": null,\n  \"request_id\": \"216120de-f012-4d9b-adbd-e98a50286c1a\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251207204023.0
+  },
+  {
+    "tool_name": "notion:notion_retrieve_page",
+    "original_name": "notion_retrieve_page",
+    "server": "notion",
+    "tool_description": "Retrieve a page from Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "description": "The ID of the page to retrieve.It should be a 32-character string (excluding hyphens) formatted as 8-4-4-4-12 with hyphens (-)."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      },
+      "required": [
+        "page_id"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "page_id": "2c25bf41-9b20-803a-a257-ce90f2adf892",
+          "format": "json"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "page_id": "2c25bf41-9b20-803a-a257-ce90f2adf892",
+          "format": "json"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"object\": \"page\",\n  \"id\": \"2c25bf41-9b20-803a-a257-ce90f2adf892\",\n  \"created_time\": \"2025-12-07T12:06:00.000Z\",\n  \"last_edited_time\": \"2025-12-07T12:29:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\n  },\n  \"cover\": null,\n  \"icon\": null,\n  \"parent\": {\n    \"type\": \"database_id\",\n    \"database_id\": \"2c25bf41-9b20-80e8-b3fe-f8b5c735d98b\"\n  },\n  \"archived\": false,\n  \"in_trash\": false,\n  \"is_locked\": false,\n  \"properties\": {\n    \"文本\": {\n      \"id\": \"M%3E%40p\",\n      \"type\": \"rich_text\",\n      \"rich_text\": [\n        {\n          \"type\": \"text\",\n          \"text\": {\n            \"content\": \"111\",\n            \"link\": null\n          },\n          \"annotations\": {\n            \"bold\": false,\n            \"italic\": false,\n            \"strikethrough\": false,\n            \"underline\": false,\n            \"code\": false,\n            \"color\": \"default\"\n          },\n          \"plain_text\": \"111\",\n          \"href\": null\n        }\n      ]\n    },\n    \"状态\": {\n      \"id\": \"vAG_\",\n      \"type\": \"status\",\n      \"status\": {\n        \"id\": \"a1dc1f13-76ce-418a-909d-7280c3d32778\",\n        \"name\": \"未开始\",\n        \"color\": \"default\"\n      }\n    },\n    \"名称\": {\n      \"id\": \"title\",\n      \"type\": \"title\",\n      \"title\": [\n        {\n          \"type\": \"text\",\n          \"text\": {\n            \"content\": \"MCPflow\",\n            \"link\": null\n          },\n          \"annotations\": {\n            \"bold\": false,\n            \"italic\": false,\n            \"strikethrough\": false,\n            \"underline\": false,\n            \"code\": false,\n            \"color\": \"default\"\n          },\n          \"plain_text\": \"MCPflow\",\n          \"href\": null\n        }\n      ]\n    }\n  },\n  \"url\": \"https://www.notion.so/MCPflow-2c25bf419b20803aa257ce90f2adf892\",\n  \"public_url\": null,\n  \"request_id\": \"946272d3-ceac-4dc4-baeb-0c5d5a54ff58\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251207204044.0
+  }
+]

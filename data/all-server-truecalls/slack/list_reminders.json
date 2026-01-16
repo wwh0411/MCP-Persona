@@ -1,0 +1,55 @@
+[
+  {
+    "tool_name": "slack:list_reminders",
+    "original_name": "list_reminders",
+    "server": "slack",
+    "tool_description": "Lists all reminders with their details for the authenticated Slack user; returns an empty list if no reminders exist.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"reminders\":[{\"complete_ts\":0,\"creator\":\"U09VA7B6ZV4\",\"id\":\"Rm0A00CL6077\",\"item\":null,\"recurrence\":null,\"recurring\":false,\"text\":\"完成项目文档的审核\",\"time\":1764208870,\"user\":\"U09VC8MEWCS\"}]}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "ok": true,
+          "reminders": [
+            {
+              "complete_ts": 0,
+              "creator": "U09VA7B6ZV4",
+              "id": "Rm0A00CL6077",
+              "item": null,
+              "recurrence": null,
+              "recurring": false,
+              "text": "完成项目文档的审核",
+              "time": 1764208870,
+              "user": "U09VC8MEWCS"
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127093649.0
+  }
+]

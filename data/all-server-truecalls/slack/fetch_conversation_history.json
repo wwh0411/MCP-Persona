@@ -1,0 +1,113 @@
+[
+  {
+    "tool_name": "slack:fetch_conversation_history",
+    "original_name": "fetch_conversation_history",
+    "server": "slack",
+    "tool_description": "Fetches a chronological list of messages and events from a specified Slack conversation, accessible by the authenticated user/bot, with options for pagination and time range filtering.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "The ID of the public channel, private channel, direct message, or multi-person direct message to fetch history from.\nExamples:\n  \"C1234567890\"\n  \"G0123456789\"\n  \"D0123456789\""
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Pagination cursor from `next_cursor` of a previous response to fetch subsequent pages. See Slack's pagination documentation for details.\nExample: \"dXNlcjpVMDYxTkZUVDA=\""
+        },
+        "inclusive": {
+          "type": "boolean",
+          "description": "Include messages with `latest` or `oldest` timestamps in the results; applies only when `latest` or `oldest` is specified.\nExamples:\n  \"true\"\n  \"false\""
+        },
+        "latest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "End of the time range of messages to include in results. Accepts a Unix timestamp or a Slack timestamp (e.g., '1234567890.000000').\nExample: \"1609459200.000000\""
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of messages to return per page (1-1000). Fewer may be returned if at the end of history or channel has fewer messages.\nExamples:\n  \"100\"\n  \"200\""
+        },
+        "oldest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Start of the time range of messages to include in results. Accepts a Unix timestamp or a Slack timestamp (e.g., '1234567890.000000').\nExample: \"1609372800.000000\""
+        }
+      },
+      "required": [
+        "channel"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "limit": 100,
+          "channel": "C09UWR06D55",
+          "oldest": "1609372800.000000",
+          "latest": "1809459200.000000",
+          "inclusive": true
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "limit": 100,
+          "channel": "C09UWR06D55",
+          "oldest": "1609372800.000000",
+          "latest": "1809459200.000000",
+          "inclusive": true
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"channel_actions_count\":0,\"channel_actions_ts\":null,\"has_more\":false,\"latest\":\"1809459200.000000\",\"messages\":[{\"client_msg_id\":\"2c3fd1b5-1a0b-4649-875a-4e54eb3f7aa1\",\"team\":\"T09VC8H9Z50\",\"text\":\"<!everyone> hurry up\",\"ts\":\"1764206494.830069\",\"type\":\"message\",\"user\":\"U09VA7B6ZV4\"},{\"subtype\":\"channel_join\",\"text\":\"<@U09VA7B6ZV4> 已加入此频道\",\"ts\":\"1764150212.958499\",\"type\":\"message\",\"user\":\"U09VA7B6ZV4\"}],\"ok\":true,\"oldest\":\"1609372800.000000\",\"pin_count\":0}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "channel_actions_count": 0,
+          "channel_actions_ts": null,
+          "has_more": false,
+          "latest": "1809459200.000000",
+          "messages": [
+            {
+              "client_msg_id": "2c3fd1b5-1a0b-4649-875a-4e54eb3f7aa1",
+              "team": "T09VC8H9Z50",
+              "text": "<!everyone> hurry up",
+              "ts": "1764206494.830069",
+              "type": "message",
+              "user": "U09VA7B6ZV4"
+            },
+            {
+              "subtype": "channel_join",
+              "text": "<@U09VA7B6ZV4> 已加入此频道",
+              "ts": "1764150212.958499",
+              "type": "message",
+              "user": "U09VA7B6ZV4"
+            }
+          ],
+          "ok": true,
+          "oldest": "1609372800.000000",
+          "pin_count": 0
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127092255.0
+  }
+]

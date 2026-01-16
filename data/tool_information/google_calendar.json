@@ -1,0 +1,222 @@
+{
+  "mcp-google-calendar:list_calendars": {
+    "name": "list_calendars",
+    "original_name": "list_calendars",
+    "server": "mcp-google-calendar",
+    "description": "List all calendars",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "mcp-google-calendar:list_calendar_events": {
+    "name": "list_calendar_events",
+    "original_name": "list_calendar_events",
+    "server": "mcp-google-calendar",
+    "description": "Get events from a calendar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "startsAt": {
+          "type": "string",
+          "description": "The start date of the events. Format: YYYY-MM-DD"
+        },
+        "endsAt": {
+          "type": "string",
+          "description": "The end date of the events. Format: YYYY-MM-DD"
+        },
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "required": [
+        "calendarId",
+        "startsAt",
+        "endsAt"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "mcp-google-calendar:create_calendar_event": {
+    "name": "create_calendar_event",
+    "original_name": "create_calendar_event",
+    "server": "mcp-google-calendar",
+    "description": "Create a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "mcp-google-calendar:get_calendar_event": {
+    "name": "get_calendar_event",
+    "original_name": "get_calendar_event",
+    "server": "mcp-google-calendar",
+    "description": "Get a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "mcp-google-calendar:edit_calendar_event": {
+    "name": "edit_calendar_event",
+    "original_name": "edit_calendar_event",
+    "server": "mcp-google-calendar",
+    "description": "Edit a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "mcp-google-calendar:delete_calendar_event": {
+    "name": "delete_calendar_event",
+    "original_name": "delete_calendar_event",
+    "server": "mcp-google-calendar",
+    "description": "Delete a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  }
+}

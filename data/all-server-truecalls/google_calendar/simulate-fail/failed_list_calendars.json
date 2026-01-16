@@ -1,0 +1,112 @@
+[
+  {
+    "tool_name": "google-calendar:list_calendars",
+    "original_name": "list_calendars",
+    "server": "mcp-google-calendar",
+    "tool_description": "List all calendars",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604496.696939802
+  },
+  {
+    "tool_name": "google-calendar:list_calendars",
+    "original_name": "list_calendars",
+    "server": "mcp-google-calendar",
+    "tool_description": "List all calendars",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "pageToken": 12345
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "pageToken": 12345
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604501.000083429
+  },
+  {
+    "tool_name": "google-calendar:list_calendars",
+    "original_name": "list_calendars",
+    "server": "mcp-google-calendar",
+    "tool_description": "List all calendars",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pageToken": {
+          "type": "string",
+          "description": "The next page token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "pageToken": ""
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "pageToken": ""
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604504.903711748
+  }
+]

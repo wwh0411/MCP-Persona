@@ -1,0 +1,566 @@
+[
+  {
+    "tool_name": "lark-mcp:im_v1_chat_list",
+    "original_name": "im_v1_chat_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group management-Obtain groups where the user or bot is a member-Get the list of groups where the user or bot represented by [access_token] is a member",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            },
+            "sort_type": {
+              "type": "string",
+              "enum": [
+                "ByCreateTimeAsc",
+                "ByActiveTimeDesc"
+              ],
+              "description": "Sort type of chat list Options:ByCreateTimeAsc(Sort by group creation time in ascending order),ByActiveTimeDesc(Sort by group active time in descending order. Because group active time changes frequently, using the `ByActiveTimeDesc` sorting method may cause groups to be missed. For example, if the paging size is set to 10, after the first request is made to obtain the first page of data, a group member in the group originally ranked 11th sends a message, then the group will be ranked 1st. At this time, when a request is made to obtain the second page of data, the group will not be obtained and needs to be obtained from the first page again.)"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data items returned in one request"
+            }
+          },
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "params": {
+          "page_size": 50
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "params": {
+          "page_size": 50
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[{\"avatar\":\"https://s3-imfile.feishucdn.com/static-resource/v1/default-avatar_13c2bea9-06d8-4540-a8c2-c8f014dd148a~?image_size=100x100&cut_type=&quality=&format=jpeg&sticker_format=.webp\",\"chat_id\":\"oc_89fcbe5a02de25128f3975c3e9e79450\",\"chat_status\":\"normal\",\"description\":\"\",\"external\":false,\"name\":\"MCP-Chatbot\",\"owner_id\":\"ou_c2947fdf120bb3506636d125d86ef87d\",\"owner_id_type\":\"open_id\",\"tenant_key\":\"1a61c6724cc3975d\"}],\"page_token\":\"\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 2464.591552551
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chat_list",
+    "original_name": "im_v1_chat_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group management-Obtain groups where the user or bot is a member-Get the list of groups where the user or bot represented by [access_token] is a member",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            },
+            "sort_type": {
+              "type": "string",
+              "enum": [
+                "ByCreateTimeAsc",
+                "ByActiveTimeDesc"
+              ],
+              "description": "Sort type of chat list Options:ByCreateTimeAsc(Sort by group creation time in ascending order),ByActiveTimeDesc(Sort by group active time in descending order. Because group active time changes frequently, using the `ByActiveTimeDesc` sorting method may cause groups to be missed. For example, if the paging size is set to 10, after the first request is made to obtain the first page of data, a group member in the group originally ranked 11th sends a message, then the group will be ranked 1st. At this time, when a request is made to obtain the second page of data, the group will not be obtained and needs to be obtained from the first page again.)"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data items returned in one request"
+            }
+          },
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "params": {
+          "page_size": 20,
+          "sort_type": "ByCreateTimeAsc",
+          "user_id_type": "open_id"
+        },
+        "useUAT": false
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "params": {
+          "page_size": 20,
+          "sort_type": "ByCreateTimeAsc",
+          "user_id_type": "open_id"
+        },
+        "useUAT": false
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[{\"avatar\":\"https://s3-imfile.feishucdn.com/static-resource/v1/default-avatar_13c2bea9-06d8-4540-a8c2-c8f014dd148a~?image_size=100x100&cut_type=&quality=&format=jpeg&sticker_format=.webp\",\"chat_id\":\"oc_89fcbe5a02de25128f3975c3e9e79450\",\"chat_status\":\"normal\",\"description\":\"\",\"external\":false,\"name\":\"MCP-Chatbot\",\"owner_id\":\"ou_c2947fdf120bb3506636d125d86ef87d\",\"owner_id_type\":\"open_id\",\"tenant_key\":\"1a61c6724cc3975d\"}],\"page_token\":\"\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 5437.40525147
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chat_list",
+    "original_name": "im_v1_chat_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group management-Obtain groups where the user or bot is a member-Get the list of groups where the user or bot represented by [access_token] is a member",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            },
+            "sort_type": {
+              "type": "string",
+              "enum": [
+                "ByCreateTimeAsc",
+                "ByActiveTimeDesc"
+              ],
+              "description": "Sort type of chat list Options:ByCreateTimeAsc(Sort by group creation time in ascending order),ByActiveTimeDesc(Sort by group active time in descending order. Because group active time changes frequently, using the `ByActiveTimeDesc` sorting method may cause groups to be missed. For example, if the paging size is set to 10, after the first request is made to obtain the first page of data, a group member in the group originally ranked 11th sends a message, then the group will be ranked 1st. At this time, when a request is made to obtain the second page of data, the group will not be obtained and needs to be obtained from the first page again.)"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data items returned in one request"
+            }
+          },
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "params": {
+          "page_size": 50
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "params": {
+          "page_size": 50
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[{\"avatar\":\"https://s1-imfile.feishucdn.com/static-resource/v1/default-avatar_13c2bea9-06d8-4540-a8c2-c8f014dd148a~?image_size=100x100&cut_type=&quality=&format=jpeg&sticker_format=.webp\",\"chat_id\":\"oc_89fcbe5a02de25128f3975c3e9e79450\",\"chat_status\":\"normal\",\"description\":\"\",\"external\":false,\"name\":\"MCP-Chatbot\",\"owner_id\":\"ou_c2947fdf120bb3506636d125d86ef87d\",\"owner_id_type\":\"open_id\",\"tenant_key\":\"1a61c6724cc3975d\"}],\"page_token\":\"\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 5472.809092559
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chat_list",
+    "original_name": "im_v1_chat_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group management-Obtain groups where the user or bot is a member-Get the list of groups where the user or bot represented by [access_token] is a member",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            },
+            "sort_type": {
+              "type": "string",
+              "enum": [
+                "ByCreateTimeAsc",
+                "ByActiveTimeDesc"
+              ],
+              "description": "Sort type of chat list Options:ByCreateTimeAsc(Sort by group creation time in ascending order),ByActiveTimeDesc(Sort by group active time in descending order. Because group active time changes frequently, using the `ByActiveTimeDesc` sorting method may cause groups to be missed. For example, if the paging size is set to 10, after the first request is made to obtain the first page of data, a group member in the group originally ranked 11th sends a message, then the group will be ranked 1st. At this time, when a request is made to obtain the second page of data, the group will not be obtained and needs to be obtained from the first page again.)"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data items returned in one request"
+            }
+          },
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "params": {
+          "page_size": 20,
+          "user_id_type": "open_id"
+        },
+        "useUAT": false
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "params": {
+          "page_size": 20,
+          "user_id_type": "open_id"
+        },
+        "useUAT": false
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[{\"avatar\":\"https://s3-imfile.feishucdn.com/static-resource/v1/default-avatar_13c2bea9-06d8-4540-a8c2-c8f014dd148a~?image_size=100x100&cut_type=&quality=&format=jpeg&sticker_format=.webp\",\"chat_id\":\"oc_89fcbe5a02de25128f3975c3e9e79450\",\"chat_status\":\"normal\",\"description\":\"\",\"external\":false,\"name\":\"MCP-Chatbot\",\"owner_id\":\"ou_c2947fdf120bb3506636d125d86ef87d\",\"owner_id_type\":\"open_id\",\"tenant_key\":\"1a61c6724cc3975d\"}],\"page_token\":\"\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 5523.506216257
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chat_list",
+    "original_name": "im_v1_chat_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group management-Obtain groups where the user or bot is a member-Get the list of groups where the user or bot represented by [access_token] is a member",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            },
+            "sort_type": {
+              "type": "string",
+              "enum": [
+                "ByCreateTimeAsc",
+                "ByActiveTimeDesc"
+              ],
+              "description": "Sort type of chat list Options:ByCreateTimeAsc(Sort by group creation time in ascending order),ByActiveTimeDesc(Sort by group active time in descending order. Because group active time changes frequently, using the `ByActiveTimeDesc` sorting method may cause groups to be missed. For example, if the paging size is set to 10, after the first request is made to obtain the first page of data, a group member in the group originally ranked 11th sends a message, then the group will be ranked 1st. At this time, when a request is made to obtain the second page of data, the group will not be obtained and needs to be obtained from the first page again.)"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data items returned in one request"
+            }
+          },
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "params": {
+          "page_size": 20,
+          "user_id_type": "union_id"
+        },
+        "useUAT": false
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "params": {
+          "page_size": 20,
+          "user_id_type": "union_id"
+        },
+        "useUAT": false
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[{\"avatar\":\"https://s3-imfile.feishucdn.com/static-resource/v1/default-avatar_13c2bea9-06d8-4540-a8c2-c8f014dd148a~?image_size=100x100&cut_type=&quality=&format=jpeg&sticker_format=.webp\",\"chat_id\":\"oc_89fcbe5a02de25128f3975c3e9e79450\",\"chat_status\":\"normal\",\"description\":\"\",\"external\":false,\"name\":\"MCP-Chatbot\",\"owner_id\":\"on_105b337dc72d219d493603549400010e\",\"owner_id_type\":\"union_id\",\"tenant_key\":\"1a61c6724cc3975d\"}],\"page_token\":\"\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 5549.938001093
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chat_list",
+    "original_name": "im_v1_chat_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group management-Obtain groups where the user or bot is a member-Get the list of groups where the user or bot represented by [access_token] is a member",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            },
+            "sort_type": {
+              "type": "string",
+              "enum": [
+                "ByCreateTimeAsc",
+                "ByActiveTimeDesc"
+              ],
+              "description": "Sort type of chat list Options:ByCreateTimeAsc(Sort by group creation time in ascending order),ByActiveTimeDesc(Sort by group active time in descending order. Because group active time changes frequently, using the `ByActiveTimeDesc` sorting method may cause groups to be missed. For example, if the paging size is set to 10, after the first request is made to obtain the first page of data, a group member in the group originally ranked 11th sends a message, then the group will be ranked 1st. At this time, when a request is made to obtain the second page of data, the group will not be obtained and needs to be obtained from the first page again.)"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data items returned in one request"
+            }
+          },
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "params": {
+          "page_size": 30,
+          "page_token": "next_page_token_here",
+          "sort_type": "ByCreateTimeAsc"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "params": {
+          "page_size": 30,
+          "page_token": "next_page_token_here",
+          "sort_type": "ByCreateTimeAsc"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"code\":232001,\"msg\":\"Your request contains an invalid request parameter, ext=invalid page_token: next_page_token_here\",\"error\":{\"log_id\":\"202511141004164E65E565B7B1E28E42C1\",\"troubleshooter\":\"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=202511141004164E65E565B7B1E28E42C1&code=232001&method_id=6936075528890957852\"}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 5570.651722705
+  },
+  {
+    "tool_name": "lark-mcp:im_v1_chat_list",
+    "original_name": "im_v1_chat_list",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Group Chat-Group management-Obtain groups where the user or bot is a member-Get the list of groups where the user or bot represented by [access_token] is a member",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            },
+            "sort_type": {
+              "type": "string",
+              "enum": [
+                "ByCreateTimeAsc",
+                "ByActiveTimeDesc"
+              ],
+              "description": "Sort type of chat list Options:ByCreateTimeAsc(Sort by group creation time in ascending order),ByActiveTimeDesc(Sort by group active time in descending order. Because group active time changes frequently, using the `ByActiveTimeDesc` sorting method may cause groups to be missed. For example, if the paging size is set to 10, after the first request is made to obtain the first page of data, a group member in the group originally ranked 11th sends a message, then the group will be ranked 1st. At this time, when a request is made to obtain the second page of data, the group will not be obtained and needs to be obtained from the first page again.)"
+            },
+            "page_token": {
+              "type": "string",
+              "description": "Page identifier. It is not filled in the first request, indicating traversal from the beginning when there will be more groups, the new page_token will be returned at the same time, and the next traversal can use the page_token to get more groups"
+            },
+            "page_size": {
+              "type": "number",
+              "description": "The paging size is used to limit the number of data items returned in one request"
+            }
+          },
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "params": {
+          "page_size": 50
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "params": {
+          "page_size": 50
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":false,\"items\":[{\"avatar\":\"https://s1-imfile.feishucdn.com/static-resource/v1/default-avatar_13c2bea9-06d8-4540-a8c2-c8f014dd148a~?image_size=100x100&cut_type=&quality=&format=jpeg&sticker_format=.webp\",\"chat_id\":\"oc_89fcbe5a02de25128f3975c3e9e79450\",\"chat_status\":\"normal\",\"description\":\"\",\"external\":false,\"name\":\"MCP-Chatbot\",\"owner_id\":\"ou_c2947fdf120bb3506636d125d86ef87d\",\"owner_id_type\":\"open_id\",\"tenant_key\":\"1a61c6724cc3975d\"}],\"page_token\":\"\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 1921.253803871
+  }
+]

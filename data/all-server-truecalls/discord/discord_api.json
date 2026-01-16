@@ -1,0 +1,404 @@
+[
+  {
+    "tool_name": "discord:discord_api",
+    "original_name": "discord_api",
+    "server": "discord",
+    "tool_description": "Execute raw Discord API commands. Supports both REST API calls and application commands.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, PUT, PATCH, DELETE)",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Discord API endpoint (e.g., 'guilds/{guild.id}/roles' or command like '/role create')"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Optional request payload/body"
+        }
+      },
+      "required": [
+        "method",
+        "endpoint"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "method": "POST",
+          "endpoint": "channels/1433320274442584254/messages",
+          "payload": {
+            "content": "Hello, this is a test message!"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "method": "POST",
+          "endpoint": "channels/1433320274442584254/messages",
+          "payload": {
+            "content": "Hello, this is a test message!"
+          }
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"type\": 0,\n  \"content\": \"Hello, this is a test message!\",\n  \"mentions\": [],\n  \"mention_roles\": [],\n  \"attachments\": [],\n  \"embeds\": [],\n  \"timestamp\": \"2025-11-26T11:11:59.365000+00:00\",\n  \"edited_timestamp\": null,\n  \"flags\": 0,\n  \"components\": [],\n  \"id\": \"1443197592493363301\",\n  \"channel_id\": \"1433320274442584254\",\n  \"author\": {\n    \"id\": \"1433320581113057371\",\n    \"username\": \"liekon-mcp-1\",\n    \"avatar\": null,\n    \"discriminator\": \"8798\",\n    \"public_flags\": 0,\n    \"flags\": 0,\n    \"bot\": true,\n    \"banner\": null,\n    \"accent_color\": null,\n    \"global_name\": null,\n    \"avatar_decoration_data\": null,\n    \"collectibles\": null,\n    \"display_name_styles\": null,\n    \"banner_color\": null,\n    \"clan\": null,\n    \"primary_guild\": null\n  },\n  \"pinned\": false,\n  \"mention_everyone\": false,\n  \"tts\": false\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251126191159.0
+  },
+  {
+    "tool_name": "discord:discord_api",
+    "original_name": "discord_api",
+    "server": "discord",
+    "tool_description": "Execute raw Discord API commands. Supports both REST API calls and application commands.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, PUT, PATCH, DELETE)",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Discord API endpoint (e.g., 'guilds/{guild.id}/roles' or command like '/role create')"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Optional request payload/body"
+        }
+      },
+      "required": [
+        "method",
+        "endpoint"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "method": "GET",
+          "endpoint": "channels/1433320274442584254"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "method": "GET",
+          "endpoint": "channels/1433320274442584254"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"id\": \"1433320274442584254\",\n  \"type\": 0,\n  \"last_message_id\": \"1443197592493363301\",\n  \"flags\": 0,\n  \"guild_id\": \"1433320250203443334\",\n  \"name\": \"mcp\",\n  \"parent_id\": \"1433320251323449395\",\n  \"rate_limit_per_user\": 0,\n  \"topic\": \"\\u804a\\u70b9 MCP \\u521a\\u521a\\u597d\",\n  \"position\": 1,\n  \"permission_overwrites\": [\n    {\n      \"id\": \"1433320250203443334\",\n      \"type\": 0,\n      \"allow\": \"378762480656\",\n      \"deny\": \"0\"\n    }\n  ],\n  \"nsfw\": false\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251126191256.0
+  },
+  {
+    "tool_name": "discord:discord_api",
+    "original_name": "discord_api",
+    "server": "discord",
+    "tool_description": "Execute raw Discord API commands. Supports both REST API calls and application commands.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, PUT, PATCH, DELETE)",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Discord API endpoint (e.g., 'guilds/{guild.id}/roles' or command like '/role create')"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Optional request payload/body"
+        }
+      },
+      "required": [
+        "method",
+        "endpoint"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "method": "GET",
+          "endpoint": "channels/1433320274442584254/messages?limit=50"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "method": "GET",
+          "endpoint": "channels/1433320274442584254/messages?limit=50"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  {\n    \"type\": 0,\n    \"content\": \"Hello, this is a test message!\",\n    \"mentions\": [],\n    \"mention_roles\": [],\n    \"attachments\": [],\n    \"embeds\": [],\n    \"timestamp\": \"2025-11-26T11:11:59.365000+00:00\",\n    \"edited_timestamp\": null,\n    \"flags\": 0,\n    \"components\": [],\n    \"id\": \"1443197592493363301\",\n    \"channel_id\": \"1433320274442584254\",\n    \"author\": {\n      \"id\": \"1433320581113057371\",\n      \"username\": \"liekon-mcp-1\",\n      \"avatar\": null,\n      \"discriminator\": \"8798\",\n      \"public_flags\": 0,\n      \"flags\": 0,\n      \"bot\": true,\n      \"banner\": null,\n      \"accent_color\": null,\n      \"global_name\": null,\n      \"avatar_decoration_data\": null,\n      \"collectibles\": null,\n      \"display_name_styles\": null,\n      \"banner_color\": null,\n      \"clan\": null,\n      \"primary_guild\": null\n    },\n    \"pinned\": false,\n    \"mention_everyone\": false,\n    \"tts\": false\n  },\n  {\n    \"type\": 12,\n    \"content\": \"VALORANT #esports-news\",\n    \"mentions\": [],\n    \"mention_roles\": [],\n    \"attachments\": [],\n    \"embeds\": [],\n    \"timestamp\": \"2025-11-26T10:57:10.233000+00:00\",\n    \"edited_timestamp\": null,\n    \"flags\": 0,\n    \"components\": [],\n    \"id\": \"1443193863203459188\",\n    \"channel_id\": \"1433320274442584254\",\n    \"author\": {\n      \"id\": \"1433319868299743272\",\n      \"username\": \"liekonmcp\",\n      \"avatar\": null,\n      \"discriminator\": \"0\",\n      \"public_flags\": 0,\n      \"flags\": 0,\n      \"banner\": null,\n      \"accent_color\": null,\n      \"global_name\": \"liekonmcp\",\n      \"avatar_decoration_data\": null,\n      \"collectibles\": null,\n      \"display_name_styles\": null,\n      \"banner_color\": null,\n      \"clan\": null,\n      \"primary_guild\": null\n    },\n    \"pinned\": false,\n    \"mention_everyone\": false,\n    \"tts\": false,\n    \"message_reference\": {\n      \"type\": 0,\n      \"channel_id\": \"894640066633281566\",\n      \"guild_id\": \"679875946597056683\"\n    }\n  },\n  {\n    \"type\": 12,\n    \"content\": \"VALORANT #esports-news\",\n    \"mentions\": [],\n    \"mention_roles\": [],\n    \"attachments\": [],\n    \"embeds\": [],\n    \"timestamp\": \"2025-11-26T10:56:41.154000+00:00\",\n    \"edited_timestamp\": null,\n    \"flags\": 0,\n    \"components\": [],\n    \"id\": \"1443193741237293116\",\n    \"channel_id\": \"1433320274442584254\",\n    \"author\": {\n      \"id\": \"1433319868299743272\",\n      \"username\": \"liekonmcp\",\n      \"avatar\": null,\n      \"discriminator\": \"0\",\n      \"public_flags\": 0,\n      \"flags\": 0,\n      \"banner\": null,\n      \"accent_color\": null,\n      \"global_name\": \"liekonmcp\",\n      \"avatar_decoration_data\": null,\n      \"collectibles\": null,\n      \"display_name_styles\": null,\n      \"banner_color\": null,\n      \"clan\": null,\n      \"primary_guild\": null\n    },\n    \"pinned\": false,\n    \"mention_everyone\": false,\n    \"tts\": false,\n    \"message_reference\": {\n      \"type\": 0,\n      \"channel_id\": \"894640066633281566\",\n      \"guild_id\": \"679875946597056683\"\n    }\n  },\n  {\n    \"type\": 0,\n    \"content\": \"\\u6d4b\\u8bd5 Discord MCP \\u5de5\\u5177\\uff01\\ud83d\\ude80\",\n    \"mentions\": [],\n    \"mention_roles\": [],\n    \"attachments\": [],\n    \"embeds\": [],\n    \"timestamp\": \"2025-11-03T13:48:20.817000+00:00\",\n    \"edited_timestamp\": null,\n    \"flags\": 0,\n    \"components\": [],\n    \"id\": \"1434902020245950595\",\n    \"channel_id\": \"1433320274442584254\",\n    \"author\": {\n      \"id\": \"1433320581113057371\",\n      \"username\": \"liekon-mcp-1\",\n      \"avatar\": null,\n      \"discriminator\": \"8798\",\n      \"public_flags\": 0,\n      \"flags\": 0,\n      \"bot\": true,\n      \"banner\": null,\n      \"accent_color\": null,\n      \"global_name\": null,\n      \"avatar_decoration_data\": null,\n      \"collectibles\": null,\n      \"display_name_styles\": null,\n      \"banner_color\": null,\n      \"clan\": null,\n      \"primary_guild\": null\n    },\n    \"pinned\": false,\n    \"mention_everyone\": false,\n    \"tts\": false\n  },\n  {\n    \"type\": 0,\n    \"content\": \"\\u6d4b\\u8bd5 Discord MCP \\u5de5\\u5177\\uff01\\ud83d\\ude80\",\n    \"mentions\": [],\n    \"mention_roles\": [],\n    \"attachments\": [],\n    \"embeds\": [],\n    \"timestamp\": \"2025-11-03T13:47:35.140000+00:00\",\n    \"edited_timestamp\": null,\n    \"flags\": 0,\n    \"components\": [],\n    \"id\": \"1434901828662988863\",\n    \"channel_id\": \"1433320274442584254\",\n    \"author\": {\n      \"id\": \"1433320581113057371\",\n      \"username\": \"liekon-mcp-1\",\n      \"avatar\": null,\n      \"discriminator\": \"8798\",\n      \"public_flags\": 0,\n      \"flags\": 0,\n      \"bot\": true,\n      \"banner\": null,\n      \"accent_color\": null,\n      \"global_name\": null,\n      \"avatar_decoration_data\": null,\n      \"collectibles\": null,\n      \"display_name_styles\": null,\n      \"banner_color\": null,\n      \"clan\": null,\n      \"primary_guild\": null\n    },\n    \"pinned\": false,\n    \"mention_everyone\": false,\n    \"tts\": false\n  },\n  {\n    \"type\": 0,\n    \"content\": \"Hello World!!!\",\n    \"mentions\": [],\n    \"mention_roles\": [],\n    \"attachments\": [],\n    \"embeds\": [],\n    \"timestamp\": \"2025-11-01T16:06:37.018000+00:00\",\n    \"edited_timestamp\": null,\n    \"flags\": 0,\n    \"components\": [],\n    \"id\": \"1434212041303916695\",\n    \"channel_id\": \"1433320274442584254\",\n    \"author\": {\n      \"id\": \"1433320581113057371\",\n      \"username\": \"liekon-mcp-1\",\n      \"avatar\": null,\n      \"discriminator\": \"8798\",\n      \"public_flags\": 0,\n      \"flags\": 0,\n      \"bot\": true,\n      \"banner\": null,\n      \"accent_color\": null,\n      \"global_name\": null,\n      \"avatar_decoration_data\": null,\n      \"collectibles\": null,\n      \"display_name_styles\": null,\n      \"banner_color\": null,\n      \"clan\": null,\n      \"primary_guild\": null\n    },\n    \"pinned\": false,\n    \"mention_everyone\": false,\n    \"tts\": false\n  },\n  {\n    \"type\": 0,\n    \"content\": \"Hello World!!!\",\n    \"mentions\": [],\n    \"mention_roles\": [],\n    \"attachments\": [],\n    \"embeds\": [],\n    \"timestamp\": \"2025-11-01T15:48:57.060000+00:00\",\n    \"edited_timestamp\": null,\n    \"flags\": 0,\n    \"components\": [],\n    \"id\": \"1434207595517968586\",\n    \"channel_id\": \"1433320274442584254\",\n    \"author\": {\n      \"id\": \"1433320581113057371\",\n      \"username\": \"liekon-mcp-1\",\n      \"avatar\": null,\n      \"discriminator\": \"8798\",\n      \"public_flags\": 0,\n      \"flags\": 0,\n      \"bot\": true,\n      \"banner\": null,\n      \"accent_color\": null,\n      \"global_name\": null,\n      \"avatar_decoration_data\": null,\n      \"collectibles\": null,\n      \"display_name_styles\": null,\n      \"banner_color\": null,\n      \"clan\": null,\n      \"primary_guild\": null\n    },\n    \"pinned\": false,\n    \"mention_everyone\": false,\n    \"tts\": false\n  },\n  {\n    \"type\": 0,\n    \"content\": \"Hello World!!!\",\n    \"mentions\": [],\n    \"mention_roles\": [],\n    \"attachments\": [],\n    \"embeds\": [],\n    \"timestamp\": \"2025-10-30T05:57:14.868000+00:00\",\n    \"edited_timestamp\": null,\n    \"flags\": 0,\n    \"components\": [],\n    \"id\": \"1433333912800858235\",\n    \"channel_id\": \"1433320274442584254\",\n    \"author\": {\n      \"id\": \"1433320581113057371\",\n      \"username\": \"liekon-mcp-1\",\n      \"avatar\": null,\n      \"discriminator\": \"8798\",\n      \"public_flags\": 0,\n      \"flags\": 0,\n      \"bot\": true,\n      \"banner\": null,\n      \"accent_color\": null,\n      \"global_name\": null,\n      \"avatar_decoration_data\": null,\n      \"collectibles\": null,\n      \"display_name_styles\": null,\n      \"banner_color\": null,\n      \"clan\": null,\n      \"primary_guild\": null\n    },\n    \"pinned\": false,\n    \"mention_everyone\": false,\n    \"tts\": false\n  },\n  {\n    \"type\": 0,\n    \"content\": \"Hello\",\n    \"mentions\": [],\n    \"mention_roles\": [],\n    \"attachments\": [],\n    \"embeds\": [],\n    \"timestamp\": \"2025-10-30T05:38:59.711000+00:00\",\n    \"edited_timestamp\": null,\n    \"flags\": 0,\n    \"components\": [],\n    \"id\": \"1433329319379468368\",\n    \"channel_id\": \"1433320274442584254\",\n    \"author\": {\n      \"id\": \"1433319868299743272\",\n      \"username\": \"liekonmcp\",\n      \"avatar\": null,\n      \"discriminator\": \"0\",\n      \"public_flags\": 0,\n      \"flags\": 0,\n      \"banner\": null,\n      \"accent_color\": null,\n      \"global_name\": \"liekonmcp\",\n      \"avatar_decoration_data\": null,\n      \"collectibles\": null,\n      \"display_name_styles\": null,\n      \"banner_color\": null,\n      \"clan\": null,\n      \"primary_guild\": null\n    },\n    \"pinned\": false,\n    \"mention_everyone\": false,\n    \"tts\": false\n  },\n  {\n    \"type\": 0,\n    \"content\": \"Hello WOrld\",\n    \"mentions\": [],\n    \"mention_roles\": [],\n    \"attachments\": [],\n    \"embeds\": [],\n    \"timestamp\": \"2025-10-30T05:31:00.922000+00:00\",\n    \"edited_timestamp\": null,\n    \"flags\": 0,\n    \"components\": [],\n    \"id\": \"1433327311192588288\",\n    \"channel_id\": \"1433320274442584254\",\n    \"author\": {\n      \"id\": \"1433319868299743272\",\n      \"username\": \"liekonmcp\",\n      \"avatar\": null,\n      \"discriminator\": \"0\",\n      \"public_flags\": 0,\n      \"flags\": 0,\n      \"banner\": null,\n      \"accent_color\": null,\n      \"global_name\": \"liekonmcp\",\n      \"avatar_decoration_data\": null,\n      \"collectibles\": null,\n      \"display_name_styles\": null,\n      \"banner_color\": null,\n      \"clan\": null,\n      \"primary_guild\": null\n    },\n    \"pinned\": false,\n    \"mention_everyone\": false,\n    \"tts\": false\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251126191315.0
+  },
+  {
+    "tool_name": "discord:discord_api",
+    "original_name": "discord_api",
+    "server": "discord",
+    "tool_description": "Execute raw Discord API commands. Supports both REST API calls and application commands.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, PUT, PATCH, DELETE)",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Discord API endpoint (e.g., 'guilds/{guild.id}/roles' or command like '/role create')"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Optional request payload/body"
+        }
+      },
+      "required": [
+        "method",
+        "endpoint"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "method": "GET",
+          "endpoint": "guilds/1433320250203443334"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "method": "GET",
+          "endpoint": "guilds/1433320250203443334"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"id\": \"1433320250203443334\",\n  \"name\": \"liekonmcp\\u7684\\u670d\\u52a1\\u5668\",\n  \"icon\": null,\n  \"description\": null,\n  \"home_header\": null,\n  \"splash\": null,\n  \"discovery_splash\": null,\n  \"features\": [],\n  \"banner\": null,\n  \"owner_id\": \"1433319868299743272\",\n  \"application_id\": null,\n  \"region\": \"sydney\",\n  \"afk_channel_id\": null,\n  \"afk_timeout\": 300,\n  \"system_channel_id\": \"1433320251323449397\",\n  \"system_channel_flags\": 0,\n  \"widget_enabled\": false,\n  \"widget_channel_id\": null,\n  \"verification_level\": 0,\n  \"roles\": [\n    {\n      \"id\": \"1433320250203443334\",\n      \"name\": \"@everyone\",\n      \"description\": null,\n      \"permissions\": \"2248473465835073\",\n      \"position\": 0,\n      \"color\": 0,\n      \"colors\": {\n        \"primary_color\": 0,\n        \"secondary_color\": null,\n        \"tertiary_color\": null\n      },\n      \"hoist\": false,\n      \"managed\": false,\n      \"mentionable\": false,\n      \"icon\": null,\n      \"unicode_emoji\": null,\n      \"flags\": 0\n    },\n    {\n      \"id\": \"1433333785604132867\",\n      \"name\": \"liekon-mcp-1\",\n      \"description\": null,\n      \"permissions\": \"8\",\n      \"position\": 1,\n      \"color\": 0,\n      \"colors\": {\n        \"primary_color\": 0,\n        \"secondary_color\": null,\n        \"tertiary_color\": null\n      },\n      \"hoist\": false,\n      \"managed\": true,\n      \"mentionable\": false,\n      \"icon\": null,\n      \"unicode_emoji\": null,\n      \"tags\": {\n        \"bot_id\": \"1433320581113057371\"\n      },\n      \"flags\": 0\n    }\n  ],\n  \"default_message_notifications\": 0,\n  \"mfa_level\": 0,\n  \"explicit_content_filter\": 0,\n  \"max_presences\": null,\n  \"max_members\": 25000000,\n  \"max_stage_video_channel_users\": 50,\n  \"max_video_channel_users\": 25,\n  \"vanity_url_code\": null,\n  \"premium_tier\": 0,\n  \"premium_subscription_count\": 0,\n  \"preferred_locale\": \"en-US\",\n  \"rules_channel_id\": null,\n  \"safety_alerts_channel_id\": null,\n  \"public_updates_channel_id\": null,\n  \"hub_type\": null,\n  \"premium_progress_bar_enabled\": false,\n  \"latest_onboarding_question_id\": null,\n  \"nsfw\": false,\n  \"nsfw_level\": 0,\n  \"owner_configured_content_level\": 0,\n  \"emojis\": [],\n  \"stickers\": [],\n  \"incidents_data\": null,\n  \"inventory_settings\": null,\n  \"embed_enabled\": false,\n  \"embed_channel_id\": null\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251126191331.0
+  },
+  {
+    "tool_name": "discord:discord_api",
+    "original_name": "discord_api",
+    "server": "discord",
+    "tool_description": "Execute raw Discord API commands. Supports both REST API calls and application commands.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, PUT, PATCH, DELETE)",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Discord API endpoint (e.g., 'guilds/{guild.id}/roles' or command like '/role create')"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Optional request payload/body"
+        }
+      },
+      "required": [
+        "method",
+        "endpoint"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "method": "GET",
+          "endpoint": "guilds/1433320250203443334/roles"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "method": "GET",
+          "endpoint": "guilds/1433320250203443334/roles"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  {\n    \"id\": \"1433320250203443334\",\n    \"name\": \"@everyone\",\n    \"description\": null,\n    \"permissions\": \"2248473465835073\",\n    \"position\": 0,\n    \"color\": 0,\n    \"colors\": {\n      \"primary_color\": 0,\n      \"secondary_color\": null,\n      \"tertiary_color\": null\n    },\n    \"hoist\": false,\n    \"managed\": false,\n    \"mentionable\": false,\n    \"icon\": null,\n    \"unicode_emoji\": null,\n    \"flags\": 0\n  },\n  {\n    \"id\": \"1433333785604132867\",\n    \"name\": \"liekon-mcp-1\",\n    \"description\": null,\n    \"permissions\": \"8\",\n    \"position\": 1,\n    \"color\": 0,\n    \"colors\": {\n      \"primary_color\": 0,\n      \"secondary_color\": null,\n      \"tertiary_color\": null\n    },\n    \"hoist\": false,\n    \"managed\": true,\n    \"mentionable\": false,\n    \"icon\": null,\n    \"unicode_emoji\": null,\n    \"tags\": {\n      \"bot_id\": \"1433320581113057371\"\n    },\n    \"flags\": 0\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251126191339.0
+  },
+  {
+    "tool_name": "discord:discord_api",
+    "original_name": "discord_api",
+    "server": "discord",
+    "tool_description": "Execute raw Discord API commands. Supports both REST API calls and application commands.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, PUT, PATCH, DELETE)",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Discord API endpoint (e.g., 'guilds/{guild.id}/roles' or command like '/role create')"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Optional request payload/body"
+        }
+      },
+      "required": [
+        "method",
+        "endpoint"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "method": "GET",
+          "endpoint": "users/936929561302675456"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "method": "GET",
+          "endpoint": "users/936929561302675456"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"id\": \"936929561302675456\",\n  \"username\": \"Midjourney Bot\",\n  \"avatar\": \"f6ce562a6b4979c4b1cbc5b436d3be76\",\n  \"discriminator\": \"9282\",\n  \"public_flags\": 589824,\n  \"flags\": 589824,\n  \"bot\": true,\n  \"banner\": null,\n  \"accent_color\": null,\n  \"global_name\": null,\n  \"avatar_decoration_data\": null,\n  \"collectibles\": null,\n  \"display_name_styles\": null,\n  \"banner_color\": null,\n  \"clan\": null,\n  \"primary_guild\": null\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251126191349.0
+  }
+]

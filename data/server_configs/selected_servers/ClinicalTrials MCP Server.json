@@ -1,0 +1,17 @@
+{
+    "mcpServers": {
+        "clinicaltrials-mcp-server": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@smithery/cli@latest",
+                "run",
+                "@JackKuo666/clinicaltrials-mcp-server",
+                "--key",
+                "f8d282b4-ce81-437f-971a-2abd78abc37a",
+                "--profile",
+                "handicapped-trout-pXPrQI"
+            ]
+        }
+    }
+}

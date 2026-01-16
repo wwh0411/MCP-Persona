@@ -1,0 +1,260 @@
+[
+  {
+    "tool_name": "slack:list_files_with_filters_in_slack",
+    "original_name": "list_files_with_filters_in_slack",
+    "server": "slack",
+    "tool_description": "Lists files and their metadata within a Slack workspace, filterable by user, channel, timestamp, or type; this action returns metadata only, not file content.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "Filter files appearing in a specific channel, indicated by its Slack Channel ID.\nExamples:\n  \"C1234567890\"\n  \"G0abcdef0\""
+        },
+        "count": {
+          "type": "string",
+          "description": "Specifies the number of files to return per page. Default is 100, maximum is 1000.\nExamples:\n  \"100\"\n  \"50\"\n  \"1000\""
+        },
+        "page": {
+          "type": "string",
+          "description": "Specifies the page number of the results to retrieve when paginating. Default is 1.\nExamples:\n  \"1\"\n  \"2\""
+        },
+        "show_files_hidden_by_limit": {
+          "type": "boolean",
+          "description": "Show truncated file info for files hidden due to being too old or if the team owning the file is over the storage limit.\nExamples:\n  true\n  false"
+        },
+        "ts_from": {
+          "type": "integer",
+          "description": "Filter files created after this Unix timestamp (inclusive).\nExample: \"1678886400\""
+        },
+        "ts_to": {
+          "type": "integer",
+          "description": "Filter files created before this Unix timestamp (inclusive).\nExample: \"1678972800\""
+        },
+        "types": {
+          "type": "string",
+          "description": "Filter files by types (comma-separated: 'images,pdfs'). Default 'all' for all types. Common: `all`, `spaces` (posts), `snippets`, `images`, `gdocs`, `zips`, `pdfs`.\nExamples:\n  \"images\"\n  \"pdfs\"\n  \"images,pdfs\"\n  \"all\"\n  \"spaces,snippets\""
+        },
+        "user": {
+          "type": "string",
+          "description": "Filter files created by a single user. Provide the Slack User ID.\nExamples:\n  \"W1234567890\"\n  \"U0abcdef0\""
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "count": "100",
+          "page": "1",
+          "channel": "C09UWR06D55",
+          "types": "images,pdfs",
+          "show_files_hidden_by_limit": false
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "count": "100",
+          "page": "1",
+          "channel": "C09UWR06D55",
+          "types": "images,pdfs",
+          "show_files_hidden_by_limit": false
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"files\":[{\"channels\":[\"C09UWR06D55\"],\"comments_count\":0,\"created\":1764206324,\"display_as_bot\":false,\"editable\":false,\"external_type\":\"\",\"filetype\":\"pdf\",\"groups\":[],\"id\":\"F09V2AW0N8P\",\"ims\":[],\"is_external\":false,\"is_public\":true,\"media_display_type\":\"unknown\",\"mimetype\":\"application/pdf\",\"mode\":\"hosted\",\"name\":\"alpha101.pdf\",\"permalink\":\"https://mcp-flow.slack.com/files/U09VA7B6ZV4/F09V2AW0N8P/alpha101.pdf\",\"pretty_type\":\"PDF\",\"public_url_shared\":false,\"size\":244416,\"thumb_pdf\":\"https://files.slack.com/files-tmb/T09VC8H9Z50-F09V2AW0N8P-1831a375f0/alpha101_thumb_pdf.png\",\"thumb_pdf_h\":1210,\"thumb_pdf_w\":935,\"timestamp\":1764206324,\"title\":\"alpha101.pdf\",\"url_private\":\"https://files.slack.com/files-pri/T09VC8H9Z50-F09V2AW0N8P/alpha101.pdf\",\"url_private_download\":\"https://files.slack.com/files-pri/T09VC8H9Z50-F09V2AW0N8P/download/alpha101.pdf\",\"user\":\"U09VA7B6ZV4\",\"user_team\":\"T09VC8H9Z50\",\"username\":\"\"}],\"ok\":true,\"paging\":{\"count\":100,\"page\":1,\"pages\":1,\"total\":1}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "files": [
+            {
+              "channels": [
+                "C09UWR06D55"
+              ],
+              "comments_count": 0,
+              "created": 1764206324,
+              "display_as_bot": false,
+              "editable": false,
+              "external_type": "",
+              "filetype": "pdf",
+              "groups": [],
+              "id": "F09V2AW0N8P",
+              "ims": [],
+              "is_external": false,
+              "is_public": true,
+              "media_display_type": "unknown",
+              "mimetype": "application/pdf",
+              "mode": "hosted",
+              "name": "alpha101.pdf",
+              "permalink": "https://mcp-flow.slack.com/files/U09VA7B6ZV4/F09V2AW0N8P/alpha101.pdf",
+              "pretty_type": "PDF",
+              "public_url_shared": false,
+              "size": 244416,
+              "thumb_pdf": "https://files.slack.com/files-tmb/T09VC8H9Z50-F09V2AW0N8P-1831a375f0/alpha101_thumb_pdf.png",
+              "thumb_pdf_h": 1210,
+              "thumb_pdf_w": 935,
+              "timestamp": 1764206324,
+              "title": "alpha101.pdf",
+              "url_private": "https://files.slack.com/files-pri/T09VC8H9Z50-F09V2AW0N8P/alpha101.pdf",
+              "url_private_download": "https://files.slack.com/files-pri/T09VC8H9Z50-F09V2AW0N8P/download/alpha101.pdf",
+              "user": "U09VA7B6ZV4",
+              "user_team": "T09VC8H9Z50",
+              "username": ""
+            }
+          ],
+          "ok": true,
+          "paging": {
+            "count": 100,
+            "page": 1,
+            "pages": 1,
+            "total": 1
+          }
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127091954.0
+  },
+  {
+    "tool_name": "slack:list_files_with_filters_in_slack",
+    "original_name": "list_files_with_filters_in_slack",
+    "server": "slack",
+    "tool_description": "Lists files and their metadata within a Slack workspace, filterable by user, channel, timestamp, or type; this action returns metadata only, not file content.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "Filter files appearing in a specific channel, indicated by its Slack Channel ID.\nExamples:\n  \"C1234567890\"\n  \"G0abcdef0\""
+        },
+        "count": {
+          "type": "string",
+          "description": "Specifies the number of files to return per page. Default is 100, maximum is 1000.\nExamples:\n  \"100\"\n  \"50\"\n  \"1000\""
+        },
+        "page": {
+          "type": "string",
+          "description": "Specifies the page number of the results to retrieve when paginating. Default is 1.\nExamples:\n  \"1\"\n  \"2\""
+        },
+        "show_files_hidden_by_limit": {
+          "type": "boolean",
+          "description": "Show truncated file info for files hidden due to being too old or if the team owning the file is over the storage limit.\nExamples:\n  true\n  false"
+        },
+        "ts_from": {
+          "type": "integer",
+          "description": "Filter files created after this Unix timestamp (inclusive).\nExample: \"1678886400\""
+        },
+        "ts_to": {
+          "type": "integer",
+          "description": "Filter files created before this Unix timestamp (inclusive).\nExample: \"1678972800\""
+        },
+        "types": {
+          "type": "string",
+          "description": "Filter files by types (comma-separated: 'images,pdfs'). Default 'all' for all types. Common: `all`, `spaces` (posts), `snippets`, `images`, `gdocs`, `zips`, `pdfs`.\nExamples:\n  \"images\"\n  \"pdfs\"\n  \"images,pdfs\"\n  \"all\"\n  \"spaces,snippets\""
+        },
+        "user": {
+          "type": "string",
+          "description": "Filter files created by a single user. Provide the Slack User ID.\nExamples:\n  \"W1234567890\"\n  \"U0abcdef0\""
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "count": "100",
+          "page": "1",
+          "channel": "C09UWR06D55",
+          "types": "images,pdfs",
+          "ts_from": 1678886400,
+          "ts_to": 1878972800,
+          "show_files_hidden_by_limit": false
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "count": "100",
+          "page": "1",
+          "channel": "C09UWR06D55",
+          "types": "images,pdfs",
+          "ts_from": 1678886400,
+          "ts_to": 1878972800,
+          "show_files_hidden_by_limit": false
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"files\":[{\"channels\":[\"C09UWR06D55\"],\"comments_count\":0,\"created\":1764206324,\"display_as_bot\":false,\"editable\":false,\"external_type\":\"\",\"filetype\":\"pdf\",\"groups\":[],\"id\":\"F09V2AW0N8P\",\"ims\":[],\"is_external\":false,\"is_public\":true,\"media_display_type\":\"unknown\",\"mimetype\":\"application/pdf\",\"mode\":\"hosted\",\"name\":\"alpha101.pdf\",\"permalink\":\"https://mcp-flow.slack.com/files/U09VA7B6ZV4/F09V2AW0N8P/alpha101.pdf\",\"pretty_type\":\"PDF\",\"public_url_shared\":false,\"size\":244416,\"thumb_pdf\":\"https://files.slack.com/files-tmb/T09VC8H9Z50-F09V2AW0N8P-1831a375f0/alpha101_thumb_pdf.png\",\"thumb_pdf_h\":1210,\"thumb_pdf_w\":935,\"timestamp\":1764206324,\"title\":\"alpha101.pdf\",\"url_private\":\"https://files.slack.com/files-pri/T09VC8H9Z50-F09V2AW0N8P/alpha101.pdf\",\"url_private_download\":\"https://files.slack.com/files-pri/T09VC8H9Z50-F09V2AW0N8P/download/alpha101.pdf\",\"user\":\"U09VA7B6ZV4\",\"user_team\":\"T09VC8H9Z50\",\"username\":\"\"}],\"ok\":true,\"paging\":{\"count\":100,\"page\":1,\"pages\":1,\"total\":1}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "files": [
+            {
+              "channels": [
+                "C09UWR06D55"
+              ],
+              "comments_count": 0,
+              "created": 1764206324,
+              "display_as_bot": false,
+              "editable": false,
+              "external_type": "",
+              "filetype": "pdf",
+              "groups": [],
+              "id": "F09V2AW0N8P",
+              "ims": [],
+              "is_external": false,
+              "is_public": true,
+              "media_display_type": "unknown",
+              "mimetype": "application/pdf",
+              "mode": "hosted",
+              "name": "alpha101.pdf",
+              "permalink": "https://mcp-flow.slack.com/files/U09VA7B6ZV4/F09V2AW0N8P/alpha101.pdf",
+              "pretty_type": "PDF",
+              "public_url_shared": false,
+              "size": 244416,
+              "thumb_pdf": "https://files.slack.com/files-tmb/T09VC8H9Z50-F09V2AW0N8P-1831a375f0/alpha101_thumb_pdf.png",
+              "thumb_pdf_h": 1210,
+              "thumb_pdf_w": 935,
+              "timestamp": 1764206324,
+              "title": "alpha101.pdf",
+              "url_private": "https://files.slack.com/files-pri/T09VC8H9Z50-F09V2AW0N8P/alpha101.pdf",
+              "url_private_download": "https://files.slack.com/files-pri/T09VC8H9Z50-F09V2AW0N8P/download/alpha101.pdf",
+              "user": "U09VA7B6ZV4",
+              "user_team": "T09VC8H9Z50",
+              "username": ""
+            }
+          ],
+          "ok": true,
+          "paging": {
+            "count": 100,
+            "page": 1,
+            "pages": 1,
+            "total": 1
+          }
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127092107.0
+  }
+]

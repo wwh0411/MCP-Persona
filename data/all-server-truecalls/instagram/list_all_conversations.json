@@ -1,0 +1,95 @@
+[
+  {
+    "tool_name": "instagram:list_all_conversations",
+    "original_name": "list_all_conversations",
+    "server": "instagram",
+    "tool_description": "List all instagram dm conversations for the authenticated user.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "after": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Cursor for pagination"
+        },
+        "graph_api_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Graph Api Version",
+          "default": "v21.0"
+        },
+        "ig_user_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Instagram Business Account ID (optional for /me/conversations)"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Limit",
+          "default": 25
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"data\":[{\"id\":\"aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3NDAyMDc3NzQxMDk3\",\"link\":null,\"participants\":null,\"updated_time\":\"2025-12-10T11:58:41+0000\"},{\"id\":\"aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3MzIwMzMzNzQxMDk3\",\"link\":null,\"participants\":null,\"updated_time\":\"2025-12-09T11:07:37+0000\"}],\"paging\":null}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "data": [
+            {
+              "id": "aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3NDAyMDc3NzQxMDk3",
+              "link": null,
+              "participants": null,
+              "updated_time": "2025-12-10T11:58:41+0000"
+            },
+            {
+              "id": "aWdfZAG06MzQwMjgyMzY2ODQxNzEwMzAxMjQ0Mjc2MDE3MzIwMzMzNzQxMDk3",
+              "link": null,
+              "participants": null,
+              "updated_time": "2025-12-09T11:07:37+0000"
+            }
+          ],
+          "paging": null
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251211144407.0
+  }
+]

@@ -1,0 +1,166 @@
+[
+  {
+    "tool_name": "discord:discord_api",
+    "original_name": "discord_api",
+    "server": "discord",
+    "tool_description": "Execute raw Discord API commands. Supports both REST API calls and application commands.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, PUT, PATCH, DELETE)",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Discord API endpoint (e.g., 'guilds/{guild.id}/roles' or command like '/role create')"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Optional request payload/body"
+        }
+      },
+      "required": [
+        "method",
+        "endpoint"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text=\"Input validation error: 'method' is a required property\", annotations=None, meta=None)] structuredContent=None isError=True"
+    },
+    "timestamp": 932677.458318667
+  },
+  {
+    "tool_name": "discord:discord_api",
+    "original_name": "discord_api",
+    "server": "discord",
+    "tool_description": "Execute raw Discord API commands. Supports both REST API calls and application commands.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, PUT, PATCH, DELETE)",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Discord API endpoint (e.g., 'guilds/{guild.id}/roles' or command like '/role create')"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Optional request payload/body"
+        }
+      },
+      "required": [
+        "method",
+        "endpoint"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "method": "UPDATE",
+          "endpoint": "channels/1433320274442584254/messages",
+          "payload": {
+            "content": "Hello, this is a test message!"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "method": "UPDATE",
+          "endpoint": "channels/1433320274442584254/messages",
+          "payload": {
+            "content": "Hello, this is a test message!"
+          }
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text=\"Input validation error: 'UPDATE' is not one of ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']\", annotations=None, meta=None)] structuredContent=None isError=True"
+    },
+    "timestamp": 932681.331227751
+  },
+  {
+    "tool_name": "discord:discord_api",
+    "original_name": "discord_api",
+    "server": "discord",
+    "tool_description": "Execute raw Discord API commands. Supports both REST API calls and application commands.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, PUT, PATCH, DELETE)",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Discord API endpoint (e.g., 'guilds/{guild.id}/roles' or command like '/role create')"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Optional request payload/body"
+        }
+      },
+      "required": [
+        "method",
+        "endpoint"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "method": "POST",
+          "endpoint": "channels/1433320274442584254/messages",
+          "payload": "Hello, this is a test message!"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "method": "POST",
+          "endpoint": "channels/1433320274442584254/messages",
+          "payload": "Hello, this is a test message!"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text=\"Input validation error: 'Hello, this is a test message!' is not of type 'object'\", annotations=None, meta=None)] structuredContent=None isError=True"
+    },
+    "timestamp": 932684.383468054
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "tool_name": "instagram:get_user_insights",
+    "original_name": "get_user_insights",
+    "server": "instagram",
+    "tool_description": "Get instagram account-level insights/analytics (profile views, reach, impressions, etc.).",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "graph_api_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Graph Api Version",
+          "default": "v21.0"
+        },
+        "ig_user_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Instagram Business Account ID (optional, defaults to current user)"
+        },
+        "metric": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Metrics to retrieve for the user account"
+        },
+        "period": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Time period for insights (day, week, days_28)",
+          "default": "day"
+        },
+        "since": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Start date for insights (YYYY-MM-DD format)"
+        },
+        "until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "End date for insights (YYYY-MM-DD format)"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"data\":[{\"description\":\"Total number of times the Business Account's media objects have been uniquely viewed\",\"id\":\"17841479623613577/insights/reach/day\",\"name\":\"reach\",\"period\":\"day\",\"title\":\"Reach\",\"values\":[{\"end_time\":\"2025-12-09T08:00:00+0000\",\"value\":0},{\"end_time\":\"2025-12-10T08:00:00+0000\",\"value\":2}]}],\"paging\":null}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "data": [
+            {
+              "description": "Total number of times the Business Account's media objects have been uniquely viewed",
+              "id": "17841479623613577/insights/reach/day",
+              "name": "reach",
+              "period": "day",
+              "title": "Reach",
+              "values": [
+                {
+                  "end_time": "2025-12-09T08:00:00+0000",
+                  "value": 0
+                },
+                {
+                  "end_time": "2025-12-10T08:00:00+0000",
+                  "value": 2
+                }
+              ]
+            }
+          ],
+          "paging": null
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251211150914.0
+  }
+]

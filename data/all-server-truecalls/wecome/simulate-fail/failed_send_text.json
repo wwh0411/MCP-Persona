@@ -1,0 +1,145 @@
+[
+  {
+    "tool_name": "wecome:send_text",
+    "original_name": "send_text",
+    "server": "mcp-wecombot-server",
+    "tool_description": "Send a text message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "description": "Text content to send",
+          "type": "string"
+        },
+        "mentioned_list": {
+          "description": "List of user IDs to mention,Multiple people use commas to separate, such as @xiaoyang, @wike.",
+          "type": "string"
+        },
+        "mentioned_mobile_list": {
+          "description": "List of mobile numbers to mention,Multiple people use commas to separate, such as @xiaoyang, @wike.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1870422.282995848
+  },
+  {
+    "tool_name": "wecome:send_text",
+    "original_name": "send_text",
+    "server": "mcp-wecombot-server",
+    "tool_description": "Send a text message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "description": "Text content to send",
+          "type": "string"
+        },
+        "mentioned_list": {
+          "description": "List of user IDs to mention,Multiple people use commas to separate, such as @xiaoyang, @wike.",
+          "type": "string"
+        },
+        "mentioned_mobile_list": {
+          "description": "List of mobile numbers to mention,Multiple people use commas to separate, such as @xiaoyang, @wike.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "content": "",
+          "mentioned_list": 12345
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "content": "",
+          "mentioned_list": 12345
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1870424.584874526
+  },
+  {
+    "tool_name": "wecome:send_text",
+    "original_name": "send_text",
+    "server": "mcp-wecombot-server",
+    "tool_description": "Send a text message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "description": "Text content to send",
+          "type": "string"
+        },
+        "mentioned_list": {
+          "description": "List of user IDs to mention,Multiple people use commas to separate, such as @xiaoyang, @wike.",
+          "type": "string"
+        },
+        "mentioned_mobile_list": {
+          "description": "List of mobile numbers to mention,Multiple people use commas to separate, such as @xiaoyang, @wike.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "content": 123,
+          "mentioned_list": "@user1, @user2",
+          "mentioned_mobile_list": "@1234567890"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "content": 123,
+          "mentioned_list": "@user1, @user2",
+          "mentioned_mobile_list": "@1234567890"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1870427.224448556
+  }
+]

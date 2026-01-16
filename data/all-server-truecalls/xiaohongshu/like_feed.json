@@ -1,0 +1,114 @@
+[
+  {
+    "tool_name": "xiaohongshu:like_feed",
+    "original_name": "like_feed",
+    "server": "xiaohongshu",
+    "tool_description": "为指定笔记点赞或取消点赞（如已点赞将跳过点赞，如未点赞将跳过取消点赞）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "unlike": {
+          "type": "boolean",
+          "description": "是否取消点赞，true为取消点赞，false或未设置则为点赞"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": "691eed47000000001e016ce8",
+          "xsec_token": "ABlO9JDd6_xriD57-L9MiHNK4x3gOCJky6JUp9LOkIx-Y="
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": "691eed47000000001e016ce8",
+          "xsec_token": "ABlO9JDd6_xriD57-L9MiHNK4x3gOCJky6JUp9LOkIx-Y="
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "点赞成功 - Feed ID: 691eed47000000001e016ce8"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123210533.0
+  },
+  {
+    "tool_name": "xiaohongshu:like_feed",
+    "original_name": "like_feed",
+    "server": "xiaohongshu",
+    "tool_description": "为指定笔记点赞或取消点赞（如已点赞将跳过点赞，如未点赞将跳过取消点赞）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "unlike": {
+          "type": "boolean",
+          "description": "是否取消点赞，true为取消点赞，false或未设置则为点赞"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": "69025cd20000000005033512",
+          "xsec_token": "ABtkIDM34-8likXnO8jFPKSVSW4ewwkl0Mflbs7Eb-BkY=",
+          "unlike": false
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": "69025cd20000000005033512",
+          "xsec_token": "ABtkIDM34-8likXnO8jFPKSVSW4ewwkl0Mflbs7Eb-BkY=",
+          "unlike": false
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "点赞成功 - Feed ID: 69025cd20000000005033512"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123210543.0
+  }
+]

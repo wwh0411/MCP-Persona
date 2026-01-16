@@ -1,0 +1,101 @@
+[
+  {
+    "tool_name": "slack:find_users",
+    "original_name": "find_users",
+    "server": "slack",
+    "tool_description": "Find users in a Slack workspace by any criteria - email, name, display name, or other text. Includes optimized email lookup for exact email matches.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "exact_match": {
+          "type": "boolean",
+          "description": "Use exact matching instead of partial matching. Defaults to false.\nExamples:\n  true\n  false",
+          "default": false
+        },
+        "include_bots": {
+          "type": "boolean",
+          "description": "Include bot users in search results. Defaults to false.\nExamples:\n  true\n  false",
+          "default": false
+        },
+        "include_deleted": {
+          "type": "boolean",
+          "description": "Include deleted/deactivated users in search results. Defaults to false.\nExamples:\n  true\n  false",
+          "default": false
+        },
+        "include_restricted": {
+          "type": "boolean",
+          "description": "Include restricted (guest) users in search results. Defaults to true.\nExamples:\n  true\n  false",
+          "default": true
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of users to return (1 to 200). Defaults to 50.\nExamples:\n  10\n  25\n  100",
+          "default": 50
+        },
+        "search_query": {
+          "type": "string",
+          "description": "Search query to find users. Searches across name, display name, real name, email address, first name, last name, and status text (case-insensitive partial matching). For exact email matches with exact_match=true, uses Slack's efficient email lookup endpoint.\nExamples:\n  \"john\"\n  \"john.doe@company.com\"\n  \"john doe\"\n  \"smith\"\n  \"@company.com\""
+        }
+      },
+      "required": [
+        "search_query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "search_query": "jpg2438208264@gmail.com",
+          "exact_match": false,
+          "limit": 10,
+          "include_bots": true,
+          "include_deleted": false,
+          "include_restricted": true
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "search_query": "jpg2438208264@gmail.com",
+          "exact_match": false,
+          "limit": 10,
+          "include_bots": true,
+          "include_deleted": false,
+          "include_restricted": true
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_cursor\":\"\",\"ok\":true,\"total_found\":1,\"users\":[{\"email\":\"jpg2438208264@gmail.com\",\"id\":\"U09VC8MEWCS\",\"name\":\"jpg2438208264\",\"phone\":\"\",\"real_name\":\"jpg2438208264\",\"team_id\":\"T09VC8H9Z50\"}]}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "next_cursor": "",
+          "ok": true,
+          "total_found": 1,
+          "users": [
+            {
+              "email": "jpg2438208264@gmail.com",
+              "id": "U09VC8MEWCS",
+              "name": "jpg2438208264",
+              "phone": "",
+              "real_name": "jpg2438208264",
+              "team_id": "T09VC8H9Z50"
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127091629.0
+  }
+]

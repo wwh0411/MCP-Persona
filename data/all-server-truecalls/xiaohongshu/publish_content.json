@@ -1,0 +1,160 @@
+[
+  {
+    "tool_name": "xiaohongshu:publish_content",
+    "original_name": "publish_content",
+    "server": "xiaohongshu",
+    "tool_description": "Publish content to Xiaohongshu (Little Red Book)",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Content title"
+        },
+        "content": {
+          "type": "string",
+          "description": "Content body text"
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of image file paths"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Content tags"
+        }
+      },
+      "required": ["title", "content"]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "title": "周末自制美味蛋糕",
+          "content": "今天尝试做了一款巧克力蛋糕，松软香甜，卖相也很不错呢！分享给大家制作过程，简单易学，厨房小白也能轻松上手～",
+          "images": [
+            "/data/gyzou/MCP-Persona/photo.png"
+          ],
+          "tags": [
+            "美食",
+            "烘焙",
+            "蛋糕",
+            "自制甜品"
+          ]
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "title": "周末自制美味蛋糕",
+          "content": "今天尝试做了一款巧克力蛋糕，松软香甜，卖相也很不错呢！分享给大家制作过程，简单易学，厨房小白也能轻松上手～",
+          "images": [
+            "/data/gyzou/MCP-Persona/photo.png"
+          ],
+          "tags": [
+            "美食",
+            "烘焙",
+            "蛋糕",
+            "自制甜品"
+          ]
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "内容发布成功: &{Title:周末自制美味蛋糕 Content:今天尝试做了一款巧克力蛋糕，松软香甜，卖相也很不错呢！分享给大家制作过程，简单易学，厨房小白也能轻松上手～ Images:1 Status:发布完成 PostID:}"
+          }
+        ]
+      }
+    },
+    "timestamp": 1754655666.0
+  },
+  {
+    "tool_name": "xiaohongshu:publish_content",
+    "original_name": "publish_content",
+    "server": "xiaohongshu",
+    "tool_description": "Publish content to Xiaohongshu (Little Red Book)",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Content title"
+        },
+        "content": {
+          "type": "string",
+          "description": "Content body text"
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of image file paths"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Content tags"
+        }
+      },
+      "required": ["title", "content"]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "title": "秋日旅行美好时光",
+          "content": "抓住秋天的尾巴，和朋友一起出游。沿途风景如画，心情也跟着变得格外愉悦。生活中的小确幸就是这么简单，美好的时光值得被记录下来。",
+          "images": [
+            "/data/gyzou/MCP-Persona/photo.png"
+          ],
+          "tags": [
+            "旅行",
+            "秋游",
+            "生活记录",
+            "美景"
+          ]
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "title": "秋日旅行美好时光",
+          "content": "抓住秋天的尾巴，和朋友一起出游。沿途风景如画，心情也跟着变得格外愉悦。生活中的小确幸就是这么简单，美好的时光值得被记录下来。",
+          "images": [
+            "/data/gyzou/MCP-Persona/photo.png"
+          ],
+          "tags": [
+            "旅行",
+            "秋游",
+            "生活记录",
+            "美景"
+          ]
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "内容发布成功: &{Title:秋日旅行美好时光 Content:抓住秋天的尾巴，和朋友一起出游。沿途风景如画，心情也跟着变得格外愉悦。生活中的小确幸就是这么简单，美好的时光值得被记录下来。 Images:1 Status:发布完成 PostID:}"
+          }
+        ]
+      }
+    },
+    "timestamp": 1754655747.0
+  }
+]

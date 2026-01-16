@@ -1,0 +1,193 @@
+{
+  "douyin-mcp:get_douyin_download_link": {
+    "name": "get_douyin_download_link",
+    "original_name": "get_douyin_download_link",
+    "server": "douyin-mcp",
+    "description": "\n    获取抖音视频的无水印下载链接\n    \n    参数:\n    - share_link: 抖音分享链接或包含链接的文本\n    \n    返回:\n    - 包含下载链接和视频信息的JSON字符串\n    ",
+    "input_schema": {
+      "properties": {
+        "share_link": {
+          "title": "Share Link",
+          "type": "string"
+        }
+      },
+      "required": [
+        "share_link"
+      ],
+      "title": "get_douyin_download_linkArguments",
+      "type": "object"
+    }
+  },
+  "douyin-mcp:extract_douyin_text": {
+    "name": "extract_douyin_text",
+    "original_name": "extract_douyin_text",
+    "server": "douyin-mcp",
+    "description": "\n    从抖音分享链接提取视频中的文本内容\n    \n    参数:\n    - share_link: 抖音分享链接或包含链接的文本\n    - model: 语音识别模型（可选，默认使用qwen3-asr-flash）\n    - context: 上下文文本，用于提高识别准确率（可选）\n    \n    返回:\n    - 提取的文本内容\n    \n    注意: 需要设置环境变量 DASHSCOPE_API_KEY\n    ",
+    "input_schema": {
+      "properties": {
+        "share_link": {
+          "title": "Share Link",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context"
+        }
+      },
+      "required": [
+        "share_link"
+      ],
+      "title": "extract_douyin_textArguments",
+      "type": "object"
+    }
+  },
+  "douyin-mcp:parse_douyin_video_info": {
+    "name": "parse_douyin_video_info",
+    "original_name": "parse_douyin_video_info",
+    "server": "douyin-mcp",
+    "description": "\n    解析抖音分享链接，获取视频基本信息\n    \n    参数:\n    - share_link: 抖音分享链接或包含链接的文本\n    \n    返回:\n    - 视频信息（JSON格式字符串）\n    ",
+    "input_schema": {
+      "properties": {
+        "share_link": {
+          "title": "Share Link",
+          "type": "string"
+        }
+      },
+      "required": [
+        "share_link"
+      ],
+      "title": "parse_douyin_video_infoArguments",
+      "type": "object"
+    }
+  },
+  "douyin-mcp:recognize_audio_file": {
+    "name": "recognize_audio_file",
+    "original_name": "recognize_audio_file",
+    "server": "douyin-mcp",
+    "description": "\n    识别本地音频文件中的文本\n    \n    参数:\n    - file_path: 本地音频文件路径\n    - context: 上下文文本，用于提高识别准确率（可选）\n    - language: 指定语言代码（如 'zh', 'en'），可选，默认自动检测\n    - model: 语音识别模型（可选，默认使用qwen3-asr-flash）\n    \n    返回:\n    - 识别的文本内容\n    \n    注意: 需要设置环境变量 DASHSCOPE_API_KEY\n    ",
+    "input_schema": {
+      "properties": {
+        "file_path": {
+          "title": "File Path",
+          "type": "string"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        }
+      },
+      "required": [
+        "file_path"
+      ],
+      "title": "recognize_audio_fileArguments",
+      "type": "object"
+    }
+  },
+  "douyin-mcp:recognize_audio_url": {
+    "name": "recognize_audio_url",
+    "original_name": "recognize_audio_url",
+    "server": "douyin-mcp",
+    "description": "\n    识别在线音频URL中的文本\n    \n    参数:\n    - audio_url: 音频URL链接\n    - context: 上下文文本，用于提高识别准确率（可选）\n    - language: 指定语言代码（如 'zh', 'en'），可选，默认自动检测\n    - model: 语音识别模型（可选，默认使用qwen3-asr-flash）\n    \n    返回:\n    - 识别的文本内容\n    \n    注意: 需要设置环境变量 DASHSCOPE_API_KEY\n    ",
+    "input_schema": {
+      "properties": {
+        "audio_url": {
+          "title": "Audio Url",
+          "type": "string"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        }
+      },
+      "required": [
+        "audio_url"
+      ],
+      "title": "recognize_audio_urlArguments",
+      "type": "object"
+    }
+  }
+}

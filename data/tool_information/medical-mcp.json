@@ -1,0 +1,256 @@
+{
+  "medical-mcp:search-drugs": {
+    "name": "search-drugs",
+    "original_name": "search-drugs",
+    "server": "medical-mcp",
+    "description": "Search for drug information using FDA database",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Drug name to search for (brand name or generic name)"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 10,
+          "description": "Number of results to return (max 50)"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "medical-mcp:get-drug-details": {
+    "name": "get-drug-details",
+    "original_name": "get-drug-details",
+    "server": "medical-mcp",
+    "description": "Get detailed information about a specific drug by NDC (National Drug Code)",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ndc": {
+          "type": "string",
+          "description": "National Drug Code (NDC) of the drug"
+        }
+      },
+      "required": [
+        "ndc"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "medical-mcp:get-health-statistics": {
+    "name": "get-health-statistics",
+    "original_name": "get-health-statistics",
+    "server": "medical-mcp",
+    "description": "Get health statistics and indicators from WHO Global Health Observatory",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "indicator": {
+          "type": "string",
+          "description": "Health indicator to search for (e.g., 'Life expectancy', 'Mortality rate')"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country code (e.g., 'USA', 'GBR') - optional"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "description": "Number of results to return (max 20)"
+        }
+      },
+      "required": [
+        "indicator"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "medical-mcp:search-medical-literature": {
+    "name": "search-medical-literature",
+    "original_name": "search-medical-literature",
+    "server": "medical-mcp",
+    "description": "Search for medical research articles in PubMed",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Medical topic or condition to search for"
+        },
+        "max_results": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10,
+          "description": "Maximum number of articles to return (max 20)"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "medical-mcp:get-article-details": {
+    "name": "get-article-details",
+    "original_name": "get-article-details",
+    "server": "medical-mcp",
+    "description": "Get detailed information about a specific medical article by PMID",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pmid": {
+          "type": "string",
+          "description": "PubMed ID (PMID) of the article"
+        }
+      },
+      "required": [
+        "pmid"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "medical-mcp:search-drug-nomenclature": {
+    "name": "search-drug-nomenclature",
+    "original_name": "search-drug-nomenclature",
+    "server": "medical-mcp",
+    "description": "Search for drug information using RxNorm (standardized drug nomenclature)",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Drug name to search for in RxNorm database"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "medical-mcp:search-google-scholar": {
+    "name": "search-google-scholar",
+    "original_name": "search-google-scholar",
+    "server": "medical-mcp",
+    "description": "Search for academic research articles using Google Scholar",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Academic topic or research query to search for"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "medical-mcp:search-clinical-guidelines": {
+    "name": "search-clinical-guidelines",
+    "original_name": "search-clinical-guidelines",
+    "server": "medical-mcp",
+    "description": "Search for clinical guidelines and practice recommendations from medical organizations",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Medical condition or topic to search for guidelines"
+        },
+        "organization": {
+          "type": "string",
+          "description": "Specific medical organization to filter by (e.g., 'American Heart Association', 'WHO')"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "medical-mcp:check-drug-interactions": {
+    "name": "check-drug-interactions",
+    "original_name": "check-drug-interactions",
+    "server": "medical-mcp",
+    "description": "Check for potential drug-drug interactions between two medications",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "drug1": {
+          "type": "string",
+          "description": "First drug name"
+        },
+        "drug2": {
+          "type": "string",
+          "description": "Second drug name"
+        }
+      },
+      "required": [
+        "drug1",
+        "drug2"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "medical-mcp:search-medical-databases": {
+    "name": "search-medical-databases",
+    "original_name": "search-medical-databases",
+    "server": "medical-mcp",
+    "description": "Search across multiple medical databases (PubMed, Google Scholar, Cochrane, ClinicalTrials.gov) for comprehensive results",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Medical topic or condition to search for across multiple databases"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "medical-mcp:search-medical-journals": {
+    "name": "search-medical-journals",
+    "original_name": "search-medical-journals",
+    "server": "medical-mcp",
+    "description": "Search specific medical journals (NEJM, JAMA, Lancet, BMJ, Nature Medicine) for high-quality research",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Medical topic or condition to search for in top medical journals"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "baidu-map:map_geocode": {
+    "name": "map_geocode",
+    "original_name": "map_geocode",
+    "server": "baidu-map",
+    "description": "地理编码服务",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "待解析的地址（最多支持84个字节。可以输入两种样式的值，分别是：1、标准的结构化地址信息，如北京市海淀区上地十街十号【推荐，地址结构越完整，解析精度越高】2、支持“*路与*路交叉口”描述方式，如北一环路和阜阳路的交叉路口第二种方式并不总是有返回结果，只有当地址库中存在该地址描述时才有返回。）"
+        }
+      },
+      "required": [
+        "address"
+      ]
+    }
+  },
+  "baidu-map:map_reverse_geocode": {
+    "name": "map_reverse_geocode",
+    "original_name": "map_reverse_geocode",
+    "server": "baidu-map",
+    "description": "全球逆地理编码",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number",
+          "description": "Latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude coordinate"
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude"
+      ]
+    }
+  },
+  "baidu-map:map_search_places": {
+    "name": "map_search_places",
+    "original_name": "map_search_places",
+    "server": "baidu-map",
+    "description": "地点检索服务（包括城市检索、圆形区域检索、多边形区域检索）",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "检索关键字"
+        },
+        "region": {
+          "type": "string",
+          "description": "检索行政区划区域"
+        },
+        "bounds": {
+          "type": "string",
+          "description": "检索多边形区域"
+        },
+        "location": {
+          "type": "string",
+          "description": "圆形区域检索中心点，不支持多个点"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  "baidu-map:map_place_details": {
+    "name": "map_place_details",
+    "original_name": "map_place_details",
+    "server": "baidu-map",
+    "description": "地点详情检索服务",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "poi的uid"
+        },
+        "scope": {
+          "type": "string",
+          "description": "检索结果详细程度。取值为1 或空，则返回基本信息；取值为2，返回检索POI详细信息"
+        }
+      },
+      "required": [
+        "uid"
+      ]
+    }
+  },
+  "baidu-map:map_distance_matrix": {
+    "name": "map_distance_matrix",
+    "original_name": "map_distance_matrix",
+    "server": "baidu-map",
+    "description": "计算多个出发地和目的地的距离和路线用时",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "origins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "起点的纬度,经度。"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "终点的纬度,经度。"
+        },
+        "mode": {
+          "type": "string",
+          "description": "路线类型，可选值：driving（驾车）、walking（步行）、riding（骑行）、motorcycle（摩托车）",
+          "enum": [
+            "driving",
+            "walking",
+            "riding",
+            "motorcycle"
+          ]
+        }
+      },
+      "required": [
+        "origins",
+        "destinations"
+      ]
+    }
+  },
+  "baidu-map:map_directions": {
+    "name": "map_directions",
+    "original_name": "map_directions",
+    "server": "baidu-map",
+    "description": "路线规划服务， 计算出发地到目的地的距离、路线用时、路线方案",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "description": "起点经纬度，格式为：纬度,经度；小数点后不超过6位，40.056878,116.30815"
+        },
+        "destination": {
+          "type": "string",
+          "description": "终点经纬度，格式为：纬度,经度；小数点后不超过6位，40.056878,116.30815"
+        },
+        "mode": {
+          "type": "string",
+          "description": "路线规划类型，可选值：driving（驾车）、walking（步行）、riding（骑行）、transit（公交）",
+          "enum": [
+            "driving",
+            "walking",
+            "riding",
+            "transit"
+          ]
+        }
+      },
+      "required": [
+        "origin",
+        "destination"
+      ]
+    }
+  },
+  "baidu-map:map_weather": {
+    "name": "map_weather",
+    "original_name": "map_weather",
+    "server": "baidu-map",
+    "description": "通过行政区划代码或者经纬度坐标获取实时天气信息和未来5天天气预报",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "districtId": {
+          "type": "string",
+          "description": "行政区划代码（适用于区、县级别）"
+        },
+        "location": {
+          "type": "string",
+          "description": "经纬度，经度在前纬度在后，逗号分隔，格式如116.404,39.915"
+        }
+      }
+    }
+  },
+  "baidu-map:map_ip_location": {
+    "name": "map_ip_location",
+    "original_name": "map_ip_location",
+    "server": "baidu-map",
+    "description": "通过IP地址获取位置信息",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ip": {
+          "type": "string",
+          "description": "IP地址"
+        }
+      },
+      "required": [
+        "ip"
+      ]
+    }
+  },
+  "baidu-map:map_road_traffic": {
+    "name": "map_road_traffic",
+    "original_name": "map_road_traffic",
+    "server": "baidu-map",
+    "description": "根据城市和道路名称查询具体道路的实时拥堵评价和拥堵路段、拥堵距离、拥堵趋势等信息",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "roadName": {
+          "type": "string",
+          "description": "道路名称"
+        },
+        "city": {
+          "type": "string",
+          "description": "城市名称"
+        },
+        "bounds": {
+          "type": "string",
+          "description": "矩形区域，左下角和右上角的经纬度坐标点，坐标对间使用;号分隔，格式为：纬度,经度;纬度,经度，如39.912078,116.464303;39.918276,116.475442"
+        },
+        "vertexes": {
+          "type": "string",
+          "description": "多边形边界点，经纬度顺序为：纬度,经度； 顶点顺序需按逆时针排列, 格式如vertexes=39.910528,116.472926;39.918276,116.475442;39.916671,116.459056;39.912078,116.464303"
+        },
+        "center": {
+          "type": "string",
+          "description": "中心点坐标，如39.912078,116.464303"
+        },
+        "radius": {
+          "type": "number",
+          "description": "查询半径，单位：米"
+        }
+      }
+    }
+  },
+  "baidu-map:map_poi_extract": {
+    "name": "map_poi_extract",
+    "original_name": "map_poi_extract",
+    "server": "baidu-map",
+    "description": "POI智能标注",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "textContent": {
+          "type": "string",
+          "description": "描述POI的文本内容"
+        }
+      },
+      "required": [
+        "textContent"
+      ]
+    }
+  }
+}

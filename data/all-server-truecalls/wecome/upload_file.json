@@ -1,0 +1,48 @@
+[
+  {
+    "tool_name": "wecome:upload_file",
+    "original_name": "upload_file",
+    "server": "wecome",
+    "tool_description": "Upload a file to wecome server",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "Path to the file to upload"
+        }
+      },
+      "required": ["file_path"]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "file_path": "/data/gyzou/MCP-Persona/photo.png"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "file_path": "/data/gyzou/MCP-Persona/photo.png"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "File uploaded successfully, media ID: 3Tija_GXAvTt9dF_8PyHv1tXjXpLdRYfh325_W_Z442fdvQr3CDGjlx0RovLtoGEB",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 1754656200.0
+  }
+]

@@ -1,0 +1,215 @@
+[
+  {
+    "tool_name": "reddit:retrieve_specific_comment",
+    "original_name": "retrieve_specific_comment",
+    "server": "reddit",
+    "tool_description": "Retrieves detailed information for a specific Reddit comment or post using its fullname.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Fullname of the comment or post to retrieve (e.g., 't1_c123456', 't3_x56789').\nExamples:\n  \"t1_c123456\"\n  \"t3_x56789\""
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "id": "t3_1p7ftjc"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "id": "t3_1p7ftjc"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"things\":[{\"data\":{\"all_awardings\":[],\"allow_live_comments\":false,\"approved_at_utc\":null,\"approved_by\":null,\"archived\":false,\"author\":\"Forward-Answer-4407\",\"author_flair_background_color\":null,\"author_flair_css_class\":null,\"author_flair_richtext\":[],\"author_flair_template_id\":null,\"author_flair_text\":null,\"author_flair_text_color\":null,\"author_flair_type\":\"text\",\"author_fullname\":\"t2_aeasnbznu\",\"author_is_blocked\":false,\"author_patreon_flair\":false,\"author_premium\":false,\"awarders\":[],\"banned_at_utc\":null,\"banned_by\":null,\"can_gild\":false,\"can_mod_post\":false,\"category\":null,\"clicked\":false,\"content_categories\":null,\"contest_mode\":false,\"created\":1764182609,\"created_utc\":1764182609,\"discussion_type\":null,\"distinguished\":null,\"domain\":\"techspot.com\",\"downs\":0,\"edited\":false,\"gilded\":0,\"gildings\":{},\"hidden\":false,\"hide_score\":false,\"id\":\"1p7ftjc\",\"is_created_from_ads_ui\":false,\"is_crosspostable\":true,\"is_meta\":false,\"is_original_content\":false,\"is_reddit_media_domain\":false,\"is_robot_indexable\":true,\"is_self\":false,\"is_video\":false,\"likes\":null,\"link_flair_background_color\":\"\",\"link_flair_css_class\":\"general\",\"link_flair_richtext\":[],\"link_flair_template_id\":\"49cac61c-a816-11e9-be34-0ebbab5890a0\",\"link_flair_text\":\"Business\",\"link_flair_text_color\":\"dark\",\"link_flair_type\":\"text\",\"locked\":false,\"media\":null,\"media_embed\":{},\"media_only\":false,\"mod_note\":null,\"mod_reason_by\":null,\"mod_reason_title\":null,\"mod_reports\":[],\"name\":\"t3_1p7ftjc\",\"no_follow\":false,\"num_comments\":348,\"num_crossposts\":0,\"num_reports\":null,\"over_18\":false,\"permalink\":\"/r/technology/comments/1p7ftjc/intern_quits_after_employer_demands_he_hand_over/\",\"pinned\":false,\"post_hint\":\"link\",\"preview\":{\"enabled\":false,\"images\":[{\"id\":\"G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ\",\"resolutions\":[{\"height\":80,\"url\":\"https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=108&amp;crop=smart&amp;auto=webp&amp;s=96dd047c2377f6d724aac347b247c0480d9a40a1\",\"width\":108},{\"height\":160,\"url\":\"https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=216&amp;crop=smart&amp;auto=webp&amp;s=16d86698d27c895fe2555d22a7440281ee48ff8e\",\"width\":216},{\"height\":237,\"url\":\"https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=320&amp;crop=smart&amp;auto=webp&amp;s=fa2b0a93bee3513d86cc8f631c4446a4954b50d0\",\"width\":320},{\"height\":475,\"url\":\"https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=640&amp;crop=smart&amp;auto=webp&amp;s=234b41ba7d7ee1ffb7995cfd62a9eb236f9080a9\",\"width\":640},{\"height\":713,\"url\":\"https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=960&amp;crop=smart&amp;auto=webp&amp;s=9405590da15ee90ee80babe877f921fb156cdaed\",\"width\":960},{\"height\":802,\"url\":\"https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=1080&amp;crop=smart&amp;auto=webp&amp;s=1a01313d96652a0c58f9e6f5c21fff1b942dd1f9\",\"width\":1080}],\"source\":{\"height\":1440,\"url\":\"https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?auto=webp&amp;s=d3a1beeda6698cdece9f4a26b645c8c1ebc3d92a\",\"width\":1938},\"variants\":{}}]},\"pwls\":6,\"quarantine\":false,\"removal_reason\":null,\"removed_by\":null,\"removed_by_category\":null,\"report_reasons\":null,\"saved\":false,\"score\":10579,\"secure_media\":null,\"secure_media_embed\":{},\"selftext\":\"\",\"selftext_html\":null,\"send_replies\":true,\"spoiler\":false,\"stickied\":false,\"subreddit\":\"technology\",\"subreddit_id\":\"t5_2qh16\",\"subreddit_name_prefixed\":\"r/technology\",\"subreddit_subscribers\":19998509,\"subreddit_type\":\"public\",\"suggested_sort\":null,\"thumbnail\":\"https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=140&amp;height=104&amp;auto=webp&amp;s=52f95e39b9f5b473b5b2d3ab0c9f9e912f145b5b\",\"thumbnail_height\":104,\"thumbnail_width\":140,\"title\":\"Intern quits after employer demands he hand over RTX 5060 won at Nvidia event\",\"top_awarded_type\":null,\"total_awards_received\":0,\"treatment_tags\":[],\"ups\":10579,\"upvote_ratio\":0.97,\"url\":\"https://www.techspot.com/news/110360-intern-quits-after-employer-demands-hand-over-rtx.html\",\"url_overridden_by_dest\":\"https://www.techspot.com/news/110360-intern-quits-after-employer-demands-hand-over-rtx.html\",\"user_reports\":[],\"view_count\":null,\"visited\":false,\"wls\":6},\"id\":\"1p7ftjc\",\"kind\":\"t3\",\"name\":\"t3_1p7ftjc\"}]}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "things": [
+            {
+              "data": {
+                "all_awardings": [],
+                "allow_live_comments": false,
+                "approved_at_utc": null,
+                "approved_by": null,
+                "archived": false,
+                "author": "Forward-Answer-4407",
+                "author_flair_background_color": null,
+                "author_flair_css_class": null,
+                "author_flair_richtext": [],
+                "author_flair_template_id": null,
+                "author_flair_text": null,
+                "author_flair_text_color": null,
+                "author_flair_type": "text",
+                "author_fullname": "t2_aeasnbznu",
+                "author_is_blocked": false,
+                "author_patreon_flair": false,
+                "author_premium": false,
+                "awarders": [],
+                "banned_at_utc": null,
+                "banned_by": null,
+                "can_gild": false,
+                "can_mod_post": false,
+                "category": null,
+                "clicked": false,
+                "content_categories": null,
+                "contest_mode": false,
+                "created": 1764182609,
+                "created_utc": 1764182609,
+                "discussion_type": null,
+                "distinguished": null,
+                "domain": "techspot.com",
+                "downs": 0,
+                "edited": false,
+                "gilded": 0,
+                "gildings": {},
+                "hidden": false,
+                "hide_score": false,
+                "id": "1p7ftjc",
+                "is_created_from_ads_ui": false,
+                "is_crosspostable": true,
+                "is_meta": false,
+                "is_original_content": false,
+                "is_reddit_media_domain": false,
+                "is_robot_indexable": true,
+                "is_self": false,
+                "is_video": false,
+                "likes": null,
+                "link_flair_background_color": "",
+                "link_flair_css_class": "general",
+                "link_flair_richtext": [],
+                "link_flair_template_id": "49cac61c-a816-11e9-be34-0ebbab5890a0",
+                "link_flair_text": "Business",
+                "link_flair_text_color": "dark",
+                "link_flair_type": "text",
+                "locked": false,
+                "media": null,
+                "media_embed": {},
+                "media_only": false,
+                "mod_note": null,
+                "mod_reason_by": null,
+                "mod_reason_title": null,
+                "mod_reports": [],
+                "name": "t3_1p7ftjc",
+                "no_follow": false,
+                "num_comments": 348,
+                "num_crossposts": 0,
+                "num_reports": null,
+                "over_18": false,
+                "permalink": "/r/technology/comments/1p7ftjc/intern_quits_after_employer_demands_he_hand_over/",
+                "pinned": false,
+                "post_hint": "link",
+                "preview": {
+                  "enabled": false,
+                  "images": [
+                    {
+                      "id": "G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ",
+                      "resolutions": [
+                        {
+                          "height": 80,
+                          "url": "https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=108&amp;crop=smart&amp;auto=webp&amp;s=96dd047c2377f6d724aac347b247c0480d9a40a1",
+                          "width": 108
+                        },
+                        {
+                          "height": 160,
+                          "url": "https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=216&amp;crop=smart&amp;auto=webp&amp;s=16d86698d27c895fe2555d22a7440281ee48ff8e",
+                          "width": 216
+                        },
+                        {
+                          "height": 237,
+                          "url": "https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=320&amp;crop=smart&amp;auto=webp&amp;s=fa2b0a93bee3513d86cc8f631c4446a4954b50d0",
+                          "width": 320
+                        },
+                        {
+                          "height": 475,
+                          "url": "https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=640&amp;crop=smart&amp;auto=webp&amp;s=234b41ba7d7ee1ffb7995cfd62a9eb236f9080a9",
+                          "width": 640
+                        },
+                        {
+                          "height": 713,
+                          "url": "https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=960&amp;crop=smart&amp;auto=webp&amp;s=9405590da15ee90ee80babe877f921fb156cdaed",
+                          "width": 960
+                        },
+                        {
+                          "height": 802,
+                          "url": "https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=1080&amp;crop=smart&amp;auto=webp&amp;s=1a01313d96652a0c58f9e6f5c21fff1b942dd1f9",
+                          "width": 1080
+                        }
+                      ],
+                      "source": {
+                        "height": 1440,
+                        "url": "https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?auto=webp&amp;s=d3a1beeda6698cdece9f4a26b645c8c1ebc3d92a",
+                        "width": 1938
+                      },
+                      "variants": {}
+                    }
+                  ]
+                },
+                "pwls": 6,
+                "quarantine": false,
+                "removal_reason": null,
+                "removed_by": null,
+                "removed_by_category": null,
+                "report_reasons": null,
+                "saved": false,
+                "score": 10579,
+                "secure_media": null,
+                "secure_media_embed": {},
+                "selftext": "",
+                "selftext_html": null,
+                "send_replies": true,
+                "spoiler": false,
+                "stickied": false,
+                "subreddit": "technology",
+                "subreddit_id": "t5_2qh16",
+                "subreddit_name_prefixed": "r/technology",
+                "subreddit_subscribers": 19998509,
+                "subreddit_type": "public",
+                "suggested_sort": null,
+                "thumbnail": "https://external-preview.redd.it/G7zRUIV6rXb97FcxB4o6L6pqjW_YEp0X6gHUX63IrqQ.jpeg?width=140&amp;height=104&amp;auto=webp&amp;s=52f95e39b9f5b473b5b2d3ab0c9f9e912f145b5b",
+                "thumbnail_height": 104,
+                "thumbnail_width": 140,
+                "title": "Intern quits after employer demands he hand over RTX 5060 won at Nvidia event",
+                "top_awarded_type": null,
+                "total_awards_received": 0,
+                "treatment_tags": [],
+                "ups": 10579,
+                "upvote_ratio": 0.97,
+                "url": "https://www.techspot.com/news/110360-intern-quits-after-employer-demands-hand-over-rtx.html",
+                "url_overridden_by_dest": "https://www.techspot.com/news/110360-intern-quits-after-employer-demands-hand-over-rtx.html",
+                "user_reports": [],
+                "view_count": null,
+                "visited": false,
+                "wls": 6
+              },
+              "id": "1p7ftjc",
+              "kind": "t3",
+              "name": "t3_1p7ftjc"
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127083619.0
+  }
+]

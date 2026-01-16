@@ -1,0 +1,256 @@
+[
+  {
+    "tool_name": "google-calendar:create_calendar_event",
+    "original_name": "create_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Create a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604467.616188029
+  },
+  {
+    "tool_name": "google-calendar:create_calendar_event",
+    "original_name": "create_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Create a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": 12345,
+            "description": "Discuss project milestones",
+            "start": "2025-11-30",
+            "end": "2025-11-30"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": 12345,
+            "description": "Discuss project milestones",
+            "start": "2025-11-30",
+            "end": "2025-11-30"
+          }
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604472.503452553
+  },
+  {
+    "tool_name": "google-calendar:create_calendar_event",
+    "original_name": "create_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Create a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The summary of the event"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the event"
+            },
+            "start": {
+              "type": "string",
+              "description": "The start date of the event. Format: YYYY-MM-DD"
+            },
+            "end": {
+              "type": "string",
+              "description": "The end date of the event. Format: YYYY-MM-DD"
+            },
+            "anyoneCanAddSelf": {
+              "type": "boolean",
+              "description": "Whether anyone can add themselves to the event"
+            },
+            "colorId": {
+              "type": "string",
+              "description": "The color of the event"
+            }
+          },
+          "required": [
+            "summary",
+            "description",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "calendarId",
+        "event"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "Team Meeting",
+            "description": "Discuss project milestones",
+            "start": "2025-11-30",
+            "end": 12345
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "liekonmcp@gmail.com",
+          "event": {
+            "summary": "Team Meeting",
+            "description": "Discuss project milestones",
+            "start": "2025-11-30",
+            "end": 12345
+          }
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604478.131280374
+  }
+]

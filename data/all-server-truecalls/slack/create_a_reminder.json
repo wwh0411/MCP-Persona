@@ -1,0 +1,84 @@
+[
+  {
+    "tool_name": "slack:create_a_reminder",
+    "original_name": "create_a_reminder",
+    "server": "slack",
+    "tool_description": "Creates a Slack reminder with specified text and time; time accepts Unix timestamps, seconds from now, or natural language (e.g., 'in 15 minutes', 'every Thursday at 2pm').",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The textual content of the reminder message.\nExamples:\n  \"Submit weekly report\"\n  \"Follow up with Jane Doe\""
+        },
+        "time": {
+          "type": "string",
+          "description": "Specifies when the reminder should occur. This can be a Unix timestamp (integer, up to five years from now), the number of seconds until the reminder (integer, if within 24 hours, e.g., '300' for 5 minutes), or a natural language description (string, e.g., \"in 15 minutes,\" or \"every Thursday at 2pm\", \"daily\"). \nExamples:\n  \"1735689600\"\n  \"900\"\n  \"in 20 minutes\"\n  \"every Monday at 10am\""
+        },
+        "user": {
+          "type": "string",
+          "description": "The ID of the user who will receive the reminder (e.g., 'U012AB3CD4E'). If not specified, the reminder will be sent to the user who created it. \nExamples:\n  \"U012AB3CD4E\"\n  \"W1234567890\""
+        }
+      },
+      "required": [
+        "text",
+        "time"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "text": "完成项目文档的审核",
+          "time": "in 30 minutes",
+          "user": "U09VC8MEWCS"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "text": "完成项目文档的审核",
+          "time": "in 30 minutes",
+          "user": "U09VC8MEWCS"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"reminder\":{\"complete_ts\":0,\"creator\":\"U09VA7B6ZV4\",\"id\":\"Rm0A00CL6077\",\"item\":null,\"recurrence\":null,\"recurring\":false,\"text\":\"完成项目文档的审核\",\"time\":1764208870,\"user\":\"U09VC8MEWCS\"},\"response_metadata\":{\"warnings\":[\"missing_charset\"]},\"warning\":\"missing_charset\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "ok": true,
+          "reminder": {
+            "complete_ts": 0,
+            "creator": "U09VA7B6ZV4",
+            "id": "Rm0A00CL6077",
+            "item": null,
+            "recurrence": null,
+            "recurring": false,
+            "text": "完成项目文档的审核",
+            "time": 1764208870,
+            "user": "U09VC8MEWCS"
+          },
+          "response_metadata": {
+            "warnings": [
+              "missing_charset"
+            ]
+          },
+          "warning": "missing_charset"
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127093111.0
+  }
+]

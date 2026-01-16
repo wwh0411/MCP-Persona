@@ -1,0 +1,1270 @@
+[
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendarEventAttendee_create",
+    "original_name": "calendar_v4_calendarEventAttendee_create",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Event attendee (Including meeting room)-Create event invitees-Use this interface to add one or more invitees to a specified event with the current identity (app or user). Invitee types include users, groups, meeting rooms, and emails",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "attendees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "chat",
+                      "resource",
+                      "third_party"
+                    ],
+                    "description": "Event invitee type Options:user(User),chat(Group),resource(Room),third_party(ThirdParty Email)"
+                  },
+                  "is_optional": {
+                    "type": "boolean",
+                    "description": "Whether the invitee is optional.**Optional values are**:- true- false**Note**: This field cannot be edited for room type invitees"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "User ID. When selecting a user type invitee (the value of type is user), this parameter needs to be passed in. The user ID type passed in needs to be consistent with the value of user_id_type. For information about user IDs, see [User-related ID concepts]"
+                  },
+                  "chat_id": {
+                    "type": "string",
+                    "description": "Group ID. When selecting group type invitees (type value is chat), this parameter needs to be passed in. For details about group ID, please refer to [Group ID Description]"
+                  },
+                  "room_id": {
+                    "type": "string",
+                    "description": "Meeting room ID. When selecting meeting room type invitees (type value is resource), this parameter needs to be passed in.You can obtain the specified meeting room ID through the following interface:- [Query meeting room list]- [Search meeting room]"
+                  },
+                  "third_party_email": {
+                    "type": "string",
+                    "description": "Email address. When selecting an external mailbox type invitee (type value is third_party), this parameter needs to be passed in"
+                  },
+                  "operate_id": {
+                    "type": "string",
+                    "description": "Meeting room contact ID. The user ID type passed in needs to be consistent with the value of user_id_type. For information about user IDs, see [User-related ID concepts].**Note**: If the current schedule is created based on the application identity, when adding a meeting room type invitee, you need to specify the contact person of the meeting room through this parameter, and the contact will be displayed in the schedule meeting room information.**Default**: empty"
+                  },
+                  "resource_customization": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "index_key": {
+                          "type": "string",
+                          "description": "Unique ID of each configuration"
+                        },
+                        "input_content": {
+                          "type": "string",
+                          "description": "This parameter is required when the type field is left empty"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "option_key": {
+                                "type": "string",
+                                "description": "Unique ID of each option"
+                              },
+                              "others_content": {
+                                "type": "string",
+                                "description": "This parameter is required when the type field is set to other options"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "description": "Options of each configuration"
+                        }
+                      },
+                      "required": [
+                        "index_key"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Personalized configuration of meeting rooms.- When selecting meeting room type invitees, if the meeting room has a reservation form, you can configure the form information through this parameter.- When the currently added invitee does not involve the personalized configuration of the meeting room, there is no need to set this parameter"
+                  },
+                  "approval_reason": {
+                    "type": "string",
+                    "description": "The reason for requesting reservation approval for the meeting room. Parameter configuration description:- This field takes effect only when booking an approved meeting room using user identity (user_access_token).- For the scenario of applying for reservation and approval of a meeting room, if this value is not passed, the reservation will directly fail.- If you use the application identity (tenant_access_token) to reserve an approval meeting room, it will directly fail.**Default**: empty"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "description": "Add a new invitee list.**Notice**:- The maximum number of invitees (including meeting rooms) that can be set in a single request is 1,000.- The maximum number of meeting rooms that can be set up in a single request is 100"
+            },
+            "need_notification": {
+              "type": "boolean",
+              "description": "Whether to send bot notifications to invitees.**Optional values are**:- true (default): send- false: do not send"
+            },
+            "instance_start_time_admin": {
+              "type": "string",
+              "description": "The instance to be modified when accessing as an administrator.**Note**:- This parameter is only used to modify a event instance in a repeating event. This field does not need to be filled in for non-repeating events.- You can call the [Get repeating event instance] interface to obtain the event_id of a event instance in the repeating event. The value of this parameter is the timestamp suffix of event_id. For example, the queried event instance ID is `2cf525f0-1e67-4b04-ad4d-30b7f003903c_1713168000`, then the current `instance_start_time_admin` value is `1713168000`.**Default**: empty"
+            },
+            "is_enable_admin": {
+              "type": "boolean",
+              "description": "Whether to enable the meeting room administrator status (you need to set a member as the meeting room administrator in the management background first).**Optional values are**:- true: enable- false (default): disable**Note**: After it is turned on, this request will only process meeting room data, and the operations of other invitees will not take effect"
+            },
+            "add_operator_to_attendee": {
+              "type": "boolean",
+              "description": "Whether to add the meeting room contact (operate_id) to the schedule invitees.**Optional values are**:- true (default): enabled- false: disable"
+            }
+          },
+          "additionalProperties": false
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "calendar_id": {
+              "type": "string",
+              "description": "The calendar ID corresponding to the event. To learn more, see [Calendar ID Introduction]"
+            },
+            "event_id": {
+              "type": "string",
+              "description": "Event ID.The event ID is returned when creating a event. You can also call the following interface to obtain the ID of a certain calendar.- [Get event list]- [Search event]"
+            }
+          },
+          "required": [
+            "calendar_id",
+            "event_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn",
+          "event_id": "a2f898ef-1122-4492-a370-5eacb029aed0_0"
+        },
+        "data": {
+          "attendees": [
+            {
+              "type": "user",
+              "user_id": "e97351f1",
+              "is_optional": false
+            }
+          ],
+          "need_notification": true
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn",
+          "event_id": "a2f898ef-1122-4492-a370-5eacb029aed0_0"
+        },
+        "data": {
+          "attendees": [
+            {
+              "type": "user",
+              "user_id": "e97351f1",
+              "is_optional": false
+            }
+          ],
+          "need_notification": true
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"code\":99992351,\"msg\":\"The request you send is not a valid {open_id} or not exists, and the example value is {ou_da5****************dfe}. Invalid ids: [e97351f1] . Please see field_violations for details and refer to API documentation to correct accordingly and resubmit\",\"error\":{\"message\":\"Refer to the documentation to fix the error: https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-obtain-openid\",\"log_id\":\"2025111210381368647B6B77C7BF98A489\",\"troubleshooter\":\"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=2025111210381368647B6B77C7BF98A489&code=99992351&method_id=6950965311417286684\",\"field_violations\":[{\"field\":\"user_id\",\"value\":\"e97351f1\",\"description\":\"id not exist\"}]}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 1832.583895411
+  },
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendarEventAttendee_create",
+    "original_name": "calendar_v4_calendarEventAttendee_create",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Event attendee (Including meeting room)-Create event invitees-Use this interface to add one or more invitees to a specified event with the current identity (app or user). Invitee types include users, groups, meeting rooms, and emails",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "attendees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "chat",
+                      "resource",
+                      "third_party"
+                    ],
+                    "description": "Event invitee type Options:user(User),chat(Group),resource(Room),third_party(ThirdParty Email)"
+                  },
+                  "is_optional": {
+                    "type": "boolean",
+                    "description": "Whether the invitee is optional.**Optional values are**:- true- false**Note**: This field cannot be edited for room type invitees"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "User ID. When selecting a user type invitee (the value of type is user), this parameter needs to be passed in. The user ID type passed in needs to be consistent with the value of user_id_type. For information about user IDs, see [User-related ID concepts]"
+                  },
+                  "chat_id": {
+                    "type": "string",
+                    "description": "Group ID. When selecting group type invitees (type value is chat), this parameter needs to be passed in. For details about group ID, please refer to [Group ID Description]"
+                  },
+                  "room_id": {
+                    "type": "string",
+                    "description": "Meeting room ID. When selecting meeting room type invitees (type value is resource), this parameter needs to be passed in.You can obtain the specified meeting room ID through the following interface:- [Query meeting room list]- [Search meeting room]"
+                  },
+                  "third_party_email": {
+                    "type": "string",
+                    "description": "Email address. When selecting an external mailbox type invitee (type value is third_party), this parameter needs to be passed in"
+                  },
+                  "operate_id": {
+                    "type": "string",
+                    "description": "Meeting room contact ID. The user ID type passed in needs to be consistent with the value of user_id_type. For information about user IDs, see [User-related ID concepts].**Note**: If the current schedule is created based on the application identity, when adding a meeting room type invitee, you need to specify the contact person of the meeting room through this parameter, and the contact will be displayed in the schedule meeting room information.**Default**: empty"
+                  },
+                  "resource_customization": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "index_key": {
+                          "type": "string",
+                          "description": "Unique ID of each configuration"
+                        },
+                        "input_content": {
+                          "type": "string",
+                          "description": "This parameter is required when the type field is left empty"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "option_key": {
+                                "type": "string",
+                                "description": "Unique ID of each option"
+                              },
+                              "others_content": {
+                                "type": "string",
+                                "description": "This parameter is required when the type field is set to other options"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "description": "Options of each configuration"
+                        }
+                      },
+                      "required": [
+                        "index_key"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Personalized configuration of meeting rooms.- When selecting meeting room type invitees, if the meeting room has a reservation form, you can configure the form information through this parameter.- When the currently added invitee does not involve the personalized configuration of the meeting room, there is no need to set this parameter"
+                  },
+                  "approval_reason": {
+                    "type": "string",
+                    "description": "The reason for requesting reservation approval for the meeting room. Parameter configuration description:- This field takes effect only when booking an approved meeting room using user identity (user_access_token).- For the scenario of applying for reservation and approval of a meeting room, if this value is not passed, the reservation will directly fail.- If you use the application identity (tenant_access_token) to reserve an approval meeting room, it will directly fail.**Default**: empty"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "description": "Add a new invitee list.**Notice**:- The maximum number of invitees (including meeting rooms) that can be set in a single request is 1,000.- The maximum number of meeting rooms that can be set up in a single request is 100"
+            },
+            "need_notification": {
+              "type": "boolean",
+              "description": "Whether to send bot notifications to invitees.**Optional values are**:- true (default): send- false: do not send"
+            },
+            "instance_start_time_admin": {
+              "type": "string",
+              "description": "The instance to be modified when accessing as an administrator.**Note**:- This parameter is only used to modify a event instance in a repeating event. This field does not need to be filled in for non-repeating events.- You can call the [Get repeating event instance] interface to obtain the event_id of a event instance in the repeating event. The value of this parameter is the timestamp suffix of event_id. For example, the queried event instance ID is `2cf525f0-1e67-4b04-ad4d-30b7f003903c_1713168000`, then the current `instance_start_time_admin` value is `1713168000`.**Default**: empty"
+            },
+            "is_enable_admin": {
+              "type": "boolean",
+              "description": "Whether to enable the meeting room administrator status (you need to set a member as the meeting room administrator in the management background first).**Optional values are**:- true: enable- false (default): disable**Note**: After it is turned on, this request will only process meeting room data, and the operations of other invitees will not take effect"
+            },
+            "add_operator_to_attendee": {
+              "type": "boolean",
+              "description": "Whether to add the meeting room contact (operate_id) to the schedule invitees.**Optional values are**:- true (default): enabled- false: disable"
+            }
+          },
+          "additionalProperties": false
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "calendar_id": {
+              "type": "string",
+              "description": "The calendar ID corresponding to the event. To learn more, see [Calendar ID Introduction]"
+            },
+            "event_id": {
+              "type": "string",
+              "description": "Event ID.The event ID is returned when creating a event. You can also call the following interface to obtain the ID of a certain calendar.- [Get event list]- [Search event]"
+            }
+          },
+          "required": [
+            "calendar_id",
+            "event_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn",
+          "event_id": "a2f898ef-1122-4492-a370-5eacb029aed0_0"
+        },
+        "data": {
+          "attendees": [
+            {
+              "type": "user",
+              "user_id": "e97351f1",
+              "is_optional": false
+            }
+          ],
+          "need_notification": true
+        },
+        "params": {
+          "user_id_type": "user_id"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn",
+          "event_id": "a2f898ef-1122-4492-a370-5eacb029aed0_0"
+        },
+        "data": {
+          "attendees": [
+            {
+              "type": "user",
+              "user_id": "e97351f1",
+              "is_optional": false
+            }
+          ],
+          "need_notification": true
+        },
+        "params": {
+          "user_id_type": "user_id"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"attendees\":[{\"attendee_id\":\"user_7567263505943920642\",\"display_name\":\"牛培智\",\"is_organizer\":false,\"rsvp_status\":\"needs_action\",\"type\":\"user\",\"user_id\":\"e97351f1\"}]}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 2023.143218882
+  },
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendarEventAttendee_create",
+    "original_name": "calendar_v4_calendarEventAttendee_create",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Event attendee (Including meeting room)-Create event invitees-Use this interface to add one or more invitees to a specified event with the current identity (app or user). Invitee types include users, groups, meeting rooms, and emails",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "attendees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "chat",
+                      "resource",
+                      "third_party"
+                    ],
+                    "description": "Event invitee type Options:user(User),chat(Group),resource(Room),third_party(ThirdParty Email)"
+                  },
+                  "is_optional": {
+                    "type": "boolean",
+                    "description": "Whether the invitee is optional.**Optional values are**:- true- false**Note**: This field cannot be edited for room type invitees"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "User ID. When selecting a user type invitee (the value of type is user), this parameter needs to be passed in. The user ID type passed in needs to be consistent with the value of user_id_type. For information about user IDs, see [User-related ID concepts]"
+                  },
+                  "chat_id": {
+                    "type": "string",
+                    "description": "Group ID. When selecting group type invitees (type value is chat), this parameter needs to be passed in. For details about group ID, please refer to [Group ID Description]"
+                  },
+                  "room_id": {
+                    "type": "string",
+                    "description": "Meeting room ID. When selecting meeting room type invitees (type value is resource), this parameter needs to be passed in.You can obtain the specified meeting room ID through the following interface:- [Query meeting room list]- [Search meeting room]"
+                  },
+                  "third_party_email": {
+                    "type": "string",
+                    "description": "Email address. When selecting an external mailbox type invitee (type value is third_party), this parameter needs to be passed in"
+                  },
+                  "operate_id": {
+                    "type": "string",
+                    "description": "Meeting room contact ID. The user ID type passed in needs to be consistent with the value of user_id_type. For information about user IDs, see [User-related ID concepts].**Note**: If the current schedule is created based on the application identity, when adding a meeting room type invitee, you need to specify the contact person of the meeting room through this parameter, and the contact will be displayed in the schedule meeting room information.**Default**: empty"
+                  },
+                  "resource_customization": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "index_key": {
+                          "type": "string",
+                          "description": "Unique ID of each configuration"
+                        },
+                        "input_content": {
+                          "type": "string",
+                          "description": "This parameter is required when the type field is left empty"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "option_key": {
+                                "type": "string",
+                                "description": "Unique ID of each option"
+                              },
+                              "others_content": {
+                                "type": "string",
+                                "description": "This parameter is required when the type field is set to other options"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "description": "Options of each configuration"
+                        }
+                      },
+                      "required": [
+                        "index_key"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Personalized configuration of meeting rooms.- When selecting meeting room type invitees, if the meeting room has a reservation form, you can configure the form information through this parameter.- When the currently added invitee does not involve the personalized configuration of the meeting room, there is no need to set this parameter"
+                  },
+                  "approval_reason": {
+                    "type": "string",
+                    "description": "The reason for requesting reservation approval for the meeting room. Parameter configuration description:- This field takes effect only when booking an approved meeting room using user identity (user_access_token).- For the scenario of applying for reservation and approval of a meeting room, if this value is not passed, the reservation will directly fail.- If you use the application identity (tenant_access_token) to reserve an approval meeting room, it will directly fail.**Default**: empty"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "description": "Add a new invitee list.**Notice**:- The maximum number of invitees (including meeting rooms) that can be set in a single request is 1,000.- The maximum number of meeting rooms that can be set up in a single request is 100"
+            },
+            "need_notification": {
+              "type": "boolean",
+              "description": "Whether to send bot notifications to invitees.**Optional values are**:- true (default): send- false: do not send"
+            },
+            "instance_start_time_admin": {
+              "type": "string",
+              "description": "The instance to be modified when accessing as an administrator.**Note**:- This parameter is only used to modify a event instance in a repeating event. This field does not need to be filled in for non-repeating events.- You can call the [Get repeating event instance] interface to obtain the event_id of a event instance in the repeating event. The value of this parameter is the timestamp suffix of event_id. For example, the queried event instance ID is `2cf525f0-1e67-4b04-ad4d-30b7f003903c_1713168000`, then the current `instance_start_time_admin` value is `1713168000`.**Default**: empty"
+            },
+            "is_enable_admin": {
+              "type": "boolean",
+              "description": "Whether to enable the meeting room administrator status (you need to set a member as the meeting room administrator in the management background first).**Optional values are**:- true: enable- false (default): disable**Note**: After it is turned on, this request will only process meeting room data, and the operations of other invitees will not take effect"
+            },
+            "add_operator_to_attendee": {
+              "type": "boolean",
+              "description": "Whether to add the meeting room contact (operate_id) to the schedule invitees.**Optional values are**:- true (default): enabled- false: disable"
+            }
+          },
+          "additionalProperties": false
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "calendar_id": {
+              "type": "string",
+              "description": "The calendar ID corresponding to the event. To learn more, see [Calendar ID Introduction]"
+            },
+            "event_id": {
+              "type": "string",
+              "description": "Event ID.The event ID is returned when creating a event. You can also call the following interface to obtain the ID of a certain calendar.- [Get event list]- [Search event]"
+            }
+          },
+          "required": [
+            "calendar_id",
+            "event_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn",
+          "event_id": "a2f898ef-1122-4492-a370-5eacb029aed0_0"
+        },
+        "data": {
+          "attendees": [
+            {
+              "type": "user",
+              "user_id": "e97351f1",
+              "is_optional": false
+            },
+            {
+              "type": "resource",
+              "room_id": "room_001",
+              "operate_id": "e97351f1",
+              "approval_reason": "重要项目讨论会议，需要视频会议设备",
+              "resource_customization": [
+                {
+                  "index_key": "equipment",
+                  "input_content": "需要投影仪、白板和视频会议设备"
+                },
+                {
+                  "index_key": "capacity",
+                  "options": [
+                    {
+                      "option_key": "capacity_10",
+                      "others_content": "预计10人参会"
+                    }
+                  ]
+                },
+                {
+                  "index_key": "refreshment",
+                  "input_content": "需要提供咖啡和茶水"
+                }
+              ]
+            }
+          ],
+          "need_notification": true,
+          "instance_start_time_admin": "",
+          "is_enable_admin": false,
+          "add_operator_to_attendee": true
+        },
+        "params": {
+          "user_id_type": "user_id"
+        },
+        "useUAT": false
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn",
+          "event_id": "a2f898ef-1122-4492-a370-5eacb029aed0_0"
+        },
+        "data": {
+          "attendees": [
+            {
+              "type": "user",
+              "user_id": "e97351f1",
+              "is_optional": false
+            },
+            {
+              "type": "resource",
+              "room_id": "room_001",
+              "operate_id": "e97351f1",
+              "approval_reason": "重要项目讨论会议，需要视频会议设备",
+              "resource_customization": [
+                {
+                  "index_key": "equipment",
+                  "input_content": "需要投影仪、白板和视频会议设备"
+                },
+                {
+                  "index_key": "capacity",
+                  "options": [
+                    {
+                      "option_key": "capacity_10",
+                      "others_content": "预计10人参会"
+                    }
+                  ]
+                },
+                {
+                  "index_key": "refreshment",
+                  "input_content": "需要提供咖啡和茶水"
+                }
+              ]
+            }
+          ],
+          "need_notification": true,
+          "instance_start_time_admin": "",
+          "is_enable_admin": false,
+          "add_operator_to_attendee": true
+        },
+        "params": {
+          "user_id_type": "user_id"
+        },
+        "useUAT": false
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"attendees\":[{\"attendee_id\":\"user_7567263505943920642\",\"display_name\":\"牛培智\",\"is_optional\":true,\"is_organizer\":false,\"rsvp_status\":\"needs_action\",\"type\":\"user\",\"user_id\":\"e97351f1\"}]}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 4778.622750138
+  },
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendarEventAttendee_create",
+    "original_name": "calendar_v4_calendarEventAttendee_create",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Event attendee (Including meeting room)-Create event invitees-Use this interface to add one or more invitees to a specified event with the current identity (app or user). Invitee types include users, groups, meeting rooms, and emails",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "attendees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "chat",
+                      "resource",
+                      "third_party"
+                    ],
+                    "description": "Event invitee type Options:user(User),chat(Group),resource(Room),third_party(ThirdParty Email)"
+                  },
+                  "is_optional": {
+                    "type": "boolean",
+                    "description": "Whether the invitee is optional.**Optional values are**:- true- false**Note**: This field cannot be edited for room type invitees"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "User ID. When selecting a user type invitee (the value of type is user), this parameter needs to be passed in. The user ID type passed in needs to be consistent with the value of user_id_type. For information about user IDs, see [User-related ID concepts]"
+                  },
+                  "chat_id": {
+                    "type": "string",
+                    "description": "Group ID. When selecting group type invitees (type value is chat), this parameter needs to be passed in. For details about group ID, please refer to [Group ID Description]"
+                  },
+                  "room_id": {
+                    "type": "string",
+                    "description": "Meeting room ID. When selecting meeting room type invitees (type value is resource), this parameter needs to be passed in.You can obtain the specified meeting room ID through the following interface:- [Query meeting room list]- [Search meeting room]"
+                  },
+                  "third_party_email": {
+                    "type": "string",
+                    "description": "Email address. When selecting an external mailbox type invitee (type value is third_party), this parameter needs to be passed in"
+                  },
+                  "operate_id": {
+                    "type": "string",
+                    "description": "Meeting room contact ID. The user ID type passed in needs to be consistent with the value of user_id_type. For information about user IDs, see [User-related ID concepts].**Note**: If the current schedule is created based on the application identity, when adding a meeting room type invitee, you need to specify the contact person of the meeting room through this parameter, and the contact will be displayed in the schedule meeting room information.**Default**: empty"
+                  },
+                  "resource_customization": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "index_key": {
+                          "type": "string",
+                          "description": "Unique ID of each configuration"
+                        },
+                        "input_content": {
+                          "type": "string",
+                          "description": "This parameter is required when the type field is left empty"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "option_key": {
+                                "type": "string",
+                                "description": "Unique ID of each option"
+                              },
+                              "others_content": {
+                                "type": "string",
+                                "description": "This parameter is required when the type field is set to other options"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "description": "Options of each configuration"
+                        }
+                      },
+                      "required": [
+                        "index_key"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Personalized configuration of meeting rooms.- When selecting meeting room type invitees, if the meeting room has a reservation form, you can configure the form information through this parameter.- When the currently added invitee does not involve the personalized configuration of the meeting room, there is no need to set this parameter"
+                  },
+                  "approval_reason": {
+                    "type": "string",
+                    "description": "The reason for requesting reservation approval for the meeting room. Parameter configuration description:- This field takes effect only when booking an approved meeting room using user identity (user_access_token).- For the scenario of applying for reservation and approval of a meeting room, if this value is not passed, the reservation will directly fail.- If you use the application identity (tenant_access_token) to reserve an approval meeting room, it will directly fail.**Default**: empty"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "description": "Add a new invitee list.**Notice**:- The maximum number of invitees (including meeting rooms) that can be set in a single request is 1,000.- The maximum number of meeting rooms that can be set up in a single request is 100"
+            },
+            "need_notification": {
+              "type": "boolean",
+              "description": "Whether to send bot notifications to invitees.**Optional values are**:- true (default): send- false: do not send"
+            },
+            "instance_start_time_admin": {
+              "type": "string",
+              "description": "The instance to be modified when accessing as an administrator.**Note**:- This parameter is only used to modify a event instance in a repeating event. This field does not need to be filled in for non-repeating events.- You can call the [Get repeating event instance] interface to obtain the event_id of a event instance in the repeating event. The value of this parameter is the timestamp suffix of event_id. For example, the queried event instance ID is `2cf525f0-1e67-4b04-ad4d-30b7f003903c_1713168000`, then the current `instance_start_time_admin` value is `1713168000`.**Default**: empty"
+            },
+            "is_enable_admin": {
+              "type": "boolean",
+              "description": "Whether to enable the meeting room administrator status (you need to set a member as the meeting room administrator in the management background first).**Optional values are**:- true: enable- false (default): disable**Note**: After it is turned on, this request will only process meeting room data, and the operations of other invitees will not take effect"
+            },
+            "add_operator_to_attendee": {
+              "type": "boolean",
+              "description": "Whether to add the meeting room contact (operate_id) to the schedule invitees.**Optional values are**:- true (default): enabled- false: disable"
+            }
+          },
+          "additionalProperties": false
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "calendar_id": {
+              "type": "string",
+              "description": "The calendar ID corresponding to the event. To learn more, see [Calendar ID Introduction]"
+            },
+            "event_id": {
+              "type": "string",
+              "description": "Event ID.The event ID is returned when creating a event. You can also call the following interface to obtain the ID of a certain calendar.- [Get event list]- [Search event]"
+            }
+          },
+          "required": [
+            "calendar_id",
+            "event_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn",
+          "event_id": "a2f898ef-1122-4492-a370-5eacb029aed0_0"
+        },
+        "data": {
+          "attendees": [
+            {
+              "type": "user",
+              "user_id": "e97351f1",
+              "is_optional": false
+            },
+            {
+              "type": "resource",
+              "room_id": "room_001",
+              "operate_id": "e97351f1",
+              "approval_reason": "重要项目讨论会议，需要视频会议设备",
+              "resource_customization": [
+                {
+                  "index_key": "equipment",
+                  "input_content": "需要投影仪、白板和视频会议设备"
+                },
+                {
+                  "index_key": "capacity",
+                  "options": [
+                    {
+                      "option_key": "capacity_10",
+                      "others_content": "预计10人参会"
+                    }
+                  ]
+                },
+                {
+                  "index_key": "refreshment",
+                  "input_content": "需要提供咖啡和茶水"
+                }
+              ]
+            }
+          ],
+          "need_notification": true,
+          "instance_start_time_admin": "",
+          "is_enable_admin": false,
+          "add_operator_to_attendee": true
+        },
+        "params": {
+          "user_id_type": "open_id"
+        },
+        "useUAT": false
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn",
+          "event_id": "a2f898ef-1122-4492-a370-5eacb029aed0_0"
+        },
+        "data": {
+          "attendees": [
+            {
+              "type": "user",
+              "user_id": "e97351f1",
+              "is_optional": false
+            },
+            {
+              "type": "resource",
+              "room_id": "room_001",
+              "operate_id": "e97351f1",
+              "approval_reason": "重要项目讨论会议，需要视频会议设备",
+              "resource_customization": [
+                {
+                  "index_key": "equipment",
+                  "input_content": "需要投影仪、白板和视频会议设备"
+                },
+                {
+                  "index_key": "capacity",
+                  "options": [
+                    {
+                      "option_key": "capacity_10",
+                      "others_content": "预计10人参会"
+                    }
+                  ]
+                },
+                {
+                  "index_key": "refreshment",
+                  "input_content": "需要提供咖啡和茶水"
+                }
+              ]
+            }
+          ],
+          "need_notification": true,
+          "instance_start_time_admin": "",
+          "is_enable_admin": false,
+          "add_operator_to_attendee": true
+        },
+        "params": {
+          "user_id_type": "open_id"
+        },
+        "useUAT": false
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"code\":99992351,\"msg\":\"The request you send is not a valid {open_id} or not exists, and the example value is {ou_da5****************dfe}. Invalid ids: [e97351f1] . Please see field_violations for details and refer to API documentation to correct accordingly and resubmit\",\"error\":{\"message\":\"Refer to the documentation to fix the error: https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-obtain-openid\",\"log_id\":\"20251114095155B923BCBD75B09DB9EE94\",\"troubleshooter\":\"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20251114095155B923BCBD75B09DB9EE94&code=99992351&method_id=6950965311417286684\",\"field_violations\":[{\"field\":\"operate_id\",\"value\":\"e97351f1\",\"description\":\"id not exist\"}]}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 4829.654334513
+  },
+  {
+    "tool_name": "lark-mcp:calendar_v4_calendarEventAttendee_create",
+    "original_name": "calendar_v4_calendarEventAttendee_create",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Calendar-Event attendee (Including meeting room)-Create event invitees-Use this interface to add one or more invitees to a specified event with the current identity (app or user). Invitee types include users, groups, meeting rooms, and emails",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "attendees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "chat",
+                      "resource",
+                      "third_party"
+                    ],
+                    "description": "Event invitee type Options:user(User),chat(Group),resource(Room),third_party(ThirdParty Email)"
+                  },
+                  "is_optional": {
+                    "type": "boolean",
+                    "description": "Whether the invitee is optional.**Optional values are**:- true- false**Note**: This field cannot be edited for room type invitees"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "User ID. When selecting a user type invitee (the value of type is user), this parameter needs to be passed in. The user ID type passed in needs to be consistent with the value of user_id_type. For information about user IDs, see [User-related ID concepts]"
+                  },
+                  "chat_id": {
+                    "type": "string",
+                    "description": "Group ID. When selecting group type invitees (type value is chat), this parameter needs to be passed in. For details about group ID, please refer to [Group ID Description]"
+                  },
+                  "room_id": {
+                    "type": "string",
+                    "description": "Meeting room ID. When selecting meeting room type invitees (type value is resource), this parameter needs to be passed in.You can obtain the specified meeting room ID through the following interface:- [Query meeting room list]- [Search meeting room]"
+                  },
+                  "third_party_email": {
+                    "type": "string",
+                    "description": "Email address. When selecting an external mailbox type invitee (type value is third_party), this parameter needs to be passed in"
+                  },
+                  "operate_id": {
+                    "type": "string",
+                    "description": "Meeting room contact ID. The user ID type passed in needs to be consistent with the value of user_id_type. For information about user IDs, see [User-related ID concepts].**Note**: If the current schedule is created based on the application identity, when adding a meeting room type invitee, you need to specify the contact person of the meeting room through this parameter, and the contact will be displayed in the schedule meeting room information.**Default**: empty"
+                  },
+                  "resource_customization": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "index_key": {
+                          "type": "string",
+                          "description": "Unique ID of each configuration"
+                        },
+                        "input_content": {
+                          "type": "string",
+                          "description": "This parameter is required when the type field is left empty"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "option_key": {
+                                "type": "string",
+                                "description": "Unique ID of each option"
+                              },
+                              "others_content": {
+                                "type": "string",
+                                "description": "This parameter is required when the type field is set to other options"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "description": "Options of each configuration"
+                        }
+                      },
+                      "required": [
+                        "index_key"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Personalized configuration of meeting rooms.- When selecting meeting room type invitees, if the meeting room has a reservation form, you can configure the form information through this parameter.- When the currently added invitee does not involve the personalized configuration of the meeting room, there is no need to set this parameter"
+                  },
+                  "approval_reason": {
+                    "type": "string",
+                    "description": "The reason for requesting reservation approval for the meeting room. Parameter configuration description:- This field takes effect only when booking an approved meeting room using user identity (user_access_token).- For the scenario of applying for reservation and approval of a meeting room, if this value is not passed, the reservation will directly fail.- If you use the application identity (tenant_access_token) to reserve an approval meeting room, it will directly fail.**Default**: empty"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "description": "Add a new invitee list.**Notice**:- The maximum number of invitees (including meeting rooms) that can be set in a single request is 1,000.- The maximum number of meeting rooms that can be set up in a single request is 100"
+            },
+            "need_notification": {
+              "type": "boolean",
+              "description": "Whether to send bot notifications to invitees.**Optional values are**:- true (default): send- false: do not send"
+            },
+            "instance_start_time_admin": {
+              "type": "string",
+              "description": "The instance to be modified when accessing as an administrator.**Note**:- This parameter is only used to modify a event instance in a repeating event. This field does not need to be filled in for non-repeating events.- You can call the [Get repeating event instance] interface to obtain the event_id of a event instance in the repeating event. The value of this parameter is the timestamp suffix of event_id. For example, the queried event instance ID is `2cf525f0-1e67-4b04-ad4d-30b7f003903c_1713168000`, then the current `instance_start_time_admin` value is `1713168000`.**Default**: empty"
+            },
+            "is_enable_admin": {
+              "type": "boolean",
+              "description": "Whether to enable the meeting room administrator status (you need to set a member as the meeting room administrator in the management background first).**Optional values are**:- true: enable- false (default): disable**Note**: After it is turned on, this request will only process meeting room data, and the operations of other invitees will not take effect"
+            },
+            "add_operator_to_attendee": {
+              "type": "boolean",
+              "description": "Whether to add the meeting room contact (operate_id) to the schedule invitees.**Optional values are**:- true (default): enabled- false: disable"
+            }
+          },
+          "additionalProperties": false
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        },
+        "path": {
+          "type": "object",
+          "properties": {
+            "calendar_id": {
+              "type": "string",
+              "description": "The calendar ID corresponding to the event. To learn more, see [Calendar ID Introduction]"
+            },
+            "event_id": {
+              "type": "string",
+              "description": "Event ID.The event ID is returned when creating a event. You can also call the following interface to obtain the ID of a certain calendar.- [Get event list]- [Search event]"
+            }
+          },
+          "required": [
+            "calendar_id",
+            "event_id"
+          ],
+          "additionalProperties": false
+        },
+        "useUAT": {
+          "type": "boolean",
+          "description": "Use user access token, otherwise use tenant access token"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn",
+          "event_id": "a2f898ef-1122-4492-a370-5eacb029aed0_0"
+        },
+        "data": {
+          "attendees": [
+            {
+              "type": "user",
+              "user_id": "peizhiniu",
+              "is_optional": false
+            },
+            {
+              "type": "resource",
+              "room_id": "room_001",
+              "operate_id": "e97351f1",
+              "approval_reason": "重要项目讨论会议，需要视频会议设备",
+              "resource_customization": [
+                {
+                  "index_key": "equipment",
+                  "input_content": "需要投影仪、白板和视频会议设备"
+                },
+                {
+                  "index_key": "capacity",
+                  "options": [
+                    {
+                      "option_key": "capacity_10",
+                      "others_content": "预计10人参会"
+                    }
+                  ]
+                },
+                {
+                  "index_key": "refreshment",
+                  "input_content": "需要提供咖啡和茶水"
+                }
+              ]
+            }
+          ],
+          "need_notification": true,
+          "instance_start_time_admin": "",
+          "is_enable_admin": false,
+          "add_operator_to_attendee": true
+        },
+        "params": {
+          "user_id_type": "user_id"
+        },
+        "useUAT": false
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "path": {
+          "calendar_id": "feishu.cn_HLpQGl3hiodfxRMdMMzTLf@group.calendar.feishu.cn",
+          "event_id": "a2f898ef-1122-4492-a370-5eacb029aed0_0"
+        },
+        "data": {
+          "attendees": [
+            {
+              "type": "user",
+              "user_id": "peizhiniu",
+              "is_optional": false
+            },
+            {
+              "type": "resource",
+              "room_id": "room_001",
+              "operate_id": "e97351f1",
+              "approval_reason": "重要项目讨论会议，需要视频会议设备",
+              "resource_customization": [
+                {
+                  "index_key": "equipment",
+                  "input_content": "需要投影仪、白板和视频会议设备"
+                },
+                {
+                  "index_key": "capacity",
+                  "options": [
+                    {
+                      "option_key": "capacity_10",
+                      "others_content": "预计10人参会"
+                    }
+                  ]
+                },
+                {
+                  "index_key": "refreshment",
+                  "input_content": "需要提供咖啡和茶水"
+                }
+              ]
+            }
+          ],
+          "need_notification": true,
+          "instance_start_time_admin": "",
+          "is_enable_admin": false,
+          "add_operator_to_attendee": true
+        },
+        "params": {
+          "user_id_type": "user_id"
+        },
+        "useUAT": false
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"code\":99992360,\"msg\":\"The request you send is not a valid {user_id} or not exists, and the example value is {64*******87}. Invalid ids: [peizhiniu] . Please see field_violations for details and refer to API documentation to correct accordingly and resubmit\",\"error\":{\"message\":\"Refer to the documentation to fix the error: https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-obtain-user-id\",\"log_id\":\"202511140952324A7D9A42ADFC24B71081\",\"troubleshooter\":\"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=202511140952324A7D9A42ADFC24B71081&code=99992360&method_id=6950965311417286684\",\"field_violations\":[{\"field\":\"user_id\",\"value\":\"peizhiniu\",\"description\":\"id not exist\"}]}}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 4866.928405502
+  }
+]

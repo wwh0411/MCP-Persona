@@ -1,0 +1,217 @@
+[
+  {
+    "tool_name": "slack:open_dm",
+    "original_name": "open_dm",
+    "server": "slack",
+    "tool_description": "Opens or resumes a Slack direct message (DM) or multi-person direct message (MPIM) by providing either user IDs or an existing channel ID.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "ID or name of an existing DM or MPIM channel to open/resume. Do not use if `users` is provided.\nExamples:\n  \"D0123456789\"\n  \"general\""
+        },
+        "return_im": {
+          "type": "boolean",
+          "description": "If `true`, returns the full DM channel object. Applies only when opening a DM via a single user ID in `users` (not with `channel`)."
+        },
+        "users": {
+          "type": "string",
+          "description": "Comma-separated list of user IDs (1 for a DM, or 2-8 for an MPIM) to open/resume a conversation. Order is preserved for MPIMs. Do not use if `channel` is provided.\nExamples:\n  \"U0123456789\"\n  \"U0123456789,U9876543210\""
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "users": "U09VC8MEWCS",
+          "return_im": true
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "users": "U09VC8MEWCS",
+          "return_im": true
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"already_open\":true,\"channel\":{\"context_team_id\":\"T09VC8H9Z50\",\"created\":1764150267,\"id\":\"D09VC8MMF1Q\",\"is_archived\":false,\"is_im\":true,\"is_open\":true,\"is_org_shared\":false,\"last_read\":\"1764150862.017159\",\"latest\":{\"app_id\":\"A08PJSKECPN\",\"blocks\":[{\"block_id\":\"bSjY\",\"elements\":[{\"elements\":[{\"text\":\"你好\",\"type\":\"text\"}],\"type\":\"rich_text_section\"}],\"type\":\"rich_text\"}],\"bot_id\":\"B0A0SKA2H08\",\"bot_profile\":{\"app_id\":\"A08PJSKECPN\",\"deleted\":false,\"icons\":{\"image_36\":\"https://avatars.slack-edge.com/2025-11-08/9870540592374_57c442a59ef4a5c11677_36.png\",\"image_48\":\"https://avatars.slack-edge.com/2025-11-08/9870540592374_57c442a59ef4a5c11677_48.png\",\"image_72\":\"https://avatars.slack-edge.com/2025-11-08/9870540592374_57c442a59ef4a5c11677_72.png\"},\"id\":\"B0A0SKA2H08\",\"name\":\"Smithery\",\"team_id\":\"T09VC8H9Z50\",\"updated\":1764150707},\"team\":\"T09VC8H9Z50\",\"text\":\"你好\",\"ts\":\"1764150862.017159\",\"type\":\"message\",\"user\":\"U09VA7B6ZV4\"},\"priority\":0,\"properties\":{\"meeting_notes\":{\"file_id\":\"F09V5TN9USX\"},\"tabs\":[{\"data\":{\"file_id\":\"F09V5TN9USX\",\"shared_ts\":\"1764150575.362569\"},\"id\":\"Ct0A0B77CBJ5\",\"label\":\"\",\"type\":\"canvas\"}],\"tabz\":[{\"data\":{\"file_id\":\"F09V5TN9USX\",\"shared_ts\":\"1764150575.362569\"},\"id\":\"Ct0A0B77CBJ5\",\"type\":\"canvas\"}]},\"unread_count\":0,\"unread_count_display\":0,\"updated\":1764150575897,\"user\":\"U09VC8MEWCS\"},\"no_op\":true,\"ok\":true,\"response_metadata\":{\"warnings\":[\"missing_charset\"]},\"warning\":\"missing_charset\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "already_open": true,
+          "channel": {
+            "context_team_id": "T09VC8H9Z50",
+            "created": 1764150267,
+            "id": "D09VC8MMF1Q",
+            "is_archived": false,
+            "is_im": true,
+            "is_open": true,
+            "is_org_shared": false,
+            "last_read": "1764150862.017159",
+            "latest": {
+              "app_id": "A08PJSKECPN",
+              "blocks": [
+                {
+                  "block_id": "bSjY",
+                  "elements": [
+                    {
+                      "elements": [
+                        {
+                          "text": "你好",
+                          "type": "text"
+                        }
+                      ],
+                      "type": "rich_text_section"
+                    }
+                  ],
+                  "type": "rich_text"
+                }
+              ],
+              "bot_id": "B0A0SKA2H08",
+              "bot_profile": {
+                "app_id": "A08PJSKECPN",
+                "deleted": false,
+                "icons": {
+                  "image_36": "https://avatars.slack-edge.com/2025-11-08/9870540592374_57c442a59ef4a5c11677_36.png",
+                  "image_48": "https://avatars.slack-edge.com/2025-11-08/9870540592374_57c442a59ef4a5c11677_48.png",
+                  "image_72": "https://avatars.slack-edge.com/2025-11-08/9870540592374_57c442a59ef4a5c11677_72.png"
+                },
+                "id": "B0A0SKA2H08",
+                "name": "Smithery",
+                "team_id": "T09VC8H9Z50",
+                "updated": 1764150707
+              },
+              "team": "T09VC8H9Z50",
+              "text": "你好",
+              "ts": "1764150862.017159",
+              "type": "message",
+              "user": "U09VA7B6ZV4"
+            },
+            "priority": 0,
+            "properties": {
+              "meeting_notes": {
+                "file_id": "F09V5TN9USX"
+              },
+              "tabs": [
+                {
+                  "data": {
+                    "file_id": "F09V5TN9USX",
+                    "shared_ts": "1764150575.362569"
+                  },
+                  "id": "Ct0A0B77CBJ5",
+                  "label": "",
+                  "type": "canvas"
+                }
+              ],
+              "tabz": [
+                {
+                  "data": {
+                    "file_id": "F09V5TN9USX",
+                    "shared_ts": "1764150575.362569"
+                  },
+                  "id": "Ct0A0B77CBJ5",
+                  "type": "canvas"
+                }
+              ]
+            },
+            "unread_count": 0,
+            "unread_count_display": 0,
+            "updated": 1764150575897,
+            "user": "U09VC8MEWCS"
+          },
+          "no_op": true,
+          "ok": true,
+          "response_metadata": {
+            "warnings": [
+              "missing_charset"
+            ]
+          },
+          "warning": "missing_charset"
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127093525.0
+  },
+  {
+    "tool_name": "slack:open_dm",
+    "original_name": "open_dm",
+    "server": "slack",
+    "tool_description": "Opens or resumes a Slack direct message (DM) or multi-person direct message (MPIM) by providing either user IDs or an existing channel ID.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "ID or name of an existing DM or MPIM channel to open/resume. Do not use if `users` is provided.\nExamples:\n  \"D0123456789\"\n  \"general\""
+        },
+        "return_im": {
+          "type": "boolean",
+          "description": "If `true`, returns the full DM channel object. Applies only when opening a DM via a single user ID in `users` (not with `channel`)."
+        },
+        "users": {
+          "type": "string",
+          "description": "Comma-separated list of user IDs (1 for a DM, or 2-8 for an MPIM) to open/resume a conversation. Order is preserved for MPIMs. Do not use if `channel` is provided.\nExamples:\n  \"U0123456789\"\n  \"U0123456789,U9876543210\""
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "channel": "D09VC8MMF1Q"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "channel": "D09VC8MMF1Q"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"already_open\":true,\"channel\":{\"id\":\"D09VC8MMF1Q\"},\"no_op\":true,\"ok\":true,\"response_metadata\":{\"warnings\":[\"missing_charset\"]},\"warning\":\"missing_charset\"}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "already_open": true,
+          "channel": {
+            "id": "D09VC8MMF1Q"
+          },
+          "no_op": true,
+          "ok": true,
+          "response_metadata": {
+            "warnings": [
+              "missing_charset"
+            ]
+          },
+          "warning": "missing_charset"
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127093622.0
+  }
+]

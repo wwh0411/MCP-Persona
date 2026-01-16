@@ -1,0 +1,140 @@
+[
+  {
+    "tool_name": "google-calendar:delete_calendar_event",
+    "original_name": "delete_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Delete a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604454.797483974
+  },
+  {
+    "tool_name": "google-calendar:delete_calendar_event",
+    "original_name": "delete_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Delete a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": 12345,
+          "eventId": "invalid-event-id"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": 12345,
+          "eventId": "invalid-event-id"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604459.39036173
+  },
+  {
+    "tool_name": "google-calendar:delete_calendar_event",
+    "original_name": "delete_calendar_event",
+    "server": "mcp-google-calendar",
+    "tool_description": "Delete a calendar event",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "description": "The calendar ID"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "The event ID"
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "calendarId": "invalid-email-format",
+          "eventId": "non-existent-event-id"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "calendarId": "invalid-email-format",
+          "eventId": "non-existent-event-id"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1604464.254705226
+  }
+]

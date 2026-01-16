@@ -1,0 +1,222 @@
+[
+  {
+    "tool_name": "reddit:search_across_subreddits",
+    "original_name": "search_across_subreddits",
+    "server": "reddit",
+    "tool_description": "Searches Reddit for content (e.g., posts, comments) using a query, with results typically confined to subreddits unless `restrict_sr` is set to False.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "maximum": 100,
+          "description": "The maximum number of search results to return. Default is 5. Maximum allowed value is 100.\nExamples:\n  \"5\"\n  \"10\"\n  \"25\"",
+          "default": 5
+        },
+        "restrict_sr": {
+          "type": "boolean",
+          "description": "If True (default), confines the search to posts and comments within subreddits. If False, the search scope is broader and may include matching subreddit names or other Reddit entities.\nExamples:\n  true\n  false",
+          "default": true
+        },
+        "search_query": {
+          "type": "string",
+          "description": "The search query string used to find content across subreddits.\nExamples:\n  \"latest AI research\"\n  \"funny cat videos\"\n  \"python programming tips\""
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "relevance",
+            "new",
+            "top",
+            "comments"
+          ],
+          "description": "The criterion for sorting search results. 'relevance' (default) sorts by relevance to the query. 'new' sorts by newest first. 'top' sorts by highest score (typically all-time). 'comments' sorts by the number of comments.\nExamples:\n  \"relevance\"\n  \"new\"\n  \"top\"\n  \"comments\"",
+          "default": "relevance"
+        }
+      },
+      "required": [
+        "search_query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool search_across_subreddits: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"search_query\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933192.435028048
+  },
+  {
+    "tool_name": "reddit:search_across_subreddits",
+    "original_name": "search_across_subreddits",
+    "server": "reddit",
+    "tool_description": "Searches Reddit for content (e.g., posts, comments) using a query, with results typically confined to subreddits unless `restrict_sr` is set to False.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "maximum": 100,
+          "description": "The maximum number of search results to return. Default is 5. Maximum allowed value is 100.\nExamples:\n  \"5\"\n  \"10\"\n  \"25\"",
+          "default": 5
+        },
+        "restrict_sr": {
+          "type": "boolean",
+          "description": "If True (default), confines the search to posts and comments within subreddits. If False, the search scope is broader and may include matching subreddit names or other Reddit entities.\nExamples:\n  true\n  false",
+          "default": true
+        },
+        "search_query": {
+          "type": "string",
+          "description": "The search query string used to find content across subreddits.\nExamples:\n  \"latest AI research\"\n  \"funny cat videos\"\n  \"python programming tips\""
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "relevance",
+            "new",
+            "top",
+            "comments"
+          ],
+          "description": "The criterion for sorting search results. 'relevance' (default) sorts by relevance to the query. 'new' sorts by newest first. 'top' sorts by highest score (typically all-time). 'comments' sorts by the number of comments.\nExamples:\n  \"relevance\"\n  \"new\"\n  \"top\"\n  \"comments\"",
+          "default": "relevance"
+        }
+      },
+      "required": [
+        "search_query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "search_query": "funny cat videos",
+          "limit": 150,
+          "sort": "popular"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "search_query": "funny cat videos",
+          "limit": 150,
+          "sort": "popular"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool search_across_subreddits: [\n  {\n    \"code\": \"too_big\",\n    \"maximum\": 100,\n    \"type\": \"number\",\n    \"inclusive\": true,\n    \"exact\": false,\n    \"message\": \"Number must be less than or equal to 100\",\n    \"path\": [\n      \"limit\"\n    ]\n  },\n  {\n    \"received\": \"popular\",\n    \"code\": \"invalid_enum_value\",\n    \"options\": [\n      \"relevance\",\n      \"new\",\n      \"top\",\n      \"comments\"\n    ],\n    \"path\": [\n      \"sort\"\n    ],\n    \"message\": \"Invalid enum value. Expected 'relevance' | 'new' | 'top' | 'comments', received 'popular'\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933202.801058657
+  },
+  {
+    "tool_name": "reddit:search_across_subreddits",
+    "original_name": "search_across_subreddits",
+    "server": "reddit",
+    "tool_description": "Searches Reddit for content (e.g., posts, comments) using a query, with results typically confined to subreddits unless `restrict_sr` is set to False.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "maximum": 100,
+          "description": "The maximum number of search results to return. Default is 5. Maximum allowed value is 100.\nExamples:\n  \"5\"\n  \"10\"\n  \"25\"",
+          "default": 5
+        },
+        "restrict_sr": {
+          "type": "boolean",
+          "description": "If True (default), confines the search to posts and comments within subreddits. If False, the search scope is broader and may include matching subreddit names or other Reddit entities.\nExamples:\n  true\n  false",
+          "default": true
+        },
+        "search_query": {
+          "type": "string",
+          "description": "The search query string used to find content across subreddits.\nExamples:\n  \"latest AI research\"\n  \"funny cat videos\"\n  \"python programming tips\""
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "relevance",
+            "new",
+            "top",
+            "comments"
+          ],
+          "description": "The criterion for sorting search results. 'relevance' (default) sorts by relevance to the query. 'new' sorts by newest first. 'top' sorts by highest score (typically all-time). 'comments' sorts by the number of comments.\nExamples:\n  \"relevance\"\n  \"new\"\n  \"top\"\n  \"comments\"",
+          "default": "relevance"
+        }
+      },
+      "required": [
+        "search_query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "search_query": null,
+          "limit": "twenty",
+          "sort": "top"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "search_query": null,
+          "limit": "twenty",
+          "sort": "top"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "MCP error -32602: Input validation error: Invalid arguments for tool search_across_subreddits: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"string\",\n    \"path\": [\n      \"limit\"\n    ],\n    \"message\": \"Expected number, received string\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"null\",\n    \"path\": [\n      \"search_query\"\n    ],\n    \"message\": \"Expected string, received null\"\n  }\n]",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    "timestamp": 933217.43423156
+  }
+]

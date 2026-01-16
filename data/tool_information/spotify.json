@@ -1,0 +1,481 @@
+{
+  "spotify:searchSpotify": {
+    "name": "searchSpotify",
+    "original_name": "searchSpotify",
+    "server": "spotify",
+    "description": "Search for tracks, albums, artists, or playlists on Spotify",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "The search query"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "track",
+            "album",
+            "artist",
+            "playlist"
+          ],
+          "description": "The type of item to search for either track, album, artist, or playlist"
+        },
+        "limit": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum number of results to return (10-50)"
+        }
+      },
+      "required": [
+        "query",
+        "type"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:getNowPlaying": {
+    "name": "getNowPlaying",
+    "original_name": "getNowPlaying",
+    "server": "spotify",
+    "description": "Get information about the currently playing track on Spotify",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:getMyPlaylists": {
+    "name": "getMyPlaylists",
+    "original_name": "getMyPlaylists",
+    "server": "spotify",
+    "description": "Get a list of the current user's playlists on Spotify",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum number of playlists to return (1-50)"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:getPlaylistTracks": {
+    "name": "getPlaylistTracks",
+    "original_name": "getPlaylistTracks",
+    "server": "spotify",
+    "description": "Get a list of tracks in a Spotify playlist",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "playlistId": {
+          "type": "string",
+          "description": "The Spotify ID of the playlist"
+        },
+        "limit": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum number of tracks to return (1-50)"
+        },
+        "offset": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Offset for pagination (0-based index)"
+        }
+      },
+      "required": [
+        "playlistId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:getRecentlyPlayed": {
+    "name": "getRecentlyPlayed",
+    "original_name": "getRecentlyPlayed",
+    "server": "spotify",
+    "description": "Get a list of recently played tracks on Spotify",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum number of tracks to return (1-50)"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:getUsersSavedTracks": {
+    "name": "getUsersSavedTracks",
+    "original_name": "getUsersSavedTracks",
+    "server": "spotify",
+    "description": "Get a list of tracks saved in the user's \"Liked Songs\" library",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum number of tracks to return (1-50)"
+        },
+        "offset": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Offset for pagination (0-based index)"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:getQueue": {
+    "name": "getQueue",
+    "original_name": "getQueue",
+    "server": "spotify",
+    "description": "Get a list of the currently playing track and the next items in your Spotify queue",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum number of upcoming items to show (1-50)"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:playMusic": {
+    "name": "playMusic",
+    "original_name": "playMusic",
+    "server": "spotify",
+    "description": "Start playing a Spotify track, album, artist, or playlist",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "description": "The Spotify URI to play (overrides type and id)"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "track",
+            "album",
+            "artist",
+            "playlist"
+          ],
+          "description": "The type of item to play"
+        },
+        "id": {
+          "type": "string",
+          "description": "The Spotify ID of the item to play"
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "The Spotify device ID to play on"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:pausePlayback": {
+    "name": "pausePlayback",
+    "original_name": "pausePlayback",
+    "server": "spotify",
+    "description": "Pause Spotify playback on the active device",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "description": "The Spotify device ID to pause playback on"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:skipToNext": {
+    "name": "skipToNext",
+    "original_name": "skipToNext",
+    "server": "spotify",
+    "description": "Skip to the next track in the current Spotify playback queue",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "description": "The Spotify device ID to skip on"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:skipToPrevious": {
+    "name": "skipToPrevious",
+    "original_name": "skipToPrevious",
+    "server": "spotify",
+    "description": "Skip to the previous track in the current Spotify playback queue",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "description": "The Spotify device ID to skip on"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:createPlaylist": {
+    "name": "createPlaylist",
+    "original_name": "createPlaylist",
+    "server": "spotify",
+    "description": "Create a new playlist on Spotify",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the playlist"
+        },
+        "description": {
+          "type": "string",
+          "description": "The description of the playlist"
+        },
+        "public": {
+          "type": "boolean",
+          "description": "Whether the playlist should be public"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:addTracksToPlaylist": {
+    "name": "addTracksToPlaylist",
+    "original_name": "addTracksToPlaylist",
+    "server": "spotify",
+    "description": "Add tracks to a Spotify playlist",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "playlistId": {
+          "type": "string",
+          "description": "The Spotify ID of the playlist"
+        },
+        "trackIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Array of Spotify track IDs to add"
+        },
+        "position": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Position to insert the tracks (0-based index)"
+        }
+      },
+      "required": [
+        "playlistId",
+        "trackIds"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:resumePlayback": {
+    "name": "resumePlayback",
+    "original_name": "resumePlayback",
+    "server": "spotify",
+    "description": "Resume Spotify playback on the active device",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "description": "The Spotify device ID to resume playback on"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:addToQueue": {
+    "name": "addToQueue",
+    "original_name": "addToQueue",
+    "server": "spotify",
+    "description": "Adds a track, album, artist or playlist to the playback queue",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "description": "The Spotify URI to play (overrides type and id)"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "track",
+            "album",
+            "artist",
+            "playlist"
+          ],
+          "description": "The type of item to play"
+        },
+        "id": {
+          "type": "string",
+          "description": "The Spotify ID of the item to play"
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "The Spotify device ID to add the track to"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:getAlbums": {
+    "name": "getAlbums",
+    "original_name": "getAlbums",
+    "server": "spotify",
+    "description": "Get detailed information about one or more albums by their Spotify IDs",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "albumIds": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 20
+            }
+          ],
+          "description": "A single album ID or array of album IDs (max 20)"
+        }
+      },
+      "required": [
+        "albumIds"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:getAlbumTracks": {
+    "name": "getAlbumTracks",
+    "original_name": "getAlbumTracks",
+    "server": "spotify",
+    "description": "Get tracks from a specific album with pagination support",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "albumId": {
+          "type": "string",
+          "description": "The Spotify ID of the album"
+        },
+        "limit": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum number of tracks to return (1-50)"
+        },
+        "offset": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Offset for pagination (0-based index)"
+        }
+      },
+      "required": [
+        "albumId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:saveOrRemoveAlbumForUser": {
+    "name": "saveOrRemoveAlbumForUser",
+    "original_name": "saveOrRemoveAlbumForUser",
+    "server": "spotify",
+    "description": "Save or remove albums from the user's \"Your Music\" library",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "albumIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "description": "Array of Spotify album IDs (max 20)"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "save",
+            "remove"
+          ],
+          "description": "Action to perform: save or remove albums"
+        }
+      },
+      "required": [
+        "albumIds",
+        "action"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  },
+  "spotify:checkUsersSavedAlbums": {
+    "name": "checkUsersSavedAlbums",
+    "original_name": "checkUsersSavedAlbums",
+    "server": "spotify",
+    "description": "Check if albums are saved in the user's \"Your Music\" library",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "albumIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "description": "Array of Spotify album IDs to check (max 20)"
+        }
+      },
+      "required": [
+        "albumIds"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  }
+}

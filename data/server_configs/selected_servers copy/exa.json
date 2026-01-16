@@ -1,0 +1,19 @@
+{
+    "mcpServers": {
+        "exa": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@smithery/cli@latest",
+                "run",
+                "exa",
+                "--key",
+                "f8d282b4-ce81-437f-971a-2abd78abc37a",
+                "--profile",
+                "handicapped-trout-pXPrQI"
+            ],
+            "mcp_list_name": "Exa Search",
+            "mcp_list_description": "Provide your AI coding tools with token-efficient access to up-to-date technical documentation for APIs, services, libraries, and more. Enable powerful search and reading capabilities to help your agent find precise information from documentation and web pages."
+        }
+    }
+}

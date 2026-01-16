@@ -1,0 +1,266 @@
+[
+  {
+    "tool_name": "lark-mcp:contact_v3_user_batchGetId",
+    "original_name": "contact_v3_user_batchGetId",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Contacts-User-Obtain user ID via email or mobile number-Call this interface to obtain the ID (including user_id, open_id, union_id) and status information of one or more users through their mobile phone number or email address",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "emails": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Up to 50 user emails can be input to be queried.**Notice**:- Business email is not supported.- The two parameters emails and mobiles are independent of each other, that is, each user's email will return the corresponding user information, and each mobile phone number will also return the corresponding user information.- The number of user IDs returned by this interface is the sum of the number of emails and the number of mobiles.**Default**: empty"
+            },
+            "mobiles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "You can input up to 50 user mobile phone numbers to be queried.**Notice**:- Mobile phone numbers outside of mainland China need to add a country or region code starting with \"+\".- The two parameters emails and mobiles are independent of each other, that is, each user's email will return the corresponding user information, and each mobile phone number will also return the corresponding user information.- The number of user IDs returned by this interface is the sum of the number of emails and the number of mobiles.**Default**: empty"
+            },
+            "include_resigned": {
+              "type": "boolean",
+              "description": "Check whether the query results contain user information of resigned employees.**Optional values are**:- true- false"
+            }
+          },
+          "additionalProperties": false
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\"user_list\":[]}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1900901.357137262
+  },
+  {
+    "tool_name": "lark-mcp:contact_v3_user_batchGetId",
+    "original_name": "contact_v3_user_batchGetId",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Contacts-User-Obtain user ID via email or mobile number-Call this interface to obtain the ID (including user_id, open_id, union_id) and status information of one or more users through their mobile phone number or email address",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "emails": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Up to 50 user emails can be input to be queried.**Notice**:- Business email is not supported.- The two parameters emails and mobiles are independent of each other, that is, each user's email will return the corresponding user information, and each mobile phone number will also return the corresponding user information.- The number of user IDs returned by this interface is the sum of the number of emails and the number of mobiles.**Default**: empty"
+            },
+            "mobiles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "You can input up to 50 user mobile phone numbers to be queried.**Notice**:- Mobile phone numbers outside of mainland China need to add a country or region code starting with \"+\".- The two parameters emails and mobiles are independent of each other, that is, each user's email will return the corresponding user information, and each mobile phone number will also return the corresponding user information.- The number of user IDs returned by this interface is the sum of the number of emails and the number of mobiles.**Default**: empty"
+            },
+            "include_resigned": {
+              "type": "boolean",
+              "description": "Check whether the query results contain user information of resigned employees.**Optional values are**:- true- false"
+            }
+          },
+          "additionalProperties": false
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "data": {
+            "emails": [
+              "invalid-email-format",
+              "another-invalid-email"
+            ],
+            "mobiles": [
+              "123456",
+              "not-a-phone-number"
+            ],
+            "include_resigned": "not-a-boolean"
+          },
+          "params": {
+            "user_id_type": "invalid_id_type"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "data": {
+            "emails": [
+              "invalid-email-format",
+              "another-invalid-email"
+            ],
+            "mobiles": [
+              "123456",
+              "not-a-phone-number"
+            ],
+            "include_resigned": "not-a-boolean"
+          },
+          "params": {
+            "user_id_type": "invalid_id_type"
+          }
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1900906.598178806
+  },
+  {
+    "tool_name": "lark-mcp:contact_v3_user_batchGetId",
+    "original_name": "contact_v3_user_batchGetId",
+    "server": "lark-mcp",
+    "tool_description": "[Feishu/Lark]-Contacts-User-Obtain user ID via email or mobile number-Call this interface to obtain the ID (including user_id, open_id, union_id) and status information of one or more users through their mobile phone number or email address",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "emails": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Up to 50 user emails can be input to be queried.**Notice**:- Business email is not supported.- The two parameters emails and mobiles are independent of each other, that is, each user's email will return the corresponding user information, and each mobile phone number will also return the corresponding user information.- The number of user IDs returned by this interface is the sum of the number of emails and the number of mobiles.**Default**: empty"
+            },
+            "mobiles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "You can input up to 50 user mobile phone numbers to be queried.**Notice**:- Mobile phone numbers outside of mainland China need to add a country or region code starting with \"+\".- The two parameters emails and mobiles are independent of each other, that is, each user's email will return the corresponding user information, and each mobile phone number will also return the corresponding user information.- The number of user IDs returned by this interface is the sum of the number of emails and the number of mobiles.**Default**: empty"
+            },
+            "include_resigned": {
+              "type": "boolean",
+              "description": "Check whether the query results contain user information of resigned employees.**Optional values are**:- true- false"
+            }
+          },
+          "additionalProperties": false
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "user_id_type": {
+              "type": "string",
+              "enum": [
+                "open_id",
+                "union_id",
+                "user_id"
+              ],
+              "description": "User ID type"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "data": {
+            "emails": [
+              "validemail@example.com",
+              123
+            ],
+            "mobiles": [
+              "18873377558",
+              true
+            ],
+            "include_resigned": false
+          },
+          "params": {
+            "user_id_type": "user_id"
+          }
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "data": {
+            "emails": [
+              "validemail@example.com",
+              123
+            ],
+            "mobiles": [
+              "18873377558",
+              true
+            ],
+            "include_resigned": false
+          },
+          "params": {
+            "user_id_type": "user_id"
+          }
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+        "isError": true
+      }
+    },
+    "timestamp": 1900912.584632971
+  }
+]

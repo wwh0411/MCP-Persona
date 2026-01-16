@@ -1,0 +1,402 @@
+[
+    {
+        "server_name": "lark-mcp",
+        "app_name": "Feishu",
+        "description": "A MCP server that allows you to interact with the Feishu API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/lark-mcp.json",
+        "mcp_type": "personal-chat",
+        "connection_type": "stdio-npx",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "xiaohongshu",
+        "app_name": "Xiaohongshu",
+        "description": "A MCP server that allows you to interact with the Xiaohongshu API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/xiaohongshu.json",
+        "mcp_type": "personal-chat",
+        "connection_type": "streamable-http",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "wecome",
+        "app_name": "Wecome",
+        "description": "A MCP server that allows you to interact with the Wecome API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/wecome.json",
+        "mcp_type": "personal-chat",
+        "connection_type": "stdio-npx",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "zapier",
+        "app_name": "Telegram",
+        "description": "A MCP server that allows you to interact with the Telegram API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/zapier.json",
+        "mcp_type": "personal-chat",
+        "connection_type": "sse",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "zapier",
+        "app_name": "gmail",
+        "description": "A MCP server that allows you to interact with the Gmail API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/zapier.json",
+        "mcp_type": "personal-chat",
+        "connection_type": "sse",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "discord",
+        "app_name": "Discord",
+        "description": "A MCP server that allows you to interact with the Discord API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/discord.json",
+        "mcp_type": "personal-chat",
+        "connection_type": "stdio-uv",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "reddit",
+        "app_name": "Reddit",
+        "description": "A MCP server that allows you to interact with the Reddit API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/reddit.json",
+        "mcp_type": "personal-chat",
+        "connection_type": "stdio-npx",
+        "simulation": true,
+        "source": "smithery"
+    },
+    {
+        "server_name": "slack",
+        "app_name": "Slack",
+        "description": "A MCP server that allows you to interact with the Slack API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/slack.json",
+        "mcp_type": "personal-chat",
+        "connection_type": "stdio-npx",
+        "simulation": true,
+        "source": "smithery"
+    },
+    {
+        "server_name": "instagram",
+        "app_name": "Instagram",
+        "description": "A MCP server that allows you to interact with the Instagram API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/instagram.json",
+        "mcp_type": "personal-chat",
+        "connection_type": "stdio-npx",
+        "simulation": true,
+        "source": "smithery"
+    },
+    {
+        "server_name": "universal-email",
+        "app_name": "Universal Email",
+        "description": "A MCP server that allows you to interact with the Universal Email API. Using 163 email",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/universal-email.json",
+        "mcp_type": "personal-chat",
+        "connection_type": "stdio-node",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "sms",
+        "app_name": "Twilio",
+        "description": "A MCP server that allows you to interact with the Twilio API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/sms.json",
+        "mcp_type": "personal-chat",
+        "connection_type": "stdio-npx",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "google_calendar",
+        "app_name": "Google Calendar",
+        "description": "A MCP server that allows you to interact with the Google Calendar API. Need credentials file",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/google_calendar.json",
+        "mcp_type": "personal-file",
+        "connection_type": "stdio-npx",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "notion",
+        "app_name": "Notion",
+        "description": "A MCP server that allows you to interact with the Notion API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/notion.json",
+        "mcp_type": "personal-file",
+        "connection_type": "stdio-npx",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "excel",
+        "app_name": "Excel",
+        "description": "A MCP server that allows you to interact with the Excel API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/excel.json",
+        "mcp_type": "personal-file",
+        "connection_type": "stdio-npx",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "obsidian",
+        "app_name": "Obsidian",
+        "description": "A MCP server that allows you to interact with the Obsidian API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/obsidian.json",
+        "mcp_type": "personal-file",
+        "connection_type": "stdio-uvx",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "douban",
+        "app_name": "Douban",
+        "description": "A MCP server that allows you to interact with the Douban API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/douban.json",
+        "mcp_type": "personal-media",
+        "connection_type": "stdio-npx",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "douyin",
+        "app_name": "Douyin",
+        "description": "A MCP server that allows you to interact with the Douyin API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/douyin.json",
+        "mcp_type": "personal-media",
+        "connection_type": "stdio-uvx",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "bilibili",
+        "app_name": "Bilibili",
+        "description": "A MCP server that allows you to interact with the Bilibili API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/bilibili.json",
+        "mcp_type": "personal-media",
+        "connection_type": "stdio-uvx",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "aws",
+        "app_name": "AWS",
+        "description": "A MCP server that allows you to interact with the AWS API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/aws.json",
+        "mcp_type": "coding",
+        "connection_type": "stdio-uvx",
+        "simulation": true,
+        "source": "other"
+    },
+    {
+        "server_name": "monitor",
+        "app_name": "Monitor",
+        "description": "A MCP server that allows you to interact with the Monitor API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/monitor.json",
+        "mcp_type": "coding",
+        "connection_type": "stdio-python",
+        "simulation": false,
+        "source": "other"
+    },
+    {
+        "server_name": "ref",
+        "app_name": "Ref",
+        "description": "A MCP server that allows you to interact with the Ref API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/ref.json",
+        "mcp_type": "coding",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "smithery"
+    },
+    {
+        "server_name": "medical-mcp",
+        "app_name": "Medical",
+        "description": "A MCP server that allows you to interact with the Medical API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/medical-mcp.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-node",
+        "simulation": false,
+        "source": "other"
+    },
+    {
+        "server_name": "tushare",
+        "app_name": "Tushare",
+        "description": "A MCP server that allows you to interact with the Tushare API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/tushare.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-python",
+        "simulation": false,
+        "source": "other"
+    },
+    {
+        "server_name": "deepseek",
+        "app_name": "DeepSeek",
+        "description": "A MCP server that allows you to interact with the DeepSeek API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/deepseek.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "other"
+    },
+    {
+        "server_name": "deep-research",
+        "app_name": "Deep Research",
+        "description": "A MCP server that allows you to interact with the Deep Research API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/deep-research.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "other"
+    },
+    {
+        "server_name": "amap-mcp-server",
+        "app_name": "Amap",
+        "description": "A MCP server that allows you to interact with the Amap API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/amap-mcp-server.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-uvx",
+        "simulation": false,
+        "source": "other"
+    },
+    {
+        "server_name": "baidu-map",
+        "app_name": "Baidu Map",
+        "description": "A MCP server that allows you to interact with the Baidu Map API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/baidu-map.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "other"
+    },
+    {
+        "server_name": "google-maps",
+        "app_name": "Google Maps",
+        "description": "A MCP server that allows you to interact with the Google Maps API.",
+        "config_path": "/data/gyzou/MCP-Persona/mcp_configs/all-jsons/google-maps.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "smithery"
+    },
+    {
+        "server_name": "academia_mcp",
+        "app_name": "Academia",
+        "description": "A MCP server that allows you to interact with the Academia API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/academia_mcp.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "smithery"
+    },
+    {
+        "server_name": "mcp-aktools",
+        "app_name": "AkTools",
+        "description": "A MCP server that allows you to interact with the AkTools API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/AkTools MCP Server for stock and crypto.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "smithery"
+    },
+    {
+        "server_name": "arxiv-paper-mcp",
+        "app_name": "Arxiv Paper",
+        "description": "A MCP server that allows you to interact with the Arxiv Paper API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/arXiv Research Assistant.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "smithery"
+    },
+    {
+        "server_name": "exa",
+        "app_name": "Exa",
+        "description": "A MCP server that allows you to interact with the Exa API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/Exa Search.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "smithery"
+    },
+    {
+        "server_name": "national-weather-service",
+        "app_name": "National Weather Service",
+        "description": "A MCP server that allows you to interact with the National Weather Service API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/United States Weather.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "smithery"
+    },
+    {
+        "server_name": "clinicaltrials-mcp-server",
+        "app_name": "ClinicalTrials",
+        "description": "A MCP server that allows you to interact with the ClinicalTrials API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/ClinicalTrials MCP Server.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "smithery"
+    },
+    {
+        "server_name": "financial-research-mcp-server",
+        "app_name": "Financial Research",
+        "description": "A MCP server that allows you to interact with the Financial Research API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/Financial Research.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "smithery"
+    },
+    {
+        "server_name": "google-scholar-mcp",
+        "app_name": "Google Scholar",
+        "description": "A MCP server that allows you to interact with the Google Scholar API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/Google Scholar.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "smithery"
+    },
+    {
+        "server_name": "context7",
+        "app_name": "Context7",
+        "description": "A MCP server that allows you to interact with the Context7 API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/context7.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "smithery"
+    },
+    {
+        "server_name": "docfork",
+        "app_name": "Docfork",
+        "description": "A MCP server that allows you to interact with the Docfork API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/Docfork.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "sse",
+        "simulation": false,
+        "source": "other"
+    },
+    {
+        "server_name": "mcpollinations",
+        "app_name": "Mcpollinations",
+        "description": "A MCP server that allows you to interact with the Mcpollinations API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/mcpollinations.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "stdio-npx",
+        "simulation": false,
+        "source": "other"
+    },
+    {
+        "server_name": "microsoft-learn",
+        "app_name": "Microsoft Learn",
+        "description": "A MCP server that allows you to interact with the Microsoft Learn API.",
+        "config_path": "/data/wenhaowang/MCP-Persona/data/server_configs/selected_servers/Microsoft Learn MCP.json",
+        "mcp_type": "information-seeking",
+        "connection_type": "sse",
+        "simulation": false,
+        "source": "other"
+    }
+]

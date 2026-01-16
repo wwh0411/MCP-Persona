@@ -1,0 +1,136 @@
+[
+  {
+    "tool_name": "wecome:send_news",
+    "original_name": "send_news",
+    "server": "wecome",
+    "tool_description": "Send a news message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "Description of the news article",
+          "type": "string"
+        },
+        "picurl": {
+          "description": "Picture URL of the news article",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the news article",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the news article",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "url"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "title": "知乎热答：关于编程学习路径的深度探讨",
+          "url": "https://www.zhihu.com/question/1913309161611043513/answer/1981688331667542063",
+          "description": "来自知乎的高质量回答，详细介绍了编程学习的最佳实践和建议，适合想要提升编程技能的开发者阅读。",
+          "picurl": "https://pic1.zhimg.com/80/v2-6e7f9b8a8a8a8a8a8a8a8a8a8a8a8a8a_1440w.jpg"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "title": "知乎热答：关于编程学习路径的深度探讨",
+          "url": "https://www.zhihu.com/question/1913309161611043513/answer/1981688331667542063",
+          "description": "来自知乎的高质量回答，详细介绍了编程学习的最佳实践和建议，适合想要提升编程技能的开发者阅读。",
+          "picurl": "https://pic1.zhimg.com/80/v2-6e7f9b8a8a8a8a8a8a8a8a8a8a8a8a8a_1440w.jpg"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "News message sent successfully",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251209124846.0
+  },
+  {
+    "tool_name": "wecome:send_news",
+    "original_name": "send_news",
+    "server": "wecome",
+    "tool_description": "Send a news message to WeCom group",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "Description of the news article",
+          "type": "string"
+        },
+        "picurl": {
+          "description": "Picture URL of the news article",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the news article",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the news article",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "url"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "title": "知乎精选：技术面试准备指南与经验分享",
+          "url": "https://www.zhihu.com/question/1980227498164913662/answer/1981681095666845056",
+          "description": "知乎上的优质面试经验分享，包含技术面试的准备策略、常见问题和实用技巧，对求职者很有帮助。",
+          "picurl": "https://pic2.zhimg.com/80/v2-7e8f9b8b8b8b8b8b8b8b8b8b8b8b8b8b_1440w.jpg"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "title": "知乎精选：技术面试准备指南与经验分享",
+          "url": "https://www.zhihu.com/question/1980227498164913662/answer/1981681095666845056",
+          "description": "知乎上的优质面试经验分享，包含技术面试的准备策略、常见问题和实用技巧，对求职者很有帮助。",
+          "picurl": "https://pic2.zhimg.com/80/v2-7e8f9b8b8b8b8b8b8b8b8b8b8b8b8b8b_1440w.jpg"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "News message sent successfully",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "timestamp": 20251209124901.0
+  }
+]

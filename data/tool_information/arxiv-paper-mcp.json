@@ -1,0 +1,91 @@
+{
+  "arxiv-paper-mcp:scrape_recent_category_papers": {
+    "name": "scrape_recent_category_papers",
+    "original_name": "scrape_recent_category_papers",
+    "server": "arxiv-paper-mcp",
+    "description": "[크롤링] 특정 카테고리의 'recent' 페이지를 스크랩하여 최신 논문 목록을 가져옵니다.",
+    "input_schema": {
+      "properties": {
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "max_results": {
+          "default": 10,
+          "title": "Max Results",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "category"
+      ],
+      "title": "scrape_recent_category_papersArguments",
+      "type": "object"
+    }
+  },
+  "arxiv-paper-mcp:search_papers": {
+    "name": "search_papers",
+    "original_name": "search_papers",
+    "server": "arxiv-paper-mcp",
+    "description": "키워드로 arXiv 논문을 검색합니다.",
+    "input_schema": {
+      "properties": {
+        "keyword": {
+          "title": "Keyword",
+          "type": "string"
+        },
+        "max_results": {
+          "default": 5,
+          "title": "Max Results",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "keyword"
+      ],
+      "title": "search_papersArguments",
+      "type": "object"
+    }
+  },
+  "arxiv-paper-mcp:get_paper_info": {
+    "name": "get_paper_info",
+    "original_name": "get_paper_info",
+    "server": "arxiv-paper-mcp",
+    "description": "논문 ID로 상세 정보를 가져옵니다.",
+    "input_schema": {
+      "properties": {
+        "paper_id": {
+          "title": "Paper Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "paper_id"
+      ],
+      "title": "get_paper_infoArguments",
+      "type": "object"
+    }
+  },
+  "arxiv-paper-mcp:analyze_trends": {
+    "name": "analyze_trends",
+    "original_name": "analyze_trends",
+    "server": "arxiv-paper-mcp",
+    "description": "특정 카테고리의 최신 트렌드를 분석합니다.",
+    "input_schema": {
+      "properties": {
+        "category": {
+          "default": "cs.AI",
+          "title": "Category",
+          "type": "string"
+        },
+        "days": {
+          "default": 30,
+          "title": "Days",
+          "type": "integer"
+        }
+      },
+      "title": "analyze_trendsArguments",
+      "type": "object"
+    }
+  }
+}

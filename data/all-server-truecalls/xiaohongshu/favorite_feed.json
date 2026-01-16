@@ -1,0 +1,116 @@
+[
+  {
+    "tool_name": "xiaohongshu:favorite_feed",
+    "original_name": "favorite_feed",
+    "server": "xiaohongshu",
+    "tool_description": "收藏指定笔记或取消收藏（如已收藏将跳过收藏，如未收藏将跳过取消收藏）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "unfavorite": {
+          "type": "boolean",
+          "description": "是否取消收藏，true为取消收藏，false或未设置则为收藏"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": "68fb9cc0000000000301912f",
+          "xsec_token": "ABh1ohuXMlyGeTdddW50cBXMWv_navbx0EK-xLO4sBHa8=",
+          "unfavorite": false
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": "68fb9cc0000000000301912f",
+          "xsec_token": "ABh1ohuXMlyGeTdddW50cBXMWv_navbx0EK-xLO4sBHa8=",
+          "unfavorite": false
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "收藏成功 - Feed ID: 68fb9cc0000000000301912f"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123210655.0
+  },
+  {
+    "tool_name": "xiaohongshu:favorite_feed",
+    "original_name": "favorite_feed",
+    "server": "xiaohongshu",
+    "tool_description": "收藏指定笔记或取消收藏（如已收藏将跳过收藏，如未收藏将跳过取消收藏）",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "xsec_token"
+      ],
+      "properties": {
+        "feed_id": {
+          "type": "string",
+          "description": "小红书笔记ID，从Feed列表获取"
+        },
+        "unfavorite": {
+          "type": "boolean",
+          "description": "是否取消收藏，true为取消收藏，false或未设置则为收藏"
+        },
+        "xsec_token": {
+          "type": "string",
+          "description": "访问令牌，从Feed列表的xsecToken字段获取"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "feed_id": "69211c51000000001d03a4c8",
+          "xsec_token": "ABtzWhtQp1vf4Syvuo2jTfMONWEagwYWv198wA2iO5ooo=",
+          "unfavorite": true
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "feed_id": "69211c51000000001d03a4c8",
+          "xsec_token": "ABtzWhtQp1vf4Syvuo2jTfMONWEagwYWv198wA2iO5ooo=",
+          "unfavorite": true
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "取消收藏成功 - Feed ID: 69211c51000000001d03a4c8"
+          }
+        ]
+      }
+    },
+    "timestamp": 20251123210703.0
+  }
+]

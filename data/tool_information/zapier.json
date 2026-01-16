@@ -1,0 +1,723 @@
+{
+  "Zapier:add_tools": {
+    "name": "add_tools",
+    "original_name": "add_tools",
+    "server": "Zapier",
+    "description": "Add new actions to your MCP provider",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  "Zapier:edit_tools": {
+    "name": "edit_tools",
+    "original_name": "edit_tools",
+    "server": "Zapier",
+    "description": "Edit your existing MCP provider actions",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  "Zapier:gmail_delete_email": {
+    "name": "gmail_delete_email",
+    "original_name": "gmail_delete_email",
+    "server": "Zapier",
+    "description": "Sends an email message to the trash.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "message_id": {
+          "type": "string",
+          "description": "Email message to be Deleted"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:gmail_get_attachment_by_filename": {
+    "name": "gmail_get_attachment_by_filename",
+    "original_name": "gmail_get_attachment_by_filename",
+    "server": "Zapier",
+    "description": "Retrieves a specific Gmail message attachment by Filename.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "message_id": {
+          "type": "string",
+          "description": "Message ID"
+        },
+        "attachment_size": {
+          "type": "string",
+          "description": "Attachment Size"
+        },
+        "attachment_filename": {
+          "type": "string",
+          "description": "Attachment Filename"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:gmail_find_email": {
+    "name": "gmail_find_email",
+    "original_name": "gmail_find_email",
+    "server": "Zapier",
+    "description": "Finds an email message.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "query": {
+          "type": "string",
+          "description": "This is a gmail query search. Examples of queries include specifying sender (from:amy), recipient (to:david), words in the subject line (subject:dinner), matching multiple terms (from:amy OR from:david), excluding terms (dinner -movie), searching for an exact word or phrase (\"dinner and movie tonight\"), attachments (has:attachment, filename:pdf), labels (label:friends), and time periods (after:YYYY-MM-DD, before:YYYY-MM-DD). Users can also search by categories (category:updates), message size (larger:10M), and more. When asked vaguely to return the last, latest, or any email from their inbox, use in:inbox to do the lookup."
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:gmail_add_label_to_email": {
+    "name": "gmail_add_label_to_email",
+    "original_name": "gmail_add_label_to_email",
+    "server": "Zapier",
+    "description": "Add a label to an email message.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "message_id": {
+          "type": "string",
+          "description": "Message"
+        },
+        "new_label_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Label"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:gmail_archive_email": {
+    "name": "gmail_archive_email",
+    "original_name": "gmail_archive_email",
+    "server": "Zapier",
+    "description": "Archive an email message.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "message_id": {
+          "type": "string",
+          "description": "Message"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:gmail_create_draft": {
+    "name": "gmail_create_draft",
+    "original_name": "gmail_create_draft",
+    "server": "Zapier",
+    "description": "Create a draft email message.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Can be comma separated. The user must provide a valid email address, do not guess or use fake email addresses like @example.com. Perhaps look it up in a CRM or contact book first?"
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Can be comma separated. The user must provide a valid email address, do not guess or use fake email addresses like @example.com. Perhaps look it up in a CRM or contact book first?"
+        },
+        "bcc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Can be comma separated. The user must provide a valid email address, do not guess or use fake email addresses like @example.com. Perhaps look it up in a CRM or contact book first?"
+        },
+        "body": {
+          "type": "string",
+          "description": "Specify content of the email to draft. It should be in the HTML format unless specified otherwise."
+        },
+        "file": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Attachments"
+        },
+        "from": {
+          "type": "string",
+          "description": "From"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject"
+        },
+        "body_type": {
+          "type": "string",
+          "description": "Specify content's type of the email to draft. It should default to 'html' unless specified otherwise."
+        },
+        "from_name": {
+          "type": "string",
+          "description": "From Name"
+        },
+        "label_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Label or mailbox"
+        },
+        "signature": {
+          "type": "string",
+          "description": "Add signature default"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:gmail_create_draft_reply": {
+    "name": "gmail_create_draft_reply",
+    "original_name": "gmail_create_draft_reply",
+    "server": "Zapier",
+    "description": "Create a draft reply to an existing email.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Cc"
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "To"
+        },
+        "bcc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Bcc"
+        },
+        "body": {
+          "type": "string",
+          "description": "Body"
+        },
+        "file": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Attachments"
+        },
+        "from": {
+          "type": "string",
+          "description": "From"
+        },
+        "body_type": {
+          "type": "string",
+          "description": "Body type"
+        },
+        "from_name": {
+          "type": "string",
+          "description": "From Name"
+        },
+        "label_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Label or mailbox"
+        },
+        "signature": {
+          "type": "string",
+          "description": "Add signature default"
+        },
+        "thread_id": {
+          "type": "string",
+          "description": "Thread"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:gmail_create_label": {
+    "name": "gmail_create_label",
+    "original_name": "gmail_create_label",
+    "server": "Zapier",
+    "description": "Creates a new label.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of label"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:gmail_send_email": {
+    "name": "gmail_send_email",
+    "original_name": "gmail_send_email",
+    "server": "Zapier",
+    "description": "Create and send a new email message.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Can be comma separated. The user must provide a valid email address, do not guess or use fake email addresses like @example.com. Perhaps look it up in a CRM or contact book first?"
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Can be comma separated. The user must provide a valid email address, do not guess or use fake email addresses like @example.com. Perhaps look it up in a CRM or contact book first?"
+        },
+        "bcc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Can be comma separated. The user must provide a valid email address, do not guess or use fake email addresses like @example.com. Perhaps look it up in a CRM or contact book first?"
+        },
+        "body": {
+          "type": "string",
+          "description": "Body"
+        },
+        "file": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Attachments"
+        },
+        "from": {
+          "type": "string",
+          "description": "From"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject"
+        },
+        "reply_to": {
+          "type": "string",
+          "description": "Reply To"
+        },
+        "body_type": {
+          "type": "string",
+          "description": "Body type"
+        },
+        "from_name": {
+          "type": "string",
+          "description": "From Name"
+        },
+        "label_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Label or mailbox"
+        },
+        "signature": {
+          "type": "string",
+          "description": "Add signature default"
+        },
+        "send_to_groups": {
+          "type": "string",
+          "description": "Send message to Google Contacts Group/Label"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:gmail_remove_label_from_email": {
+    "name": "gmail_remove_label_from_email",
+    "original_name": "gmail_remove_label_from_email",
+    "server": "Zapier",
+    "description": "Remove a label from an email message.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "label_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Label(s) to remove"
+        },
+        "message_id": {
+          "type": "string",
+          "description": "Message"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:gmail_remove_label_from_conversation": {
+    "name": "gmail_remove_label_from_conversation",
+    "original_name": "gmail_remove_label_from_conversation",
+    "server": "Zapier",
+    "description": "Remove a specified label from all emails within a conversation.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "label_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Label(s) to remove"
+        },
+        "thread_id": {
+          "type": "string",
+          "description": "Thread"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:gmail_reply_to_email": {
+    "name": "gmail_reply_to_email",
+    "original_name": "gmail_reply_to_email",
+    "server": "Zapier",
+    "description": "Send a reply to an email message.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Cc"
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "To"
+        },
+        "bcc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Bcc"
+        },
+        "body": {
+          "type": "string",
+          "description": "Body"
+        },
+        "file": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Attachments"
+        },
+        "from": {
+          "type": "string",
+          "description": "From"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject"
+        },
+        "reply_to": {
+          "type": "string",
+          "description": "Reply To"
+        },
+        "body_type": {
+          "type": "string",
+          "description": "Body type"
+        },
+        "from_name": {
+          "type": "string",
+          "description": "From Name"
+        },
+        "label_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Label or mailbox"
+        },
+        "signature": {
+          "type": "string",
+          "description": "Add signature default"
+        },
+        "thread_id": {
+          "type": "string",
+          "description": "Thread"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:telegram_send_message": {
+    "name": "telegram_send_message",
+    "original_name": "telegram_send_message",
+    "server": "Zapier",
+    "description": "Sends a message from your bot.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message Text"
+        },
+        "format": {
+          "type": "string",
+          "description": "Text Format"
+        },
+        "chat_id": {
+          "type": "string",
+          "description": "Chat Id"
+        },
+        "disable_link_preview": {
+          "type": "string",
+          "description": "Disable Link Preview"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:telegram_send_photo": {
+    "name": "telegram_send_photo",
+    "original_name": "telegram_send_photo",
+    "server": "Zapier",
+    "description": "Sends a photo from your bot.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "photo": {
+          "type": "string",
+          "description": "Photo"
+        },
+        "format": {
+          "type": "string",
+          "description": "Caption Format"
+        },
+        "caption": {
+          "type": "string",
+          "description": "Caption"
+        },
+        "chat_id": {
+          "type": "string",
+          "description": "Chat Id"
+        },
+        "protect_content": {
+          "type": "string",
+          "description": "Protect Content"
+        },
+        "disable_notification": {
+          "type": "string",
+          "description": "Send Silently"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  },
+  "Zapier:telegram_send_poll": {
+    "name": "telegram_send_poll",
+    "original_name": "telegram_send_poll",
+    "server": "Zapier",
+    "description": "Sends a poll from your bot.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for running this tool. Any parameters that are not given a value will be guessed based on the instructions."
+        },
+        "type": {
+          "type": "string",
+          "description": "Poll Type"
+        },
+        "answer1": {
+          "type": "string",
+          "description": "Answer Option 1 Text"
+        },
+        "answer2": {
+          "type": "string",
+          "description": "Answer Option 2 Text"
+        },
+        "answer3": {
+          "type": "string",
+          "description": "Answer Option 3 Text"
+        },
+        "answer4": {
+          "type": "string",
+          "description": "Answer Option 4 Text"
+        },
+        "answer5": {
+          "type": "string",
+          "description": "Answer Option 5 Text"
+        },
+        "answer6": {
+          "type": "string",
+          "description": "Answer Option 6 Text"
+        },
+        "answer7": {
+          "type": "string",
+          "description": "Answer Option 7 Text"
+        },
+        "answer8": {
+          "type": "string",
+          "description": "Answer Option 8 Text"
+        },
+        "answer9": {
+          "type": "string",
+          "description": "Answer Option 9 Text"
+        },
+        "chat_id": {
+          "type": "string",
+          "description": "Chat Id"
+        },
+        "answer10": {
+          "type": "string",
+          "description": "Answer Option 10 Text"
+        },
+        "question": {
+          "type": "string",
+          "description": "Poll Question Text"
+        },
+        "is_closed": {
+          "type": "string",
+          "description": "Send Closed Poll?"
+        },
+        "open_period": {
+          "type": "string",
+          "description": "How long should the poll be open?"
+        },
+        "is_anonymous": {
+          "type": "string",
+          "description": "Should the poll be anonymous?"
+        },
+        "protect_content": {
+          "type": "string",
+          "description": "Protect Content from forwarding and saving?"
+        },
+        "disable_notification": {
+          "type": "string",
+          "description": "Send Silently?"
+        },
+        "allows_multiple_answers": {
+          "type": "string",
+          "description": "Should the poll allow multiple answers to be selected?"
+        }
+      },
+      "required": [
+        "instructions"
+      ]
+    }
+  }
+}

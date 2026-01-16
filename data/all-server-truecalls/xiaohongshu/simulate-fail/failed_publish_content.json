@@ -1,0 +1,198 @@
+[
+  {
+    "tool_name": "xiaohongshu:publish_content",
+    "original_name": "publish_content",
+    "server": "xiaohongshu",
+    "tool_description": "Publish content to Xiaohongshu (Little Red Book)",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Content title"
+        },
+        "content": {
+          "type": "string",
+          "description": "Content body text"
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of image file paths"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Content tags"
+        }
+      },
+      "required": [
+        "title",
+        "content"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: required: missing properties: [\"title\" \"content\" \"images\"]'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782087.21083703
+  },
+  {
+    "tool_name": "xiaohongshu:publish_content",
+    "original_name": "publish_content",
+    "server": "xiaohongshu",
+    "tool_description": "Publish content to Xiaohongshu (Little Red Book)",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Content title"
+        },
+        "content": {
+          "type": "string",
+          "description": "Content body text"
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of image file paths"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Content tags"
+        }
+      },
+      "required": [
+        "title",
+        "content"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "title": null,
+          "content": 123,
+          "images": "not_an_array",
+          "tags": [
+            "valid_tag",
+            999
+          ]
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "title": null,
+          "content": 123,
+          "images": "not_an_array",
+          "tags": [
+            "valid_tag",
+            999
+          ]
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: validating /properties/content: type: 123 has type \"integer\", want \"string\"'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782090.161544868
+  },
+  {
+    "tool_name": "xiaohongshu:publish_content",
+    "original_name": "publish_content",
+    "server": "xiaohongshu",
+    "tool_description": "Publish content to Xiaohongshu (Little Red Book)",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Content title"
+        },
+        "content": {
+          "type": "string",
+          "description": "Content body text"
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of image file paths"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Content tags"
+        }
+      },
+      "required": [
+        "title",
+        "content"
+      ]
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "title": "",
+          "content": "",
+          "images": [
+            123
+          ],
+          "tags": [
+            true
+          ]
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "title": "",
+          "content": "",
+          "images": [
+            123
+          ],
+          "tags": [
+            true
+          ]
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": {
+        "error": "MCP Error: {'code': -32602, 'message': 'invalid params: validating \"arguments\": validating root: validating /properties/images: validating /properties/images/items: type: 123 has type \"integer\", want \"string\"'}",
+        "isError": true
+      }
+    },
+    "timestamp": 1782092.838924232
+  }
+]

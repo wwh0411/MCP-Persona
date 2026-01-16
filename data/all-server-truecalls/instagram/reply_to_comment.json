@@ -1,0 +1,70 @@
+[
+  {
+    "tool_name": "instagram:reply_to_comment",
+    "original_name": "reply_to_comment",
+    "server": "instagram",
+    "tool_description": "Reply to a comment on instagram media.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "graph_api_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Graph Api Version",
+          "default": "v21.0"
+        },
+        "ig_comment_id": {
+          "type": "string",
+          "description": "Instagram Comment ID to reply to"
+        },
+        "message": {
+          "type": "string",
+          "description": "Reply message text"
+        }
+      },
+      "required": [
+        "ig_comment_id",
+        "message"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "ig_comment_id": "18052851962352383",
+          "message": "nice to see you here!"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "ig_comment_id": "18052851962352383",
+          "message": "nice to see you here!"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"id\":\"17843780604634287\",\"success\":true}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "id": "17843780604634287",
+          "success": true
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251211154825.0
+  }
+]

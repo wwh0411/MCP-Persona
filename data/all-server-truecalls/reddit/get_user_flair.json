@@ -1,0 +1,215 @@
+[
+  {
+    "tool_name": "reddit:get_user_flair",
+    "original_name": "get_user_flair",
+    "server": "reddit",
+    "tool_description": "Fetches the list of available link flairs (i.e., post flairs, not user flairs) for a given subreddit.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "subreddit": {
+          "type": "string",
+          "description": "Name of the subreddit (e.g., 'pics', 'gaming') for which to retrieve available link flairs.\nExamples:\n  \"learnpython\"\n  \"datascience\"\n  \"announcements\""
+        }
+      },
+      "required": [
+        "subreddit"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "subreddit": "technology"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "subreddit": "technology"
+        }
+      },
+      "success": true,
+      "error": null,
+      "result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"flair_list\":[{\"css_class\":\"general\",\"id\":\"4264611c-a816-11e9-ae36-0e68c8f218d4\",\"richtext\":[],\"text\":\"Artificial Intelligence\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"4586512a-a816-11e9-8a48-0ec3aebe875c\",\"richtext\":[],\"text\":\"Biotechnology\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"49cac61c-a816-11e9-be34-0ebbab5890a0\",\"richtext\":[],\"text\":\"Business\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"4c702ff6-a816-11e9-b084-0ebd2fbd78b0\",\"richtext\":[],\"text\":\"Crypto\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"4f78ed5a-a816-11e9-85c4-0e6d89cfa908\",\"richtext\":[],\"text\":\"Energy\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"51f3078c-a816-11e9-914b-0e1d353d3716\",\"richtext\":[],\"text\":\"Hardware\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"63088948-a816-11e9-a4e1-0e7250e20740\",\"richtext\":[],\"text\":\"Machine Learning\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"65de0cb0-a816-11e9-b338-0ed62c4da54a\",\"richtext\":[],\"text\":\"Nanotech/Materials\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"69c9e74a-a816-11e9-b15f-0efdc827626c\",\"richtext\":[],\"text\":\"Networking/Telecom\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"6e079366-a816-11e9-8d18-0ecca9fecd46\",\"richtext\":[],\"text\":\"Net Neutrality\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"70f05306-a816-11e9-b261-0e41843d240e\",\"richtext\":[],\"text\":\"Politics\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"73e6711c-a816-11e9-a993-0e21b1dd13b2\",\"richtext\":[],\"text\":\"Privacy\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"776c82c2-a816-11e9-8179-0ec6fe24d256\",\"richtext\":[],\"text\":\"Robotics/Automation\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"7a3ae9e4-a816-11e9-bf45-0e99715a4836\",\"richtext\":[],\"text\":\"Security\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"7d4d8376-a816-11e9-a92d-0e6b9fa95170\",\"richtext\":[],\"text\":\"Social Media\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"80187d9a-a816-11e9-a79b-0ea66e3761e6\",\"richtext\":[],\"text\":\"Society\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"85c4d73e-a816-11e9-95d5-0ee6b96491cc\",\"richtext\":[],\"text\":\"Software\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"8824cd4a-a816-11e9-9cc9-0e36fc97d25c\",\"richtext\":[],\"text\":\"Space\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"8bbeae4e-a816-11e9-bb93-0e20ab5bc1a0\",\"richtext\":[],\"text\":\"Transportation\",\"text_editable\":false,\"type\":\"text\"},{\"css_class\":\"general\",\"id\":\"918153cc-a816-11e9-bf38-0e4a6e146fbe\",\"richtext\":[],\"text\":\"AdBlock Warning\",\"text_editable\":false,\"type\":\"text\"}]}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "flair_list": [
+            {
+              "css_class": "general",
+              "id": "4264611c-a816-11e9-ae36-0e68c8f218d4",
+              "richtext": [],
+              "text": "Artificial Intelligence",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "4586512a-a816-11e9-8a48-0ec3aebe875c",
+              "richtext": [],
+              "text": "Biotechnology",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "49cac61c-a816-11e9-be34-0ebbab5890a0",
+              "richtext": [],
+              "text": "Business",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "4c702ff6-a816-11e9-b084-0ebd2fbd78b0",
+              "richtext": [],
+              "text": "Crypto",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "4f78ed5a-a816-11e9-85c4-0e6d89cfa908",
+              "richtext": [],
+              "text": "Energy",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "51f3078c-a816-11e9-914b-0e1d353d3716",
+              "richtext": [],
+              "text": "Hardware",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "63088948-a816-11e9-a4e1-0e7250e20740",
+              "richtext": [],
+              "text": "Machine Learning",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "65de0cb0-a816-11e9-b338-0ed62c4da54a",
+              "richtext": [],
+              "text": "Nanotech/Materials",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "69c9e74a-a816-11e9-b15f-0efdc827626c",
+              "richtext": [],
+              "text": "Networking/Telecom",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "6e079366-a816-11e9-8d18-0ecca9fecd46",
+              "richtext": [],
+              "text": "Net Neutrality",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "70f05306-a816-11e9-b261-0e41843d240e",
+              "richtext": [],
+              "text": "Politics",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "73e6711c-a816-11e9-a993-0e21b1dd13b2",
+              "richtext": [],
+              "text": "Privacy",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "776c82c2-a816-11e9-8179-0ec6fe24d256",
+              "richtext": [],
+              "text": "Robotics/Automation",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "7a3ae9e4-a816-11e9-bf45-0e99715a4836",
+              "richtext": [],
+              "text": "Security",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "7d4d8376-a816-11e9-a92d-0e6b9fa95170",
+              "richtext": [],
+              "text": "Social Media",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "80187d9a-a816-11e9-a79b-0ea66e3761e6",
+              "richtext": [],
+              "text": "Society",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "85c4d73e-a816-11e9-95d5-0ee6b96491cc",
+              "richtext": [],
+              "text": "Software",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "8824cd4a-a816-11e9-9cc9-0e36fc97d25c",
+              "richtext": [],
+              "text": "Space",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "8bbeae4e-a816-11e9-bb93-0e20ab5bc1a0",
+              "richtext": [],
+              "text": "Transportation",
+              "text_editable": false,
+              "type": "text"
+            },
+            {
+              "css_class": "general",
+              "id": "918153cc-a816-11e9-bf38-0e4a6e146fbe",
+              "richtext": [],
+              "text": "AdBlock Warning",
+              "text_editable": false,
+              "type": "text"
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    "timestamp": 20251127083859.0
+  }
+]

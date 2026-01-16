@@ -1,0 +1,287 @@
+[
+  {
+    "tool_name": "notion:notion_search",
+    "original_name": "notion_search",
+    "server": "notion",
+    "tool_description": "Search pages or databases by title in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Text to search for in page or database titles"
+        },
+        "filter": {
+          "type": "object",
+          "description": "Filter results by object type (page or database)",
+          "properties": {
+            "property": {
+              "type": "string",
+              "description": "Must be 'object'"
+            },
+            "value": {
+              "type": "string",
+              "description": "Either 'page' or 'database'"
+            }
+          }
+        },
+        "sort": {
+          "type": "object",
+          "description": "Sort order of results",
+          "properties": {
+            "direction": {
+              "type": "string",
+              "enum": [
+                "ascending",
+                "descending"
+              ]
+            },
+            "timestamp": {
+              "type": "string",
+              "enum": [
+                "last_edited_time"
+              ]
+            }
+          }
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination start cursor"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of results to return (max 100). "
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      }
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {}
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {}
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"list\",\\n  \"results\": [\\n    {\\n      \"object\": \"database\",\\n      \"id\": \"29c5bf41-9b20-8043-8917-c839ffc49b87\",\\n      \"cover\": null,\\n      \"icon\": {\\n        \"type\": \"external\",\\n        \"external\": {\\n          \"url\": \"https://www.notion.so/icons/iterate_blue.svg\"\\n        }\\n      },\\n      \"created_time\": \"2025-10-30T06:04:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\\n      },\\n      \"last_edited_time\": \"2025-12-09T06:53:00.000Z\",\\n      \"title\": [\\n        {\\n          \"type\": \"text\",\\n          \"text\": {\\n            \"content\": \"Sample Title\",\\n            \"link\": null\\n          },\\n          \"annotations\": {\\n            \"bold\": false,\\n            \"italic\": false,\\n            \"strikethrough\": false,\\n            \"underline\": false,\\n            \"code\": false,\\n            \"color\": \"default\"\\n          },\\n          \"plain_text\": \"Sample Title\",\\n          \"href\": null\\n        }\\n      ],\\n      \"description\": [\\n        {\\n          \"type\": \"text\",\\n          \"text\": {\\n            \"content\": \"全程管理和执行项目。\",\\n            \"link\": null\\n          },\\n          \"annotations\": {\\n            \"bold\": false,\\n            \"italic\": false,\\n            \"strikethrough\": false,\\n            \"underline\": false,\\n            \"code\": false,\\n            \"color\": \"default\"\\n          },\\n          \"plain_text\": \"全程管理和执行项目。\",\\n          \"href\": null\\n        }\\n      ],\\n      \"is_inline\": false,\\n      \"properties\": {\\n        \"附加文件\": {\\n          \"id\": \"JB%7C%40\",\\n          \"name\": \"附加文件\",\\n          \"description\": null,\\n          \"type\": \"files\",\\n          \"files\": {}\\n        },\\n        \"团队\": {\\n          \"id\": \"VDI%3F\",\\n          \"name\": \"团队\",\\n          \"description\": null,\\n          \"type\": \"multi_select\",\\n          \"multi_select\": {\\n            \"options\": [\\n              {\\n                \"id\": \"311d2901-287e-48e6-8e50-d2510baf6bcc\",\\n                \"name\": \"帐号管理\",\\n                \"color\": \"default\",\\n                \"description\": null\\n              },\\n              {\\n                \"id\": \"f9b6fc2b-d535-425f-96e6-d7a34996a2be\",\\n                \"name\": \"业务开发\",\\n                \"color\": \"blue\",\\n                \"description\": null\\n              },\\n              {\\n                \"id\": \"1909dbb0-0777-48ce-908a-ea0f077f0084\",\\n                \"name\": \"产品设计\",\\n                \"color\": \"green\",\\n                \"description\": null\\n              },\\n              {\\n                \"id\": \"332e05ab-34e7-41c4-9962-1a4fe47a5261\",\\n                \"name\": \"人力资源\",\\n                \"color\": \"purple\",\\n                \"description\": null\\n              }\\n            ]\\n          }\\n        },\\n        \"负责人\": {\\n          \"id\": \"%5B%3D%3CF\",\\n          \"name\": \"负责人\",\\n          \"description\": \"项目负责人是谁？\",\\n          \"type\": \"people\",\\n          \"people\": {}\\n        },\\n        \"优先级\": {\\n          \"id\": \"%5CSH%7B\",\\n          \"name\": \"优先级\",\\n          \"description\": null,\\n          \"type\": \"select\",\\n          \"select\": {\\n            \"options\": [\\n              {\\n                \"id\": \"31c883a7-33f8-470e-9176-8040a40106a4\",\\n                \"name\": \"高\",\\n                \"color\": \"red\",\\n                \"description\": null\\n              },\\n              {\\n                \"id\": \"56939683-8650-4d96-91e1-0a9d1d1f4a13\",\\n                \"name\": \"中\",\\n                \"color\": \"yellow\",\\n                \"description\": null\\n              },\\n              {\\n                \"id\": \"f16c66a7-64d9-4f1a-8eab-a965d86c01e6\",\\n                \"name\": \"低\",\\n                \"color\": \"green\",\\n                \"description\": null\\n              }\\n            ]\\n          }\\n        },\\n        \"开始日期\": {\\n          \"id\": \"cMg%3D\",\\n          \"name\": \"开始日期\",\\n          \"description\": null,\\n          \"type\": \"date\",\\n          \"date\": {}\\n        },\\n        \"结束日期\": {\\n          \"id\": \"me%5E%3A\",\\n          \"name\": \"结束日期\",\\n          \"description\": null,\\n          \"type\": \"date\",\\n          \"date\": {}\\n        },\\n        \"状态\": {\\n          \"id\": \"xYPp\",\\n          \"name\": \"状态\",\\n          \"description\": null,\\n          \"type\": \"status\",\\n          \"status\": {\\n            \"options\": [\\n              {\\n                \"id\": \"2882bc4e-da9f-4eb2-a695-c9b64a3c9899\",\\n                \"name\": \"未开始\",\\n                \"color\": \"default\",\\n                \"description\": null\\n              },\\n              {\\n                \"id\": \"59a26032-d447-44ed-9b17-7c9dec436fd3\",\\n                \"name\": \"进行中\",\\n                \"color\": \"blue\",\\n                \"description\": null\\n              },\\n              {\\n                \"id\": \"2150867b-0a8d-4a4e-9135-850e487ebad7\",\\n                \"name\": \"已完成\",\\n                \"color\": \"green\",\\n                \"description\": null\\n              }\\n            ],\\n            \"groups\": [\\n              {\\n                \"id\": \"94a7f3e8-9c67-4689-977b-266bad4c92d9\",\\n                \"name\": \"To-do\",\\n                \"color\": \"gray\",\\n                \"option_ids\": [\\n                  \"2882bc4e-da9f-4eb2-a695-c9b64a3c9899\"\\n                ]\\n              },\\n              {\\n                \"id\": \"fd9de969-3830-4e5d-b4ca-51ec4d98a801\",\\n                \"name\": \"In progress\",\\n                \"color\": \"blue\",\\n                \"option_ids\": [\\n                  \"59a26032-d447-44ed-9b17-7c9dec436fd3\"\\n                ]\\n              },\\n              {\\n                \"id\": \"bd5d4001-3eae-4fa0-bff3-b43b76e76557\",\\n                \"name\": \"Complete\",\\n                \"color\": \"green\",\\n                \"option_ids\": [\\n                  \"2150867b-0a8d-4a4e-9135-850e487ebad7\"\\n                ]\\n              }\\n            ]\\n          }\\n        },\\n        \"项目名称\": {\\n          \"id\": \"title\",\\n          \"name\": \"项目名称\",\\n          \"description\": null,\\n          \"type\": \"title\",\\n          \"title\": {}\\n        }\\n      },\\n      \"parent\": {\\n        \"type\": \"workspace\",\\n        \"workspace\": true\\n      },\\n      \"url\": \"https://www.notion.so/29c5bf419b2080438917c839ffc49b87\",\\n      \"public_url\": null,\\n      \"archived\": false,\\n      \"in_trash\": false\\n    },\\n    {\\n      \"object\": \"page\",\\n      \"id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\",\\n      \"created_time\": \"2025-10-30T06:04:00.000Z\",\\n      \"last_edited_time\": \"2025-12-09T06:44:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\\n      },\\n      \"cover\": null,\\n      \"icon\": null,\\n      \"parent\": {\\n        \"type\": \"workspace\",\\n        \"workspace\": true\\n      },\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"is_locked\": false,\\n      \"properties\": {\\n        \"title\": {\\n          \"id\": \"title\",\\n          \"type\": \"title\",\\n          \"title\": [\\n            {\\n              \"type\": \"text\",\\n              \"text\": {\\n                \"content\": \"Hello\",\\n                \"link\": null\\n              },\\n              \"annotations\": {\\n                \"bold\": false,\\n                \"italic\": false,\\n                \"strikethrough\": false,\\n                \"underline\": false,\\n                \"code\": false,\\n                \"color\": \"default\"\\n              },\\n              \"plain_text\": \"Hello\",\\n              \"href\": null\\n            }\\n          ]\\n        }\\n      },\\n      \"url\": \"https://www.notion.so/Hello-29c5bf419b208070b271fb3bcc083310\",\\n      \"public_url\": null\\n    },\\n    {\\n      \"object\": \"page\",\\n      \"id\": \"2c25bf41-9b20-80a2-9d6d-e80d7f050432\",\\n      \"created_time\": \"2025-12-07T12:29:00.000Z\",\\n      \"last_edited_time\": \"2025-12-09T06:41:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"9cc4dcba-69ba-4878-82a4-5cf434afcb98\"\\n      },\\n      \"cover\": null,\\n      \"icon\": null,\\n      \"parent\": {\\n        \"type\": \"workspace\",\\n        \"workspace\": true\\n      },\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"is_locked\": false,\\n      \"properties\": {\\n        \"title\": {\\n          \"id\": \"title\",\\n          \"type\": \"title\",\\n          \"title\": [\\n            {\\n              \"type\": \"text\",\\n              \"text\": {\\n                \"content\": \"Updated MCP Meeting\",\\n                \"link\": null\\n              },\\n              \"annotations\": {\\n                \"bold\": false,\\n                \"italic\": false,\\n                \"strikethrough\": false,\\n                \"underline\": false,\\n                \"code\": false,\\n                \"color\": \"default\"\\n              },\\n              \"plain_text\": \"Updated MCP Meeting\",\\n              \"href\": null\\n            }\\n          ]\\n        }\\n      },\\n      \"url\": \"https://www.notion.so/Updated-MCP-Meeting-2c25bf419b2080a29d6de80d7f050432\",\\n      \"public_url\": null\\n    },\\n    {\\n      \"object\": \"page\",\\n      \"id\": \"2c25bf41-9b20-80cb-aa1f-ee293a470e12\",\\n      \"created_time\": \"2025-12-07T12:29:00.000Z\",\\n      \"last_edited_time\": \"2025-12-07T12:29:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"cover\": null,\\n      \"icon\": {\\n        \"type\": \"emoji\",\\n        \"emoji\": \"📱\"\\n      },\\n      \"parent\": {\\n        \"type\": \"database_id\",\\n        \"database_id\": \"29c5bf41-9b20-8043-8917-c839ffc49b87\"\\n      },\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"is_locked\": false,\\n      \"properties\": {\\n        \"附加文件\": {\\n          \"id\": \"JB%7C%40\",\\n          \"type\": \"files\",\\n          \"files\": []\\n        },\\n        \"团队\": {\\n          \"id\": \"VDI%3F\",\\n          \"type\": \"multi_select\",\\n          \"multi_select\": [\\n            {\\n              \"id\": \"1909dbb0-0777-48ce-908a-ea0f077f0084\",\\n              \"name\": \"产品设计\",\\n              \"color\": \"green\"\\n            }\\n          ]\\n        },\\n        \"负责人\": {\\n          \"id\": \"%5B%3D%3CF\",\\n          \"type\": \"people\",\\n          \"people\": []\\n        },\\n        \"优先级\": {\\n          \"id\": \"%5CSH%7B\",\\n          \"type\": \"select\",\\n          \"select\": {\\n            \"id\": \"31c883a7-33f8-470e-9176-8040a40106a4\",\\n            \"name\": \"高\",\\n            \"color\": \"red\"\\n          }\\n        },\\n        \"开始日期\": {\\n          \"id\": \"cMg%3D\",\\n          \"type\": \"date\",\\n          \"date\": {\\n            \"start\": \"2025-04-09\",\\n            \"end\": null,\\n            \"time_zone\": null\\n          }\\n        },\\n        \"结束日期\": {\\n          \"id\": \"me%5E%3A\",\\n          \"type\": \"date\",\\n          \"date\": {\\n            \"start\": \"2025-04-30\",\\n            \"end\": null,\\n            \"time_zone\": null\\n          }\\n        },\\n        \"状态\": {\\n          \"id\": \"xYPp\",\\n          \"type\": \"status\",\\n          \"status\": {\\n            \"id\": \"59a26032-d447-44ed-9b17-7c9dec436fd3\",\\n            \"name\": \"进行中\",\\n            \"color\": \"blue\"\\n          }\\n        },\\n        \"项目名称\": {\\n          \"id\": \"title\",\\n          \"type\": \"title\",\\n          \"title\": [\\n            {\\n              \"type\": \"text\",\\n              \"text\": {\\n                \"content\": \"iOS 应用程序公开发布\",\\n                \"link\": null\\n              },\\n              \"annotations\": {\\n                \"bold\": false,\\n                \"italic\": false,\\n                \"strikethrough\": false,\\n                \"underline\": false,\\n                \"code\": false,\\n                \"color\": \"default\"\\n              },\\n              \"plain_text\": \"iOS 应用程序公开发布\",\\n              \"href\": null\\n            }\\n          ]\\n        }\\n      },\\n      \"url\": \"https://www.notion.so/iOS-2c25bf419b2080cbaa1fee293a470e12\",\\n      \"public_url\": null\\n    },\\n    {\\n      \"object\": \"page\",\\n      \"id\": \"2c25bf41-9b20-80f0-b48d-f1ea95f480b8\",\\n      \"created_time\": \"2025-12-07T12:29:00.000Z\",\\n      \"last_edited_time\": \"2025-12-07T12:29:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"cover\": null,\\n      \"icon\": {\\n        \"type\": \"emoji\",\\n        \"emoji\": \"📖\"\\n      },\\n      \"parent\": {\\n        \"type\": \"database_id\",\\n        \"database_id\": \"29c5bf41-9b20-8043-8917-c839ffc49b87\"\\n      },\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"is_locked\": false,\\n      \"properties\": {\\n        \"附加文件\": {\\n          \"id\": \"JB%7C%40\",\\n          \"type\": \"files\",\\n          \"files\": []\\n        },\\n        \"团队\": {\\n          \"id\": \"VDI%3F\",\\n          \"type\": \"multi_select\",\\n          \"multi_select\": [\\n            {\\n              \"id\": \"311d2901-287e-48e6-8e50-d2510baf6bcc\",\\n              \"name\": \"帐号管理\",\\n              \"color\": \"default\"\\n            }\\n          ]\\n        },\\n        \"负责人\": {\\n          \"id\": \"%5B%3D%3CF\",\\n          \"type\": \"people\",\\n          \"people\": []\\n        },\\n        \"优先级\": {\\n          \"id\": \"%5CSH%7B\",\\n          \"type\": \"select\",\\n          \"select\": {\\n            \"id\": \"56939683-8650-4d96-91e1-0a9d1d1f4a13\",\\n            \"name\": \"中\",\\n            \"color\": \"yellow\"\\n          }\\n        },\\n        \"开始日期\": {\\n          \"id\": \"cMg%3D\",\\n          \"type\": \"date\",\\n          \"date\": {\\n            \"start\": \"2025-03-24\",\\n            \"end\": null,\\n            \"time_zone\": null\\n          }\\n        },\\n        \"结束日期\": {\\n          \"id\": \"me%5E%3A\",\\n          \"type\": \"date\",\\n          \"date\": {\\n            \"start\": \"2025-03-28\",\\n            \"end\": null,\\n            \"time_zone\": null\\n          }\\n        },\\n        \"状态\": {\\n          \"id\": \"xYPp\",\\n          \"type\": \"status\",\\n          \"status\": {\\n            \"id\": \"2882bc4e-da9f-4eb2-a695-c9b64a3c9899\",\\n            \"name\": \"未开始\",\\n            \"color\": \"default\"\\n          }\\n        },\\n        \"项目名称\": {\\n          \"id\": \"title\",\\n          \"type\": \"title\",\\n          \"title\": [\\n            {\\n              \"type\": \"text\",\\n              \"text\": {\\n                \"content\": \"季度销售计划\",\\n                \"link\": null\\n              },\\n              \"annotations\": {\\n                \"bold\": false,\\n                \"italic\": false,\\n                \"strikethrough\": false,\\n                \"underline\": false,\\n                \"code\": false,\\n                \"color\": \"default\"\\n              },\\n              \"plain_text\": \"季度销售计划\",\\n              \"href\": null\\n            }\\n          ]\\n        }\\n      },\\n      \"url\": \"https://www.notion.so/2c25bf419b2080f0b48df1ea95f480b8\",\\n      \"public_url\": null\\n    },\\n    {\\n      \"object\": \"page\",\\n      \"id\": \"2c25bf41-9b20-802c-b850-eba1d1241878\",\\n      \"created_time\": \"2025-12-07T12:29:00.000Z\",\\n      \"last_edited_time\": \"2025-12-07T12:29:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"cover\": null,\\n      \"icon\": {\\n        \"type\": \"external\",\\n        \"external\": {\\n          \"url\": \"https://www.notion.so/icons/groups_blue.svg\"\\n        }\\n      },\\n      \"parent\": {\\n        \"type\": \"database_id\",\\n        \"database_id\": \"29c5bf41-9b20-8043-8917-c839ffc49b87\"\\n      },\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"is_locked\": false,\\n      \"properties\": {\\n        \"附加文件\": {\\n          \"id\": \"JB%7C%40\",\\n          \"type\": \"files\",\\n          \"files\": []\\n        },\\n        \"团队\": {\\n          \"id\": \"VDI%3F\",\\n          \"type\": \"multi_select\",\\n          \"multi_select\": [\\n            {\\n              \"id\": \"332e05ab-34e7-41c4-9962-1a4fe47a5261\",\\n              \"name\": \"人力资源\",\\n              \"color\": \"purple\"\\n            }\\n          ]\\n        },\\n        \"负责人\": {\\n          \"id\": \"%5B%3D%3CF\",\\n          \"type\": \"people\",\\n          \"people\": []\\n        },\\n        \"优先级\": {\\n          \"id\": \"%5CSH%7B\",\\n          \"type\": \"select\",\\n          \"select\": {\\n            \"id\": \"f16c66a7-64d9-4f1a-8eab-a965d86c01e6\",\\n            \"name\": \"低\",\\n            \"color\": \"green\"\\n          }\\n        },\\n        \"开始日期\": {\\n          \"id\": \"cMg%3D\",\\n          \"type\": \"date\",\\n          \"date\": {\\n            \"start\": \"2025-01-20\",\\n            \"end\": null,\\n            \"time_zone\": null\\n          }\\n        },\\n        \"结束日期\": {\\n          \"id\": \"me%5E%3A\",\\n          \"type\": \"date\",\\n          \"date\": {\\n            \"start\": \"2025-02-04\",\\n            \"end\": null,\\n            \"time_zone\": null\\n          }\\n        },\\n        \"状态\": {\\n          \"id\": \"xYPp\",\\n          \"type\": \"status\",\\n          \"status\": {\\n            \"id\": \"2150867b-0a8d-4a4e-9135-850e487ebad7\",\\n            \"name\": \"已完成\",\\n            \"color\": \"green\"\\n          }\\n        },\\n        \"项目名称\": {\\n          \"id\": \"title\",\\n          \"type\": \"title\",\\n          \"title\": [\\n            {\\n              \"type\": \"text\",\\n              \"text\": {\\n                \"content\": \"重新设计新员工入职流程\",\\n                \"link\": null\\n              },\\n              \"annotations\": {\\n                \"bold\": false,\\n                \"italic\": false,\\n                \"strikethrough\": false,\\n                \"underline\": false,\\n                \"code\": false,\\n                \"color\": \"default\"\\n              },\\n              \"plain_text\": \"重新设计新员工入职流程\",\\n              \"href\": null\\n            }\\n          ]\\n        }\\n      },\\n      \"url\": \"https://www.notion.so/2c25bf419b20802cb850eba1d1241878\",\\n      \"public_url\": null\\n    },\\n    {\\n      \"object\": \"page\",\\n      \"id\": \"2c25bf41-9b20-800c-8d23-f6d447d6e3d5\",\\n      \"created_time\": \"2025-12-07T12:29:00.000Z\",\\n      \"last_edited_time\": \"2025-12-07T12:29:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"cover\": null,\\n      \"icon\": {\\n        \"type\": \"external\",\\n        \"external\": {\\n          \"url\": \"https://www.notion.so/icons/iterate_blue.svg\"\\n        }\\n      },\\n      \"parent\": {\\n        \"type\": \"database_id\",\\n        \"database_id\": \"29c5bf41-9b20-8043-8917-c839ffc49b87\"\\n      },\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"is_locked\": false,\\n      \"properties\": {\\n        \"附加文件\": {\\n          \"id\": \"JB%7C%40\",\\n          \"type\": \"files\",\\n          \"files\": []\\n        },\\n        \"团队\": {\\n          \"id\": \"VDI%3F\",\\n          \"type\": \"multi_select\",\\n          \"multi_select\": []\\n        },\\n        \"负责人\": {\\n          \"id\": \"%5B%3D%3CF\",\\n          \"type\": \"people\",\\n          \"people\": []\\n        },\\n        \"优先级\": {\\n          \"id\": \"%5CSH%7B\",\\n          \"type\": \"select\",\\n          \"select\": null\\n        },\\n        \"开始日期\": {\\n          \"id\": \"cMg%3D\",\\n          \"type\": \"date\",\\n          \"date\": null\\n        },\\n        \"结束日期\": {\\n          \"id\": \"me%5E%3A\",\\n          \"type\": \"date\",\\n          \"date\": null\\n        },\\n        \"状态\": {\\n          \"id\": \"xYPp\",\\n          \"type\": \"status\",\\n          \"status\": {\\n            \"id\": \"2882bc4e-da9f-4eb2-a695-c9b64a3c9899\",\\n            \"name\": \"未开始\",\\n            \"color\": \"default\"\\n          }\\n        },\\n        \"项目名称\": {\\n          \"id\": \"title\",\\n          \"type\": \"title\",\\n          \"title\": []\\n        }\\n      },\\n      \"url\": \"https://www.notion.so/2c25bf419b20800c8d23f6d447d6e3d5\",\\n      \"public_url\": null\\n    },\\n    {\\n      \"object\": \"page\",\\n      \"id\": \"2c25bf41-9b20-803a-a257-ce90f2adf892\",\\n      \"created_time\": \"2025-12-07T12:06:00.000Z\",\\n      \"last_edited_time\": \"2025-12-07T12:29:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"cover\": null,\\n      \"icon\": null,\\n      \"parent\": {\\n        \"type\": \"database_id\",\\n        \"database_id\": \"2c25bf41-9b20-80e8-b3fe-f8b5c735d98b\"\\n      },\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"is_locked\": false,\\n      \"properties\": {\\n        \"文本\": {\\n          \"id\": \"M%3E%40p\",\\n          \"type\": \"rich_text\",\\n          \"rich_text\": [\\n            {\\n              \"type\": \"text\",\\n              \"text\": {\\n                \"content\": \"111\",\\n                \"link\": null\\n              },\\n              \"annotations\": {\\n                \"bold\": false,\\n                \"italic\": false,\\n                \"strikethrough\": false,\\n                \"underline\": false,\\n                \"code\": false,\\n                \"color\": \"default\"\\n              },\\n              \"plain_text\": \"111\",\\n              \"href\": null\\n            }\\n          ]\\n        },\\n        \"状态\": {\\n          \"id\": \"vAG_\",\\n          \"type\": \"status\",\\n          \"status\": {\\n            \"id\": \"a1dc1f13-76ce-418a-909d-7280c3d32778\",\\n            \"name\": \"未开始\",\\n            \"color\": \"default\"\\n          }\\n        },\\n        \"名称\": {\\n          \"id\": \"title\",\\n          \"type\": \"title\",\\n          \"title\": [\\n            {\\n              \"type\": \"text\",\\n              \"text\": {\\n                \"content\": \"MCPflow\",\\n                \"link\": null\\n              },\\n              \"annotations\": {\\n                \"bold\": false,\\n                \"italic\": false,\\n                \"strikethrough\": false,\\n                \"underline\": false,\\n                \"code\": false,\\n                \"color\": \"default\"\\n              },\\n              \"plain_text\": \"MCPflow\",\\n              \"href\": null\\n            }\\n          ]\\n        }\\n      },\\n      \"url\": \"https://www.notion.so/MCPflow-2c25bf419b20803aa257ce90f2adf892\",\\n      \"public_url\": null\\n    },\\n    {\\n      \"object\": \"page\",\\n      \"id\": \"2c25bf41-9b20-80ee-9b06-e891c446d7ec\",\\n      \"created_time\": \"2025-12-07T12:09:00.000Z\",\\n      \"last_edited_time\": \"2025-12-07T12:09:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"cover\": null,\\n      \"icon\": null,\\n      \"parent\": {\\n        \"type\": \"database_id\",\\n        \"database_id\": \"2c25bf41-9b20-80e8-b3fe-f8b5c735d98b\"\\n      },\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"is_locked\": false,\\n      \"properties\": {\\n        \"文本\": {\\n          \"id\": \"M%3E%40p\",\\n          \"type\": \"rich_text\",\\n          \"rich_text\": []\\n        },\\n        \"状态\": {\\n          \"id\": \"vAG_\",\\n          \"type\": \"status\",\\n          \"status\": {\\n            \"id\": \"c17bf9ed-888b-43fd-828f-f7ccd0aaf659\",\\n            \"name\": \"进行中\",\\n            \"color\": \"blue\"\\n          }\\n        },\\n        \"名称\": {\\n          \"id\": \"title\",\\n          \"type\": \"title\",\\n          \"title\": [\\n            {\\n              \"type\": \"text\",\\n              \"text\": {\\n                \"content\": \"meeting\",\\n                \"link\": null\\n              },\\n              \"annotations\": {\\n                \"bold\": false,\\n                \"italic\": false,\\n                \"strikethrough\": false,\\n                \"underline\": false,\\n                \"code\": false,\\n                \"color\": \"default\"\\n              },\\n              \"plain_text\": \"meeting\",\\n              \"href\": null\\n            }\\n          ]\\n        }\\n      },\\n      \"url\": \"https://www.notion.so/meeting-2c25bf419b2080ee9b06e891c446d7ec\",\\n      \"public_url\": null\\n    },\\n    {\\n      \"object\": \"database\",\\n      \"id\": \"2c25bf41-9b20-80e8-b3fe-f8b5c735d98b\",\\n      \"cover\": null,\\n      \"icon\": null,\\n      \"created_time\": \"2025-12-07T12:06:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_time\": \"2025-12-07T12:09:00.000Z\",\\n      \"title\": [],\\n      \"description\": [],\\n      \"is_inline\": false,\\n      \"properties\": {\\n        \"文本\": {\\n          \"id\": \"M%3E%40p\",\\n          \"name\": \"文本\",\\n          \"description\": null,\\n          \"type\": \"rich_text\",\\n          \"rich_text\": {}\\n        },\\n        \"状态\": {\\n          \"id\": \"vAG_\",\\n          \"name\": \"状态\",\\n          \"description\": null,\\n          \"type\": \"status\",\\n          \"status\": {\\n            \"options\": [\\n              {\\n                \"id\": \"a1dc1f13-76ce-418a-909d-7280c3d32778\",\\n                \"name\": \"未开始\",\\n                \"color\": \"default\",\\n                \"description\": null\\n              },\\n              {\\n                \"id\": \"c17bf9ed-888b-43fd-828f-f7ccd0aaf659\",\\n                \"name\": \"进行中\",\\n                \"color\": \"blue\",\\n                \"description\": null\\n              },\\n              {\\n                \"id\": \"d7d9f57a-588a-4079-8b58-a97e7dedf353\",\\n                \"name\": \"完成\",\\n                \"color\": \"green\",\\n                \"description\": null\\n              }\\n            ],\\n            \"groups\": [\\n              {\\n                \"id\": \"e4ec2909-95c3-4635-9006-37ac75769923\",\\n                \"name\": \"To-do\",\\n                \"color\": \"gray\",\\n                \"option_ids\": [\\n                  \"a1dc1f13-76ce-418a-909d-7280c3d32778\"\\n                ]\\n              },\\n              {\\n                \"id\": \"71d63203-54f5-4d53-bf0b-9cf13af93536\",\\n                \"name\": \"In progress\",\\n                \"color\": \"blue\",\\n                \"option_ids\": [\\n                  \"c17bf9ed-888b-43fd-828f-f7ccd0aaf659\"\\n                ]\\n              },\\n              {\\n                \"id\": \"44dbfda0-9193-4c4c-b980-225e81db06bb\",\\n                \"name\": \"Complete\",\\n                \"color\": \"green\",\\n                \"option_ids\": [\\n                  \"d7d9f57a-588a-4079-8b58-a97e7dedf353\"\\n                ]\\n              }\\n            ]\\n          }\\n        },\\n        \"名称\": {\\n          \"id\": \"title\",\\n          \"name\": \"名称\",\\n          \"description\": null,\\n          \"type\": \"title\",\\n          \"title\": {}\\n        }\\n      },\\n      \"parent\": {\\n        \"type\": \"workspace\",\\n        \"workspace\": true\\n      },\\n      \"url\": \"https://www.notion.so/2c25bf419b2080e8b3fef8b5c735d98b\",\\n      \"public_url\": null,\\n      \"archived\": false,\\n      \"in_trash\": false\\n    },\\n    {\\n      \"object\": \"page\",\\n      \"id\": \"2c25bf41-9b20-8070-ae1e-f5031955db0e\",\\n      \"created_time\": \"2025-12-07T12:07:00.000Z\",\\n      \"last_edited_time\": \"2025-12-07T12:09:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"cover\": null,\\n      \"icon\": null,\\n      \"parent\": {\\n        \"type\": \"page_id\",\\n        \"page_id\": \"29c5bf41-9b20-8070-b271-fb3bcc083310\"\\n      },\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"is_locked\": false,\\n      \"properties\": {\\n        \"title\": {\\n          \"id\": \"title\",\\n          \"type\": \"title\",\\n          \"title\": []\\n        }\\n      },\\n      \"url\": \"https://www.notion.so/2c25bf419b208070ae1ef5031955db0e\",\\n      \"public_url\": null\\n    },\\n    {\\n      \"object\": \"page\",\\n      \"id\": \"29c5bf41-9b20-8090-a8ce-f2bdb7e08767\",\\n      \"created_time\": \"2025-10-30T06:04:00.000Z\",\\n      \"last_edited_time\": \"2025-10-30T08:42:00.000Z\",\\n      \"created_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"last_edited_by\": {\\n        \"object\": \"user\",\\n        \"id\": \"29cd872b-594c-8172-b723-0002706e35a6\"\\n      },\\n      \"cover\": null,\\n      \"icon\": null,\\n      \"parent\": {\\n        \"type\": \"workspace\",\\n        \"workspace\": true\\n      },\\n      \"archived\": false,\\n      \"in_trash\": false,\\n      \"is_locked\": false,\\n      \"properties\": {\\n        \"title\": {\\n          \"id\": \"title\",\\n          \"type\": \"title\",\\n          \"title\": [\\n            {\\n              \"type\": \"text\",\\n              \"text\": {\\n                \"content\": \"从电脑桌面端开始吧！\",\\n                \"link\": null\\n              },\\n              \"annotations\": {\\n                \"bold\": false,\\n                \"italic\": false,\\n                \"strikethrough\": false,\\n                \"underline\": false,\\n                \"code\": false,\\n                \"color\": \"default\"\\n              },\\n              \"plain_text\": \"从电脑桌面端开始吧！\",\\n              \"href\": null\\n            }\\n          ]\\n        }\\n      },\\n      \"url\": \"https://www.notion.so/29c5bf419b208090a8cef2bdb7e08767\",\\n      \"public_url\": null\\n    }\\n  ],\\n  \"next_cursor\": null,\\n  \"has_more\": false,\\n  \"type\": \"page_or_database\",\\n  \"page_or_database\": {},\\n  \"request_id\": \"580ad767-83e5-403d-9c19-c0fd5146e415\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876678.228505895
+  },
+  {
+    "tool_name": "notion:notion_search",
+    "original_name": "notion_search",
+    "server": "notion",
+    "tool_description": "Search pages or databases by title in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Text to search for in page or database titles"
+        },
+        "filter": {
+          "type": "object",
+          "description": "Filter results by object type (page or database)",
+          "properties": {
+            "property": {
+              "type": "string",
+              "description": "Must be 'object'"
+            },
+            "value": {
+              "type": "string",
+              "description": "Either 'page' or 'database'"
+            }
+          }
+        },
+        "sort": {
+          "type": "object",
+          "description": "Sort order of results",
+          "properties": {
+            "direction": {
+              "type": "string",
+              "enum": [
+                "ascending",
+                "descending"
+              ]
+            },
+            "timestamp": {
+              "type": "string",
+              "enum": [
+                "last_edited_time"
+              ]
+            }
+          }
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination start cursor"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of results to return (max 100). "
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      }
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "query": "test",
+          "filter": {
+            "property": "object",
+            "value": "invalid_value"
+          },
+          "sort": {
+            "direction": "upwards",
+            "timestamp": "created_time"
+          },
+          "page_size": -5,
+          "format": "xml"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "query": "test",
+          "filter": {
+            "property": "object",
+            "value": "invalid_value"
+          },
+          "sort": {
+            "direction": "upwards",
+            "timestamp": "created_time"
+          },
+          "page_size": -5,
+          "format": "xml"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 400,\\n  \"code\": \"validation_error\",\\n  \"message\": \"body failed validation: body.sort.timestamp should be `\\\\\"last_edited_time\\\\\"`, instead was `\\\\\"created_time\\\\\"`.\",\\n  \"request_id\": \"0ee53a18-b7f8-4da2-a481-81e28a8d9228\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876681.824794184
+  },
+  {
+    "tool_name": "notion:notion_search",
+    "original_name": "notion_search",
+    "server": "notion",
+    "tool_description": "Search pages or databases by title in Notion",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Text to search for in page or database titles"
+        },
+        "filter": {
+          "type": "object",
+          "description": "Filter results by object type (page or database)",
+          "properties": {
+            "property": {
+              "type": "string",
+              "description": "Must be 'object'"
+            },
+            "value": {
+              "type": "string",
+              "description": "Either 'page' or 'database'"
+            }
+          }
+        },
+        "sort": {
+          "type": "object",
+          "description": "Sort order of results",
+          "properties": {
+            "direction": {
+              "type": "string",
+              "enum": [
+                "ascending",
+                "descending"
+              ]
+            },
+            "timestamp": {
+              "type": "string",
+              "enum": [
+                "last_edited_time"
+              ]
+            }
+          }
+        },
+        "start_cursor": {
+          "type": "string",
+          "description": "Pagination start cursor"
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Number of results to return (max 100). "
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "markdown"
+          ],
+          "description": "Specify the response format. 'json' returns the original data structure, 'markdown' returns a more readable format. Use 'markdown' when the user only needs to read the page and isn't planning to write or modify it. Use 'json' when the user needs to read the page with the intention of writing to or modifying it.",
+          "default": "markdown"
+        }
+      }
+    },
+    "manual_input": {
+      "parameters": {
+        "data": {
+          "query": null,
+          "filter": {
+            "property": "object",
+            "value": 123
+          },
+          "sort": {
+            "direction": "ascending",
+            "timestamp": "last_edited_time"
+          },
+          "page_size": 50.5,
+          "format": "html"
+        }
+      }
+    },
+    "tool_call": {
+      "parameters_used": {
+        "data": {
+          "query": null,
+          "filter": {
+            "property": "object",
+            "value": 123
+          },
+          "sort": {
+            "direction": "ascending",
+            "timestamp": "last_edited_time"
+          },
+          "page_size": 50.5,
+          "format": "html"
+        }
+      },
+      "success": false,
+      "error": null,
+      "result": "meta=None content=[TextContent(type='text', text='{\\n  \"object\": \"error\",\\n  \"status\": 400,\\n  \"code\": \"validation_error\",\\n  \"message\": \"body failed validation: body.filter.value should be `\\\\\"page\\\\\"` or `\\\\\"data_source\\\\\"`, instead was `123`.\",\\n  \"request_id\": \"30ff7e3a-3b7d-45fc-b031-d7182de9e6a0\"\\n}', annotations=None, meta=None)] structuredContent=None isError=False"
+    },
+    "timestamp": 1876685.672943301
+  }
+]

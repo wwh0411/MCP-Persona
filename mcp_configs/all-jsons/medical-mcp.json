@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "medical-mcp": {
-      "command": "node",
-      "args": ["/data/gyzou/MCP-Persona/mcp_configs/all-envs/medical-mcp/build/index.js"],
-      "cwd": "/data/gyzou/MCP-Persona/mcp_configs/all-envs/medical-mcp"
-    }
-  }
-}

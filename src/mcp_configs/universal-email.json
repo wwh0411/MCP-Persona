@@ -1,0 +1,15 @@
+{
+    "mcpServers": {
+        "universal_email": {
+            "command": "node",
+            "args": [
+                "./MCP-Persona/mcp_configs/all-envs/email/email-mcp/index.js"
+            ],
+            "env": {
+                "EMAIL_USER": "liekonmcp@163.com",
+                "EMAIL_PASSWORD": "FCqcft8LT6j7Z6Rh",
+                "EMAIL_TYPE": "163"
+            }
+        }
+    }
+}

@@ -539,8 +539,8 @@ def main():
     if len(sys.argv) < 2:
         print("用法: python test_fake_tool_with_real_records.py <MCP文件夹路径> [输出目录]")
         print("\n示例:")
-        print("  python test_fake_tool_with_real_records.py /Users/niupeizhi/Documents/MCP-Personal/mcp_configs/feishu")
-        print("  python test_fake_tool_with_real_records.py /Users/niupeizhi/Documents/MCP-Personal/mcp_configs/feishu ./output")
+        print("  python test_fake_tool_with_real_records.py /Users/JohnDoe/Documents/MCP-Personal/mcp_configs/feishu")
+        print("  python test_fake_tool_with_real_records.py /Users/JohnDoe/Documents/MCP-Personal/mcp_configs/feishu ./output")
         sys.exit(1)
     
     mcp_dir = sys.argv[1]

@@ -40,3 +40,11 @@ on real-world, **personalized** MCP tools and tasks.
 | 📐 Context schema  | `./data/context_schema/`   | Schema definitions for filling user/context state (e.g. Lark, Xiaohongshu). |
 | 💻 Source code     | `./src/`                   | Core scripts for building and deploying simulated MCP servers.               |
 | 🧪 Evaluation code | `./eval/`                   | Scripts for running benchmark evaluation (checkpoint and execution).         |
+
+
+
+## 🛠️ Installation
+
+git clone https://github.com/<your-org>/MCP-Persona.git
+cd MCP-Persona
+pip install -r requirements.txt

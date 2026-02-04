@@ -46,5 +46,7 @@ on real-world, **personalized** MCP tools and tasks.
 ## 🛠️ Installation
 
 git clone https://github.com/<your-org>/MCP-Persona.git
+
 cd MCP-Persona
+
 pip install -r requirements.txt

@@ -26,7 +26,7 @@ logger = logging.getLogger("generate_failed_tool_calls")
 
 # LLM配置（与Fake Tool一致）
 LLM_API_BASE_URL = "http://123.129.219.111:3000/v1"
-LLM_API_KEY = "sk-ZsYumX3F1LtBG2WUuBv5PI4tog32MoAstuQzGpv0CMSC4L6J"
+LLM_API_KEY = "<YOUR_API_KEY>"
 LLM_MODEL = "gpt-4o"
 
 # MCP配置目录

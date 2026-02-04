@@ -6,8 +6,8 @@
                 "./MCP-Persona/mcp_configs/all-envs/email/email-mcp/index.js"
             ],
             "env": {
-                "EMAIL_USER": "liekonmcp@163.com",
-                "EMAIL_PASSWORD": "FCqcft8LT6j7Z6Rh",
+                "EMAIL_USER": "<YOUR_EMAIL>",
+                "EMAIL_PASSWORD": "<YOUR_PASSWORD>",
                 "EMAIL_TYPE": "163"
             }
         }

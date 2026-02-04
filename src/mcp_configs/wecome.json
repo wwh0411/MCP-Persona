@@ -6,7 +6,7 @@
         "&&"
       ],
       "env": {
-        "WECOM_BOT_WEBHOOK_KEY": "56de3525-5636-4cd9-930a-f90a9c66006b"
+        "WECOM_BOT_WEBHOOK_KEY": "<YOUR_API_KEY>"
       }
     }
   }

@@ -25,7 +25,7 @@ logger = logging.getLogger("test_fake_tool_with_real_records")
 
 # Fake Tool LLM配置
 FAKE_TOOL_API_BASE_URL = "http://152.53.53.64:3000/v1"
-FAKE_TOOL_API_KEY = "sk-v7I66FctEyK0MD79V874Mt3QWd1qWv6aPVglcGJbbN29WNjZ"
+FAKE_TOOL_API_KEY = "<YOUR_API_KEY>"
 FAKE_TOOL_MODEL = "gpt-5"
 
 # 需要排除的文件名模式

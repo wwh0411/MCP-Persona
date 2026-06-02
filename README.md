@@ -25,7 +25,7 @@
 **MCP-Persona** is a benchmark for evaluating LLM agent performance on **real-world, personalized MCP tools and tasks**. Unlike prior benchmarks that rely on simplified or synthetic environments, MCP-Persona simulates authentic personal application contexts — covering social media, collaboration platforms, email, and content management — through a fully automated, three-stage pipeline.
 
 <p align="center">
-  <img src="overview.jpg" alt="MCP-Persona pipeline overview" width="750"/>
+  <img src="assets/overview.jpg" alt="MCP-Persona pipeline overview" width="750"/>
 </p>
 
 The pipeline consists of three stages:
@@ -50,7 +50,7 @@ We build a sandboxed simulation environment so that all tool operations remain s
 Context is populated through four complementary methods that together produce realistic and diverse user states:
 
 <p align="center">
-  <img src="content.jpg" alt="Context filling strategies" width="500"/>
+  <img src="assets/content.jpg" alt="Context filling strategies" width="500"/>
 </p>
 
 ### Broader coverage than existing benchmarks
@@ -58,7 +58,7 @@ Context is populated through four complementary methods that together produce re
 MCP-Persona is the **only** MCP benchmark that simultaneously provides real-world tools, personal context, and coverage across Social Media, Collaboration Platforms, Email, and Content Management.
 
 <p align="center">
-  <img src="comparison.jpg" alt="Comparison with prior benchmarks" width="750"/>
+  <img src="assets/comparison.jpg" alt="Comparison with prior benchmarks" width="750"/>
 </p>
 
 ### Rich dataset statistics
@@ -66,7 +66,7 @@ MCP-Persona is the **only** MCP benchmark that simultaneously provides real-worl
 173 tool-chain tasks spanning 139 unique tools across 18 MCP servers, with diverse chain lengths and necessary context counts.
 
 <p align="center">
-  <img src="statistics.jpg" alt="Dataset statistics: task distributions, server coverage, tool chains, context length" width="800"/>
+  <img src="assets/statistics.jpg" alt="Dataset statistics: task distributions, server coverage, tool chains, context length" width="800"/>
 </p>
 
 ---

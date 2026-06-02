@@ -25,7 +25,7 @@
 **MCP-Persona** is a benchmark for evaluating LLM agent performance on **real-world, personalized MCP tools and tasks**. Unlike prior benchmarks that rely on simplified or synthetic environments, MCP-Persona simulates authentic personal application contexts — covering social media, collaboration platforms, email, and content management — through a fully automated, three-stage pipeline.
 
 <p align="center">
-  <img src="assets/overview.jpg" alt="MCP-Persona pipeline overview" width="750"/>
+  <img src="assets/overview.jpg" alt="MCP-Persona pipeline overview" width="550"/>
 </p>
 
 The pipeline consists of three stages:
